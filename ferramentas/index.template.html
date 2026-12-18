@@ -52,8 +52,14 @@ img,video,canvas{display:block;max-width:100%}
 .marca i{width:30px;height:30px;border-radius:50%;background:var(--rosa);position:relative;flex:none}
 .marca i::after{content:"";position:absolute;inset:7px 6px 5px 11px;border-radius:40% 40% 30% 30%;background:var(--vinho)}
 .topo ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.topo ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;background:linear-gradient(currentColor,currentColor) 12px calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .3s var(--ease)}
-.topo ul a:hover{background-size:calc(100% - 24px) 1.5px}
+.topo ul a{position:relative;display:inline-flex;align-items:baseline;gap:4px;min-height:44px;align-items:center;padding:0 12px;text-decoration:none;font-weight:500;color:var(--ink);transition:color .25s}
+.topo ul a:hover,.topo ul a.atual{color:var(--vinho)}
+@media(min-width:901px){
+ .topo nav{position:relative}
+ .topo ul a .num{display:inline;font:700 15px/1 var(--hand);color:var(--terra,#b0654a);transform:translateY(-6px);opacity:.85}
+ .risco{position:absolute;left:0;bottom:4px;height:9px;width:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 9' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C18 3 40 2.6 60 3.4S88 5 98 3.8' fill='none' stroke='%23b0654a' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;opacity:0;transition:transform .5s cubic-bezier(.3,1.3,.5,1),width .5s cubic-bezier(.3,1.3,.5,1),opacity .3s}
+ .risco.on{opacity:1}
+}
 .topo .btn{min-height:44px;padding:0 18px}.topo .btn svg{width:16px;height:16px}
 .menu{display:none}
 .topo ul .num,.topo ul .mini,.topo ul .extra{display:none}
@@ -70,6 +76,8 @@ img,video,canvas{display:block;max-width:100%}
  .topo li{border-bottom:1px solid rgba(244,238,229,.16);opacity:0;transform:translateY(18px);transition:opacity .3s,transform .3s}
  .topo.aberto li{opacity:1;transform:none;transition:opacity .5s calc(.25s + var(--i)*.06s),transform .6s calc(.25s + var(--i)*.06s) var(--ease)}
  .topo ul a{display:flex;align-items:center;gap:14px;min-height:72px;padding:6px 0;background:none;color:var(--creme2);font:400 clamp(30px,8.4vw,40px)/1.05 var(--serif)}
+ .topo ul a.atual,.topo ul a:hover{color:#fbf1e6}
+ .topo ul a.atual .nm{text-decoration:underline;text-decoration-color:var(--rosa);text-underline-offset:8px;text-decoration-thickness:2px}
  .topo ul .num{display:block;width:34px;font:700 22px/1 var(--hand);color:var(--rosa)}
  .topo ul .nm{flex:1}
  .topo ul .mini{display:block;width:54px;height:54px;border-radius:14px;object-fit:cover;transform:rotate(-3deg);box-shadow:0 8px 18px -8px rgba(0,0,0,.5);transition:transform .3s var(--ease)}
@@ -91,7 +99,7 @@ img,video,canvas{display:block;max-width:100%}
 <header class="topo" id="topo">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Par de Jarras, voltar ao início"><i aria-hidden="true"></i>par de jarras</a>
-    <nav aria-label="Principal"><ul id="lista">
+    <nav aria-label="Principal"><span class="risco" id="risco" aria-hidden="true"></span><ul id="lista">
       <li style="--i:0"><a href="#moldagem"><span class="num" aria-hidden="true">01</span><span class="nm">Processo</span><img class="mini" src="assets/peca-cru-jarra.webp" alt="" loading="lazy" width="900" height="900"></a></li>
       <li style="--i:1"><a href="#oferece"><span class="num" aria-hidden="true">02</span><span class="nm">O que tem</span><img class="mini" src="assets/foto-workshop-pintando.webp" alt="" loading="lazy" width="900" height="900"></a></li>
       <li style="--i:2"><a href="#aulas"><span class="num" aria-hidden="true">03</span><span class="nm">Como funciona</span><img class="mini" src="assets/foto-workshop-mesa.webp" alt="" loading="lazy" width="900" height="900"></a></li>
@@ -533,6 +541,18 @@ const fecha=()=>{try{lenis&&lenis.start()}catch(_){};topo.classList.remove('aber
 mb.addEventListener('click',()=>{const o=topo.classList.toggle('aberto');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');document.documentElement.style.overflow=o?'hidden':''; try{ o?lenis&&lenis.stop():lenis&&lenis.start(); }catch(_){} });
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&topo.classList.contains('aberto')){ fecha(); document.documentElement.style.overflow=''; mb.focus(); } });
 document.querySelectorAll('#lista a').forEach(a=>a.addEventListener('click',()=>{ fecha(); document.documentElement.style.overflow=''; }));
+
+/* ---------- menu: marca a parte em que a pessoa está ---------- */
+{
+  const risco=$('#risco'), links=[...document.querySelectorAll('#lista > li > a[href^="#"]')], nav=risco.parentNode;
+  let atual=null, sobre=null;
+  const poe=a=>{ if(!a || innerWidth<=900){ risco.classList.remove('on'); return; } const r=a.getBoundingClientRect(), n=nav.getBoundingClientRect(), nm=a.querySelector('.nm').getBoundingClientRect();
+    risco.style.width=(nm.width+8)+'px'; risco.style.transform=`translateX(${(nm.left-n.left-4).toFixed(1)}px)`; risco.classList.add('on'); };
+  const marca=()=>{ const y=innerHeight*.4; let ach=null; links.forEach(a=>{ const sec=document.querySelector(a.getAttribute('href')); if(!sec) return; const r=sec.getBoundingClientRect(); if(r.top<=y && r.bottom>y) ach=a; });
+    if(ach!==atual){ atual=ach; links.forEach(a=>a.classList.toggle('atual',a===ach)); } if(!sobre) poe(atual); };
+  links.forEach(a=>{ a.addEventListener('mouseenter',()=>{ sobre=a; poe(a); }); a.addEventListener('mouseleave',()=>{ sobre=null; poe(atual); }); });
+  addEventListener('scroll',marca,{passive:true}); addEventListener('resize',()=>poe(sobre||atual)); marca();
+}
 
 /* ---------- scroll suave ---------- */
 let lenis=null;
