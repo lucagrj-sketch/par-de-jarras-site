@@ -4,121 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Par de Jarras · botões de tecla</title>
+<title>Par de Jarras · botões naturais</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--creme:#ece4d8;--creme2:#f4eee5;--vinho:#5c1322;--vinho2:#7d1d30;--rosa:#eba3a7;--verde:#3f4a1c;--ink:#2a1418;--muted:#6d5a52;--mola:cubic-bezier(.3,1.6,.5,1)}
+:root{--creme:#ece4d8;--creme2:#f4eee5;--vinho:#5c1322;--ink:#2a1418;--muted:#6d5a52;
+  --terra:#b0654a;--terra-lado:#83432f;--argila:#e3cbb0;--argila-lado:#b99878;--areia:#f1e8da;--salvia:#8e9b76;--salvia-lado:#65704f;--musgo:#4d5634;--cafe:#5a3524;
+  --gres:url(assets/textura-gres.webp);--barro:url(assets/textura-barro.webp);--mola:cubic-bezier(.3,1.5,.5,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;padding:48px 24px 80px}
-h1{font:800 34px/1.1 "Figtree";letter-spacing:-.02em;text-align:center;margin:0 0 10px}
-.sub{color:var(--muted);text-align:center;margin:0 auto 34px;max-width:58ch}
-.op{max-width:940px;margin:0 auto 18px;background:var(--creme2);border-radius:22px;padding:28px 28px 40px}
-.op h2{font:800 20px/1.2 "Figtree";margin:0 0 6px}
+h1{font:400 40px/1.1 "Fraunces",Georgia,serif;color:var(--vinho);text-align:center;margin:0 0 10px}
+h1 em{font-style:italic}
+.sub{color:var(--muted);text-align:center;margin:0 auto 34px;max-width:60ch}
+.op{max-width:940px;margin:0 auto 18px;background:var(--creme2);border-radius:22px;padding:28px 28px 42px}
+.op h2{font:400 26px/1.2 "Fraunces",Georgia,serif;color:var(--vinho);margin:0 0 6px}
 .op p{color:var(--muted);margin:0 0 30px;font-size:15px;max-width:66ch}
 .par{display:flex;flex-wrap:wrap;gap:26px 22px;justify-content:center;align-items:center}
-.ic{width:20px;height:20px;flex:none}
+.b svg.ic{width:18px;height:18px;flex:none;position:relative}
 
-/* ============ A · Tecla esmaltada ============
-   Tecla grossa e brilhante, como peça vidrada, com a espessura aparecendo embaixo.
-   No clique ela afunda até encostar: a lateral some e a sombra encolhe. */
-.tk{--c1:#8f2c42;--c2:#5c1322;--lado:#370811;--tx:#fbefe6;--chip:rgba(255,255,255,.16);
-  position:relative;display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 24px 0 10px;border-radius:18px;
-  font:700 17px/1 "Figtree";letter-spacing:-.01em;color:var(--tx);text-decoration:none;cursor:pointer;user-select:none;
-  background:linear-gradient(180deg,var(--c1),var(--c2));
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 -2px 5px rgba(0,0,0,.14),0 6px 0 var(--lado),0 14px 18px -6px rgba(60,18,24,.45);
-  transform:translateY(0);transition:transform .25s var(--mola),box-shadow .25s var(--mola)}
-.tk::before{content:"";position:absolute;left:10px;right:10px;top:4px;height:42%;border-radius:14px 14px 30px 30px;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,0));pointer-events:none}
-.tk .chip{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--chip);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-.tk:hover{transform:translateY(-2px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 -2px 5px rgba(0,0,0,.14),0 8px 0 var(--lado),0 18px 22px -6px rgba(60,18,24,.45)}
-.tk:active,.tk.aperta{transform:translateY(5px);transition-duration:.06s;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 -1px 3px rgba(0,0,0,.18),0 1px 0 var(--lado),0 3px 5px -2px rgba(60,18,24,.4)}
-.tk.rosa{--c1:#f7c9cb;--c2:#eba3a7;--lado:#c47680;--tx:#5c1322;--chip:rgba(255,255,255,.45)}
-.tk.verde{--c1:#dfe5c4;--c2:#c6cf9f;--lado:#8f9a62;--tx:#333c12;--chip:rgba(255,255,255,.45)}
-.tk.creme{--c1:#fffaf3;--c2:#f1e6d6;--lado:#cdbba2;--tx:#2a1418;--chip:#eba3a7}
+/* base comum: forma feita à mão (cantos diferentes), espessura embaixo e clique que afunda */
+.b{--lado:#0000;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;
+  border-radius:30px 34px 27px 36px/28px 30px 33px 27px;font:600 16px/1 "Figtree";text-decoration:none;cursor:pointer;user-select:none;
+  box-shadow:0 4px 0 var(--lado);transform:translateY(0);transition:transform .24s var(--mola),box-shadow .24s var(--mola)}
+.b:nth-child(2){border-radius:34px 28px 35px 29px/30px 34px 27px 31px}
+.b:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--lado)}
+.b:active,.b.aperta{transform:translateY(4px);box-shadow:0 0 0 var(--lado);transition-duration:.06s}
+.b span{position:relative}
 
-/* ============ B · Tecla de argila ============
-   Fosca, macia, cor de barro cru, saindo do fundo como botão de borracha de celular.
-   No clique ela entra no fundo (a sombra vira para dentro) e o selo esmaltado acende. */
-.ar{position:relative;display:inline-flex;align-items:center;gap:14px;height:62px;padding:0 10px 0 26px;border-radius:999px;
-  font:700 17px/1 "Figtree";letter-spacing:-.01em;color:var(--ink);text-decoration:none;cursor:pointer;user-select:none;
-  background:linear-gradient(160deg,#fbf6ee,#ece2d3);
-  box-shadow:-6px -6px 14px rgba(255,255,255,.9),7px 9px 18px rgba(120,90,70,.28),inset 0 0 0 1px rgba(255,255,255,.6);
-  transition:box-shadow .3s var(--mola),transform .3s var(--mola)}
-.ar .selo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;
-  background:radial-gradient(circle at 35% 28%,#a83a52,#5c1322 70%);box-shadow:inset 0 2px 2px rgba(255,255,255,.35),0 3px 8px rgba(92,19,34,.35);transition:transform .3s var(--mola),box-shadow .3s}
-.ar:hover{transform:translateY(-1px)}
-.ar:hover .selo{transform:translateX(2px)}
-.ar:active,.ar.aperta{transform:translateY(1px) scale(.985);transition-duration:.08s;
-  box-shadow:inset 5px 6px 12px rgba(120,90,70,.3),inset -5px -5px 12px rgba(255,255,255,.85),0 0 0 rgba(0,0,0,0)}
-.ar:active .selo,.ar.aperta .selo{transform:scale(.92);box-shadow:inset 0 2px 2px rgba(255,255,255,.35),0 0 0 6px rgba(235,163,167,.45)}
-.ar.zap .selo{background:radial-gradient(circle at 35% 28%,#6c7a33,#3f4a1c 70%);box-shadow:inset 0 2px 2px rgba(255,255,255,.3),0 3px 8px rgba(63,74,28,.35)}
-.ar.zap:active .selo,.ar.zap.aperta .selo{box-shadow:inset 0 2px 2px rgba(255,255,255,.3),0 0 0 6px rgba(198,207,159,.6)}
+/* A · Barro cru: terracota fosca com o grão do barro */
+.barro{--lado:var(--terra-lado);color:#fbf1e6;background:var(--barro) 0 0/180px,linear-gradient(170deg,#bd7256,var(--terra))}
+.barro.claro{--lado:var(--argila-lado);color:var(--cafe);background:var(--barro) 30px 10px/180px,linear-gradient(170deg,#ecd8c0,var(--argila))}
 
-/* ============ C · Etiqueta de ateliê ============
-   Mais leve: etiqueta clara com a bolinha do ícone, como as tags de status, com a borda
-   de baixo mais grossa (dá o clique). Serve para os botões menores do site. */
-.et{--f:#f6d9da;--b:#e3b1b5;--t:#5c1322;--bol:#5c1322;
-  display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 8px;border-radius:999px;
-  font:700 16.5px/1 "Figtree";color:var(--t);text-decoration:none;cursor:pointer;user-select:none;
-  background:var(--f);box-shadow:inset 0 0 0 1.5px var(--b),0 4px 0 var(--b);transform:translateY(0);transition:transform .22s var(--mola),box-shadow .22s var(--mola)}
-.et .bol{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bol);color:#fff}
-.et:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1.5px var(--b),0 5px 0 var(--b)}
-.et:active,.et.aperta{transform:translateY(4px);transition-duration:.06s;box-shadow:inset 0 0 0 1.5px var(--b),0 0 0 var(--b)}
-.et.verde{--f:#e4e8d0;--b:#b9c28f;--t:#333c12;--bol:#3f4a1c}
-.et.creme{--f:#fbf6ee;--b:#d9cbb6;--t:#2a1418;--bol:#eba3a7}
+/* B · Grés pintalgado: o creme do grés com pintinhas e um filete fino, como peça biscoitada */
+.gres{--lado:#cdb99c;color:var(--cafe);background:var(--gres) 0 0/200px,var(--areia);box-shadow:inset 0 0 0 1.5px #a98d72,0 4px 0 var(--lado)}
+.gres:hover{box-shadow:inset 0 0 0 1.5px #a98d72,0 5px 0 var(--lado)}
+.gres:active,.gres.aperta{box-shadow:inset 0 0 0 1.5px #a98d72,0 0 0 var(--lado)}
+.gres.salvia{--lado:var(--salvia-lado);color:#f7f3e8;background:var(--gres) 40px 20px/200px,var(--salvia);box-shadow:0 4px 0 var(--lado)}
+.gres.salvia:hover{box-shadow:0 5px 0 var(--lado)}.gres.salvia:active,.gres.salvia.aperta{box-shadow:0 0 0 var(--lado)}
 
-@media (max-width:600px){.par{flex-direction:column;align-items:stretch}.par>a{justify-content:center}}
-@media (prefers-reduced-motion:reduce){.tk,.ar,.et,.ar .selo{transition:none}}
+/* C · Mergulhado no esmalte: o grés cru em cima e a borda de baixo mergulhada no esmalte brilhante */
+.mergulho{--lado:#c9b497;--esm1:#a3ad86;--esm2:#6f7a52;color:var(--cafe);background:var(--gres) 0 0/200px,var(--areia);padding-bottom:6px}
+.mergulho .esmalte{position:absolute;left:0;right:0;bottom:0;height:17px;width:100%;z-index:-1}
+.mergulho .esmalte{transition:transform .3s var(--mola)}
+.mergulho:hover .esmalte{transform:translateY(-1px)}
+
+/* D · Seixo: pedra de rio, fosca e macia, sem espessura dura: no clique ela amassa um pouco */
+.seixo{color:var(--cafe);background:var(--barro) 0 0/180px,radial-gradient(120% 140% at 30% 20%,#f6eee2,#e3d3bd 70%);border-radius:34px 40px 30px 42px/30px 34px 26px 32px;min-height:58px;padding:0 30px;
+  box-shadow:inset -3px -4px 8px rgba(120,90,60,.18),inset 3px 3px 6px rgba(255,255,255,.6),0 8px 16px -6px rgba(90,60,40,.35)}
+.seixo:nth-child(2){border-radius:40px 32px 42px 30px/32px 28px 34px 30px}
+.seixo:hover{transform:translateY(-2px);box-shadow:inset -3px -4px 8px rgba(120,90,60,.18),inset 3px 3px 6px rgba(255,255,255,.6),0 12px 20px -6px rgba(90,60,40,.35)}
+.seixo:active,.seixo.aperta{transform:translateY(2px) scale(.97,.94);box-shadow:inset -2px -2px 6px rgba(120,90,60,.22),inset 2px 2px 5px rgba(255,255,255,.5),0 3px 6px -3px rgba(90,60,40,.35)}
+.seixo.musgo{color:#f4f1e6;background:var(--barro) 0 0/180px,radial-gradient(120% 140% at 30% 20%,#a2ad88,#6e7a55 75%)}
+
+@media (max-width:600px){.par{flex-direction:column;align-items:stretch}}
+@media (prefers-reduced-motion:reduce){.b{transition:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="jarra" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 2.8h6M10 2.8v3.1C7.2 7.4 5.6 9.9 5.6 13c0 4.4 2.7 8.2 6.4 8.2s6.4-3.8 6.4-8.2c0-3.1-1.6-5.6-4.4-7.1V2.8M7 12.4c3.4 1.4 6.6 1.4 10 0"/></symbol>
-  <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 01-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></symbol>
-  <symbol id="seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <defs>
+    <linearGradient id="esmVerde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7b18a"/><stop offset=".55" stop-color="#7c875c"/><stop offset="1" stop-color="#5e6843"/></linearGradient>
+    <linearGradient id="esmTerra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9805f"/><stop offset=".55" stop-color="#a65c40"/><stop offset="1" stop-color="#7f432d"/></linearGradient>
+  </defs>
+  <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M5 12.4c4.4-.5 8.8-.3 13 .1M13.2 6.6c1.9 2 3.6 3.7 5.6 5.8-2 1.9-3.8 3.7-5.7 5.6"/></symbol>
 </svg>
 
-<h1>Botões de tecla</h1>
-<p class="sub">Com cara de botão de celular: grossos, com espessura, e afundam quando você clica (no celular, aperte com o dedo). Nas cores e no acabamento das peças do ateliê.</p>
+<h1>Botões <em>naturais</em></h1>
+<p class="sub">Feitos com o que a cerâmica tem: barro cru, grés com pintinhas, esmalte e pedra de rio. A forma é um pouco torta, como peça feita à mão, e todos afundam quando você clica. O site continua com o botão atual até você escolher.</p>
 
 <section class="op">
-  <h2>A · Tecla esmaltada</h2>
-  <p>Uma tecla grossa e brilhante, como uma peça vidrada, com a espessura aparecendo embaixo. No clique ela afunda inteira até encostar no fundo e volta com um pulinho.</p>
+  <h2>A · Barro cru</h2>
+  <p>Terracota fosca com o grão do barro aparecendo, como uma peça antes de ir ao forno. O de baixo é a argila clara.</p>
   <div class="par">
-    <a class="tk" href="#"><span class="chip"><svg class="ic"><use href="#jarra"/></svg></span>Ver aulas e workshops</a>
-    <a class="tk rosa" href="#"><span class="chip"><svg class="ic"><use href="#zap"/></svg></span>Chamar no WhatsApp</a>
-  </div>
-  <div class="par" style="margin-top:26px">
-    <a class="tk creme" href="#"><span class="chip" style="color:#5c1322"><svg class="ic"><use href="#jarra"/></svg></span>Ver aulas e workshops</a>
-    <a class="tk verde" href="#"><span class="chip"><svg class="ic"><use href="#zap"/></svg></span>Chamar no WhatsApp</a>
+    <a class="b barro" href="#"><span>Ver aulas e workshops</span><svg class="ic"><use href="#seta"/></svg></a>
+    <a class="b barro claro" href="#"><svg class="ic"><use href="#zap"/></svg><span>Chamar no WhatsApp</span></a>
   </div>
 </section>
 
 <section class="op">
-  <h2>B · Tecla de argila</h2>
-  <p>Fosca e macia, na cor do barro cru, saindo do fundo como um botão de borracha de celular. Na ponta tem um selo redondo esmaltado. No clique, a tecla entra no fundo e o selo acende em volta.</p>
+  <h2>B · Grés pintalgado</h2>
+  <p>O creme do grés com as pintinhas escuras que ele tem de verdade, e um filete fino em volta. O principal é verde-sálvia, como um esmalte fosco de folha.</p>
   <div class="par">
-    <a class="ar" href="#">Ver aulas e workshops<span class="selo"><svg class="ic"><use href="#seta"/></svg></span></a>
-    <a class="ar zap" href="#">Chamar no WhatsApp<span class="selo"><svg class="ic"><use href="#zap"/></svg></span></a>
+    <a class="b gres salvia" href="#"><span>Ver aulas e workshops</span><svg class="ic"><use href="#seta"/></svg></a>
+    <a class="b gres" href="#"><svg class="ic"><use href="#zap"/></svg><span>Chamar no WhatsApp</span></a>
   </div>
 </section>
 
 <section class="op">
-  <h2>C · Etiqueta de ateliê</h2>
-  <p>Mais leve, parecida com as etiquetas das suas referências: fundo clarinho, bolinha com o ícone e uma borda mais grossa embaixo, que some quando você clica. Boa para os botões menores do site.</p>
+  <h2>C · Mergulhado no esmalte</h2>
+  <p>Como uma caneca mergulhada no esmalte: o grés cru em cima e a borda de baixo coberta de esmalte brilhante, com a linha ondulada da tinta escorrendo.</p>
   <div class="par">
-    <a class="et" href="#"><span class="bol"><svg class="ic"><use href="#jarra"/></svg></span>Ver aulas e workshops</a>
-    <a class="et verde" href="#"><span class="bol"><svg class="ic"><use href="#zap"/></svg></span>Chamar no WhatsApp</a>
-    <a class="et creme" href="#"><span class="bol" style="color:#5c1322"><svg class="ic"><use href="#seta"/></svg></span>Como chegar</a>
+    <a class="b mergulho" href="#"><span>Ver aulas e workshops</span><svg class="ic"><use href="#seta"/></svg><svg class="esmalte" viewBox="0 0 300 17" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#esmVerde)" d="M0 7C22 3 38 10 62 7s44-6 70-2 40 5 64 2 42-6 62-3 30 4 42 3V17H0Z"/><path fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.4" d="M14 8.5c18-2 32 1 50-1.4M180 6.2c14-1 24 .5 38-.8"/></svg></a>
+    <a class="b mergulho terra" href="#"><svg class="ic"><use href="#zap"/></svg><span>Chamar no WhatsApp</span><svg class="esmalte" viewBox="0 0 300 17" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#esmTerra)" d="M0 6c18 3 40-4 66-1s38 6 66 2 44-5 66-1 40 4 60 0 30-3 42-1V17H0Z"/><path fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.4" d="M20 7.3c16 1.4 30-.6 44-1.6M200 5.4c14 1.2 26 1.4 40-.4"/></svg></a>
+  </div>
+</section>
+
+<section class="op">
+  <h2>D · Seixo</h2>
+  <p>Uma pedra de rio lisa e fosca, com forma de seixo. Não tem borda dura: quando você aperta, ela amassa um pouquinho, como argila mole.</p>
+  <div class="par">
+    <a class="b seixo musgo" href="#"><span>Ver aulas e workshops</span><svg class="ic"><use href="#seta"/></svg></a>
+    <a class="b seixo" href="#"><svg class="ic"><use href="#zap"/></svg><span>Chamar no WhatsApp</span></a>
   </div>
 </section>
 
 <script>
-// no celular: o botão afunda no toque e o aparelho dá um toque leve (onde o navegador permite)
-document.querySelectorAll('.tk,.ar,.et').forEach(b=>{
+document.querySelectorAll('.b').forEach(b=>{
   b.addEventListener('pointerdown',e=>{b.classList.add('aperta');if(e.pointerType==='touch'&&navigator.vibrate)navigator.vibrate(8)});
   ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>setTimeout(()=>b.classList.remove('aperta'),90)));
-  b.addEventListener('click',e=>{if(b.getAttribute('href')==='#')e.preventDefault()});
+  b.addEventListener('click',e=>e.preventDefault());
 });
 </script>
 </body>
