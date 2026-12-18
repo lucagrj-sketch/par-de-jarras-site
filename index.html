@@ -7,13 +7,14 @@
 <meta name="description" content="Par de Jarras: ateliê de cerâmica e artes no Brooklin, São Paulo. Peças moldadas e pintadas à mão, aulas de cerâmica, workshop de pintura de prato ralador, férias no ateliê e eventos.">
 <meta property="og:title" content="Par de Jarras — ateliê de cerâmica no Brooklin">
 <meta property="og:description" content="Peças moldadas e pintadas à mão, aulas, workshops e eventos no Brooklin, São Paulo.">
-<meta property="og:image" content="assets/prato-verde.webp?v=202612181032">
+<meta property="og:image" content="assets/prato-verde.webp?v=202612181043">
 <meta name="theme-color" content="#ece4d8">
-<link rel="icon" href="assets/prato-verde.webp?v=202612181032">
+<link rel="icon" href="assets/prato-verde.webp?v=202612181043">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/prato-verde-cru.webp?v=202612181032">
+<link rel="preload" as="image" href="assets/torno-copo.webp?v=202612181043" fetchpriority="high">
+<link rel="preload" as="image" href="assets/prato-verde-cru.webp?v=202612181043">
 <style>
 :root{--creme:#ece4d8;--creme2:#f4eee5;--vinho:#5c1322;--vinho2:#7d1d30;--rosa:#eba3a7;--verde:#3f4a1c;--ink:#2a1418;--muted:#6d5a52;--line:rgba(42,20,24,.14);--serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--hand:"Caveat","Segoe Print",cursive;--gut:clamp(18px,4vw,56px);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -91,7 +92,7 @@ img,video,canvas{display:block;max-width:100%}
 .giro:hover .dica,.giro:focus-visible .dica{opacity:1;transform:translate(0,-50%)}
 @media(hover:none){.giro .dica{display:none}}
 </style>
-<button class="giro" id="giro" type="button" aria-label="Voltar ao topo"><img id="giroImg" src="assets/prato-verde.webp?v=202612181032" alt="" width="132" height="132"><span class="dica" aria-hidden="true">Voltar ao topo</span></button>
+<button class="giro" id="giro" type="button" aria-label="Voltar ao topo"><img id="giroImg" src="assets/prato-verde.webp?v=202612181043" alt="" width="132" height="132"><span class="dica" aria-hidden="true">Voltar ao topo</span></button>
 
 <main id="conteudo">
 
@@ -107,6 +108,8 @@ img,video,canvas{display:block;max-width:100%}
 .torno{-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
 .quadro img,.quadro canvas{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
 .quadro img{opacity:0}.quadro img.on{opacity:1}
+.torno canvas{position:absolute;inset:0;width:100%;height:100%}
+.torno{background:url(assets/torno-poster.webp?v=202612181043) center/100% no-repeat}.torno.pronto{background:none}
 .mesa canvas{inset:7%;width:86%;height:86%;filter:drop-shadow(0 22px 30px rgba(60,30,20,.22))}
 .pincel{position:absolute;left:0;top:0;width:clamp(90px,22%,140px);pointer-events:none;transform-origin:0 0;opacity:0;transition:opacity .2s}
 .pincel.on{opacity:1}
@@ -166,8 +169,7 @@ img,video,canvas{display:block;max-width:100%}
 .pecas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,28px);margin-top:clamp(18px,4vh,44px)}
 .peca{position:relative}
 .peca .q{position:relative;aspect-ratio:1}
-.peca img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
-.peca img.on{opacity:1}
+.peca canvas{position:absolute;inset:0;width:100%;height:100%}
 .peca h3{font-size:clamp(18px,1.6vw,24px);text-align:center;margin-top:6px}
 .barra{height:3px;background:var(--line);border-radius:3px;margin-top:clamp(18px,4vh,36px);overflow:hidden}
 .barra i{display:block;height:100%;width:0;background:var(--vinho)}
@@ -238,7 +240,7 @@ img,video,canvas{display:block;max-width:100%}
 </style>
 <section id="atelie" aria-labelledby="h-atelie">
   <div class="wrap">
-    <video src="assets/placa.mp4?v=202612181032" poster="assets/placa.webp?v=202612181032" muted loop playsinline preload="metadata" aria-label="Placa de barro sendo entalhada com o nome par de jarras" id="placa"></video>
+    <video src="assets/placa.mp4?v=202612181043" poster="assets/placa.webp?v=202612181043" muted loop playsinline preload="metadata" aria-label="Placa de barro sendo entalhada com o nome par de jarras" id="placa"></video>
     <div>
       <h2 id="h-atelie">Um espaço para criar, experimentar e se conectar com a arte</h2>
       <p>O Par de Jarras abriu em novembro de 2026, no Brooklin. É um ateliê de sócias onde tem cerâmica, pintura, bordado e muito encontro em volta da mesa.</p>
@@ -269,10 +271,10 @@ img,video,canvas{display:block;max-width:100%}
   <div class="wrap">
     <div class="cab"><h2 id="h-aulas">Aulas e workshops</h2><p>Turmas pequenas e material incluído. Ninguém precisa saber nada antes de chegar.</p></div>
     <div class="cards">
-      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-prateleira.webp?v=202612181032" alt="Prateleira do ateliê com livros de cerâmica e uma peça de barro" loading="lazy"></div><div class="t"><h3>Cerâmica</h3><p>Modelagem à mão e torno, do bolo de barro até a peça queimada.</p><span class="m">Grade de horários pelo WhatsApp</span></div></a>
-      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-pintura.webp?v=202612181032" alt="Aluna pintando um prato ralador no ateliê" loading="lazy"></div><div class="t"><h3>Pinte o seu prato</h3><p>Workshop de um dia: você pinta um prato ralador do zero e leva para casa depois da queima.</p><span class="m">Última turma: sábado, 10h às 13h, R$ 390</span></div></a>
-      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-ferias.webp?v=202612181032" alt="Plaquinha de barro escrita Férias no Ateliê na prateleira" loading="lazy"></div><div class="t"><h3>Férias no Ateliê</h3><p>Adultos, crianças e adolescentes trocando um pouco de tela por barro, tinta e linha.</p><span class="m">Datas e vagas pelo WhatsApp</span></div></a>
-      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-cozinha.webp?v=202612181032" alt="Bancada do ateliê com peças de cerâmica, pão e tomates" loading="lazy"></div><div class="t"><h3>Eventos</h3><p>Aniversários e encontros no ateliê, com uma atividade de arte no meio da festa.</p><span class="m">Orçamento pelo WhatsApp</span></div></a>
+      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-prateleira.webp?v=202612181043" alt="Prateleira do ateliê com livros de cerâmica e uma peça de barro" loading="lazy"></div><div class="t"><h3>Cerâmica</h3><p>Modelagem à mão e torno, do bolo de barro até a peça queimada.</p><span class="m">Grade de horários pelo WhatsApp</span></div></a>
+      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-pintura.webp?v=202612181043" alt="Aluna pintando um prato ralador no ateliê" loading="lazy"></div><div class="t"><h3>Pinte o seu prato</h3><p>Workshop de um dia: você pinta um prato ralador do zero e leva para casa depois da queima.</p><span class="m">Última turma: sábado, 10h às 13h, R$ 390</span></div></a>
+      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-ferias.webp?v=202612181043" alt="Plaquinha de barro escrita Férias no Ateliê na prateleira" loading="lazy"></div><div class="t"><h3>Férias no Ateliê</h3><p>Adultos, crianças e adolescentes trocando um pouco de tela por barro, tinta e linha.</p><span class="m">Datas e vagas pelo WhatsApp</span></div></a>
+      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-cozinha.webp?v=202612181043" alt="Bancada do ateliê com peças de cerâmica, pão e tomates" loading="lazy"></div><div class="t"><h3>Eventos</h3><p>Aniversários e encontros no ateliê, com uma atividade de arte no meio da festa.</p><span class="m">Orçamento pelo WhatsApp</span></div></a>
     </div>
   </div>
 </section>
@@ -364,7 +366,7 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
   function dados(im){ const c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0,S,S); return x.getImageData(0,0,S,S); }
   async function prepara(k){
     if(cache[k]) return cache[k];
-    const [p,c,o]=await Promise.all([carrega(`assets/prato-${k}.webp?v=202612181032`),carrega(`assets/prato-${k}-cru.webp?v=202612181032`),carrega(`assets/prato-${k}-ordem.png?v=202612181032`)]);
+    const [p,c,o]=await Promise.all([carrega(`assets/prato-${k}.webp?v=202612181043`),carrega(`assets/prato-${k}-cru.webp?v=202612181043`),carrega(`assets/prato-${k}-ordem.png?v=202612181043`)]);
     const pd=dados(p), cd=dados(c), od=dados(o).data;
     const listas=Array.from({length:F+1},()=>[]);
     for(let i=0,n=S*S;i<n;i++){ const v=od[i*4]; if(v>0&&v<=F) listas[v].push(i*4); }
@@ -383,7 +385,7 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
     const entra=[[-28,.0],[-14,.6],[-5,1],[0,1]];
     if(RM){ g.putImageData(d.pd,0,0); return; }
     let e=0; (function passo(){ const [x,o]=entra[e]; g.putImageData(img,0,0); tela.style.translate=`${x}% 0`; tela.style.opacity=o; treme(); e++; if(e<entra.length) timer=setTimeout(passo,1000/FPS); else { quadro=0; timer=setTimeout(pinta,450); } })();
-    prepara(LISTA[(atual+1)%LISTA.length][0]);
+    setTimeout(()=>prepara(LISTA[(atual+1)%LISTA.length][0]),2500);
   }
   function pinta(){
     const k=LISTA[atual][0], d=cache[k]; quadro++;
@@ -401,43 +403,56 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
 
 /* ---------- stop motion: as peças subindo no torno, uma de cada vez ---------- */
 {
+  // desenha cada quadro numa tela só: o quadro anterior fica até o próximo estar pronto (sem piscar no iPhone)
   const box=$('#torno'), nomeEl=$('#pecaNome'), FPS=7;
   const ROTEIRO={"copo":["centrar","centrar+","centrar+","centrar+","abrir","abrir+","abrir+","abrir o piso","abrir o piso+","abrir o piso+","abrir o piso+","1ª puxada","1ª puxada+","1ª puxada+","2ª puxada","2ª puxada+","2ª puxada+","3ª puxada","3ª puxada+","3ª puxada+","dar forma","dar forma+","dar forma+","forma final","secando","seca"],"jarra":["centrar","centrar+","centrar+","centrar+","abrir","abrir+","abrir+","abrir o piso","abrir o piso+","abrir o piso+","abrir o piso+","1ª puxada","1ª puxada+","1ª puxada+","2ª puxada","2ª puxada+","2ª puxada+","3ª puxada","3ª puxada+","3ª puxada+","dar forma","dar forma+","dar forma+","forma final","alça","alça","alça","alça","tampa","tampa","tampa","secando","seca"],"caneca":["centrar","centrar+","centrar+","centrar+","abrir","abrir+","abrir+","abrir o piso","abrir o piso+","abrir o piso+","abrir o piso+","1ª puxada","1ª puxada+","1ª puxada+","2ª puxada","2ª puxada+","2ª puxada+","3ª puxada","3ª puxada+","3ª puxada+","dar forma","dar forma+","dar forma+","forma final","alça","alça","alça","alça","secando","seca"],"xicara":["centrar","centrar+","centrar+","centrar+","abrir","abrir+","abrir+","abrir o piso","abrir o piso+","abrir o piso+","abrir o piso+","1ª puxada","1ª puxada+","1ª puxada+","2ª puxada","2ª puxada+","2ª puxada+","3ª puxada","3ª puxada+","3ª puxada+","dar forma","dar forma+","dar forma+","forma final","dedo","dedo","dedo","secando","seca"]};
   const PECAS=[['copo','Copo'],['jarra','Jarra com tampa'],['caneca','Xícara cônica'],['xicara','Xícara']];
   const PAUSA={'centrar':500,'forma final':250,'alça':160,'tampa':140,'dedo':180,'secando':120,'seca':1900};
-  let N=0;
-  const pad=i=>(i<10?'0':'')+i, src=(k,i)=>`assets/torno-${k}-${pad(i)}.webp?v=202612181032`;
-  const cache={};
-  function carrega(k){ if(cache[k]) return cache[k]; cache[k]=Promise.all(Array.from({length:ROTEIRO[k].length},(_,i)=>new Promise(ok=>{ const im=new Image(); im.decoding='async'; im.alt=''; im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>ok(im)); }; im.onerror=()=>ok(im); im.src=src(k,i); }))); return cache[k]; }
-  let p=0, f=0, ims=[], t=null, parado=false;
-  function mostra(i){ const ant=ims[f]; f=i; ims[f].classList.add('on'); if(ant&&ant!==ims[f]) ant.classList.remove('on'); }
+  const F=520, COL=6;
+  const tela=document.createElement('canvas'); tela.width=tela.height=F; box.appendChild(tela);
+  const g=tela.getContext('2d');
+  const cache=new Map();
+  // uma imagem por peça (todos os quadros juntos): baixa de uma vez e só começa quando estiver pronta
+  function carrega(k){
+    if(cache.has(k)) return cache.get(k);
+    const pr=new Promise(ok=>{ const im=new Image(); im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>ok(im)); }; im.onerror=()=>ok(null); im.src=`assets/torno-${k}.webp?v=202612181043`; });
+    cache.set(k,pr); while(cache.size>2) cache.delete(cache.keys().next().value);
+    return pr;
+  }
+  let p=0, f=0, folha=null, total=0, t=null, parado=false;
+  function mostra(i){ if(!folha) return; f=i; g.clearRect(0,0,F,F); g.drawImage(folha,(i%COL)*F,Math.floor(i/COL)*F,F,F,0,0,F,F); if(!box.classList.contains('pronto')){ box.classList.add('pronto'); dispatchEvent(new Event('torno-pronto')); } }
   async function peca(j){
     p=(j+PECAS.length)%PECAS.length; const [k,n]=PECAS[p];
-    const lista=await carrega(k); N=lista.length; box.replaceChildren(...lista); ims=lista; f=0; ims.forEach(im=>im.classList.remove('on'));
+    const im=await carrega(k); if(!im){ t=setTimeout(()=>peca(p+1),1500); return; }
+    folha=im; total=ROTEIRO[k].length;
     nomeEl.textContent=n; box.setAttribute('aria-label',`${n} subindo no torno, quadro a quadro`);
-    carrega(PECAS[(p+1)%PECAS.length][0]);
-    if(RM){ mostra(N-1); return; }
-    mostra(0); t=setTimeout(passo,(PAUSA[ROTEIRO[k][0]]||0)+1000/FPS);
+    const prox=PECAS[(p+1)%PECAS.length][0]; setTimeout(()=>carrega(prox),400);
+    if(RM){ mostra(total-1); return; }
+    mostra(0); t=setTimeout(passo,PAUSA.centrar+1000/FPS);
   }
-  function passo(){ if(parado){ t=setTimeout(passo,500); return; }
-    if(f>=N-1){ peca(p+1); return; }
-    mostra(f+1); const nome=ROTEIRO[PECAS[p][0]][f]; t=setTimeout(passo,(f===0?PAUSA.centrar:(PAUSA[nome]||0))+1000/FPS); }
+  function passo(){ if(parado||document.hidden){ t=setTimeout(passo,400); return; }
+    if(f>=total-1){ peca(p+1); return; }
+    mostra(f+1); const nome=ROTEIRO[PECAS[p][0]][f]; t=setTimeout(passo,(PAUSA[nome]||0)+1000/FPS); }
   new IntersectionObserver(es=>{ parado=!es[0].isIntersecting; },{threshold:.2}).observe(box);
   peca(0);
 }
 
 /* ---------- stop motion: moldagem conforme o scroll ---------- */
 {
-  const PECAS=[['xicara','Xícara com pires'],['copo','Copo'],['jarra','Jarra com tampa'],['caneca','Xícara cônica']], N=9;
+  const PECAS=[['xicara','Xícara com pires'],['copo','Copo'],['jarra','Jarra com tampa'],['caneca','Xícara cônica']], N=9, F=480;
   const caixa=$('#pecas'), sec=$('#moldagem'), barra=$('#barra'), etapas=[...$('#etapas').children];
-  caixa.innerHTML=PECAS.map(([k,n])=>`<div class="peca"><div class="q" data-k="${k}">${Array.from({length:N},(_,i)=>`<img src="assets/molde-${k}-${i}.webp?v=202612181032" alt="" ${i?'loading="lazy"':''} decoding="async">`).join('')}</div><h3>${n}</h3></div>`).join('');
-  const qs=[...caixa.querySelectorAll('.q')]; const ult=qs.map(()=>-1);
-  qs.forEach(q=>q.setAttribute('role','img')); qs.forEach((q,i)=>q.setAttribute('aria-label',`${PECAS[i][1]} sendo moldada no torno`));
+  caixa.innerHTML=PECAS.map(([k,n])=>`<div class="peca"><div class="q" role="img" aria-label="${n} sendo moldada no torno"><canvas width="${F}" height="${F}"></canvas></div><h3>${n}</h3></div>`).join('');
+  const qs=[...caixa.querySelectorAll('.q')], cs=qs.map(q=>q.firstChild.getContext('2d')), folhas=PECAS.map(()=>null), ult=qs.map(()=>-1);
+  let pedido=false;
+  function pede(){ if(pedido) return; pedido=true; PECAS.forEach(([k],i)=>{ const im=new Image(); im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{ folhas[i]=im; ult[i]=-1; quadros(); }); }; im.src=`assets/molde-${k}.webp?v=202612181043`; }); }
+  let tornoOk=false, perto=false; addEventListener('torno-pronto',()=>{ tornoOk=true; if(perto) pede(); },{once:true}); setTimeout(()=>{ tornoOk=true; if(perto) pede(); },8000);
+  new IntersectionObserver(es=>{ perto=es[0].isIntersecting; if(perto && (tornoOk || es[0].boundingClientRect.top<innerHeight)) pede(); },{rootMargin:'900px 0px'}).observe(sec);
   function quadros(){
     const r=sec.getBoundingClientRect(), tot=sec.offsetHeight-innerHeight; const p=clamp(-r.top/tot);
     barra.style.width=(p*100).toFixed(1)+'%';
     const et=Math.min(4,Math.floor(p*5.2)); etapas.forEach((li,i)=>li.classList.toggle('on',i===et));
-    qs.forEach((q,i)=>{ const pi=clamp((p-.04-i*.05)/.78); const f=RM? N-1 : Math.min(N-1,Math.floor(pi*N)); if(f!==ult[i]){ const ims=q.children; if(ult[i]>=0) ims[ult[i]].classList.remove('on'); ims[f].classList.add('on'); ult[i]=f;
+    qs.forEach((q,i)=>{ if(!folhas[i]) return; const pi=clamp((p-.04-i*.05)/.78); const f=RM? N-1 : Math.min(N-1,Math.floor(pi*N));
+      if(f!==ult[i]){ ult[i]=f; const c=cs[i]; c.clearRect(0,0,F,F); c.drawImage(folhas[i],(f%3)*F,Math.floor(f/3)*F,F,F,0,0,F,F);
         if(!RM) q.style.transform=`translate(${rnd(-2,2).toFixed(1)}px,${rnd(-1.5,1.5).toFixed(1)}px) rotate(${rnd(-.8,.8).toFixed(2)}deg)`; } });
   }
   addEventListener('scroll',quadros,{passive:true}); addEventListener('resize',quadros); quadros();
@@ -446,7 +461,7 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
 /* ---------- galeria de pratos ---------- */
 {
   const t=$('#trilho');
-  t.innerHTML=LISTA.map(([k,n])=>`<a class="prato" href="https://wa.link/644veo" target="_blank" rel="noopener"><img class="disco" src="assets/prato-${k}.webp?v=202612181032" alt="Prato ralador ${n.toLowerCase()}, pintado à mão" loading="lazy" width="400" height="400"><h3>${n}</h3><span>Encomendar</span></a>`).join('');
+  t.innerHTML=LISTA.map(([k,n])=>`<a class="prato" href="https://wa.link/644veo" target="_blank" rel="noopener"><img class="disco" src="assets/prato-${k}.webp?v=202612181043" alt="Prato ralador ${n.toLowerCase()}, pintado à mão" loading="lazy" width="400" height="400"><h3>${n}</h3><span>Encomendar</span></a>`).join('');
   const passo=()=>t.querySelector('.prato').getBoundingClientRect().width+24;
   $('#antes').addEventListener('click',()=>t.scrollBy({left:-passo(),behavior:RM?'auto':'smooth'}));
   $('#depois').addEventListener('click',()=>t.scrollBy({left:passo(),behavior:RM?'auto':'smooth'}));
