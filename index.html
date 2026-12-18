@@ -112,6 +112,11 @@ footer{padding:28px 6vw 130px;display:flex;justify-content:space-between;flex-wr
 .plaquinha .t3{font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.06em;margin-top:8px;color:#7d5f49}
 .plaquinha .letra{display:inline-block;opacity:0;transform:translateY(6px) rotate(-3deg)}
 @media(max-width:900px){.plaquinha{width:230px;bottom:3vh}.plaquinha .t1{font-size:1.7rem}}
+
+@keyframes placaForma{0%{opacity:0;transform:scale(.55) rotate(-5deg)}12%{opacity:1;transform:scale(1.04) rotate(-1deg)}18%{transform:scale(1) rotate(-1.5deg)}82%{opacity:1;transform:scale(1) rotate(0)}92%,100%{opacity:0;transform:scale(.92)}}
+.plaquinha{animation:placaForma 9s var(--ease) infinite}
+@keyframes risca{0%,18%{opacity:0;transform:translateY(6px) rotate(-3deg)}30%,82%{opacity:1;transform:none}92%,100%{opacity:0}}
+.plaquinha .letra{animation:risca 9s ease infinite}
 </style>
 </head>
 <body>
@@ -203,12 +208,98 @@ footer{padding:28px 6vw 130px;display:flex;justify-content:space-between;flex-wr
 
 <footer><span class="mono">Rua Nova York, 986 — Brooklin, SP</span><span class="mono">@parde.jarras</span></footer>
 
+
+<script>
+/* MOTOR VANILLA — roda mesmo se biblioteca externa falhar */
+(function(){
+var disco=document.getElementById('pratoDisco');
+var pecas=[].slice.call(document.querySelectorAll('.peca'));
+var trilho=document.getElementById('trilho');
+var fotoEspaco=document.getElementById('fotoEspaco');
+var rot=0,rotAlvo=0,yAnt=window.scrollY,vel=0;
+window.__rotAlvo=function(d){rotAlvo+=d;};
+addEventListener('wheel',function(e){rotAlvo+=e.deltaY*0.45;},{passive:true});
+var toqueY=null;
+addEventListener('touchstart',function(e){toqueY=e.touches[0].clientY;},{passive:true});
+addEventListener('touchmove',function(e){if(toqueY!==null){rotAlvo+=(toqueY-e.touches[0].clientY)*0.9;toqueY=e.touches[0].clientY;}},{passive:true});
+document.querySelectorAll('[data-riscar]').forEach(function(el,i){
+  var txt=el.textContent;el.innerHTML='';
+  [].forEach.call(txt,function(c,j){
+    if(c===' '){el.appendChild(document.createTextNode(' '));return;}
+    var s=document.createElement('span');s.className='letra';s.textContent=c;
+    s.style.animationDelay=(i*0.55+j*0.055)+'s';el.appendChild(s);
+  });
+});
+(function loop(){
+  var y=window.scrollY,d=y-yAnt;yAnt=y;
+  rotAlvo+=d*0.85;rot+=(rotAlvo-rot)*0.09;vel=vel*0.86+d*0.14;
+  if(disco)disco.style.transform='rotate('+rot+'deg)';
+  var incl=Math.max(-6,Math.min(6,vel*0.10));
+  var canto=document.getElementById('pratoCanto');
+  if(canto)canto.style.transform='translateY('+incl+'px)';
+  pecas.forEach(function(pc){
+    var v=parseFloat(pc.dataset.vel),g=parseFloat(pc.dataset.giro);
+    pc.style.transform='translateY('+(-y*v)+'px) rotate('+(g+incl*0.7)+'deg)';
+  });
+  if(trilho){var max=trilho.scrollWidth-innerWidth;
+    var prog=Math.min(1,Math.max(0,(y-innerHeight*0.55)/(innerHeight*1.4)));
+    trilho.style.transform='translateX('+(-max*prog)+'px)';}
+  if(fotoEspaco){var r=fotoEspaco.getBoundingClientRect();
+    var pp=(r.top+r.height/2-innerHeight/2)/innerHeight;
+    fotoEspaco.style.transform='rotate('+(pp*-1.6)+'deg) translateY('+(pp*26)+'px)';}
+  requestAnimationFrame(loop);
+})();
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+<script>
+/* MOTOR VANILLA — roda mesmo se biblioteca externa falhar */
+(function(){
+var disco=document.getElementById('pratoDisco');
+var pecas=[].slice.call(document.querySelectorAll('.peca'));
+var trilho=document.getElementById('trilho');
+var fotoEspaco=document.getElementById('fotoEspaco');
+var rot=0,rotAlvo=0,yAnt=window.scrollY,vel=0;
+window.__rotAlvo=function(d){rotAlvo+=d;};
+addEventListener('wheel',function(e){rotAlvo+=e.deltaY*0.45;},{passive:true});
+var toqueY=null;
+addEventListener('touchstart',function(e){toqueY=e.touches[0].clientY;},{passive:true});
+addEventListener('touchmove',function(e){if(toqueY!==null){rotAlvo+=(toqueY-e.touches[0].clientY)*0.9;toqueY=e.touches[0].clientY;}},{passive:true});
+document.querySelectorAll('[data-riscar]').forEach(function(el,i){
+  var txt=el.textContent;el.innerHTML='';
+  [].forEach.call(txt,function(c,j){
+    if(c===' '){el.appendChild(document.createTextNode(' '));return;}
+    var s=document.createElement('span');s.className='letra';s.textContent=c;
+    s.style.animationDelay=(i*0.55+j*0.055)+'s';el.appendChild(s);
+  });
+});
+(function loop(){
+  var y=window.scrollY,d=y-yAnt;yAnt=y;
+  rotAlvo+=d*0.85;rot+=(rotAlvo-rot)*0.09;vel=vel*0.86+d*0.14;
+  if(disco)disco.style.transform='rotate('+rot+'deg)';
+  var incl=Math.max(-6,Math.min(6,vel*0.10));
+  var canto=document.getElementById('pratoCanto');
+  if(canto)canto.style.transform='translateY('+incl+'px)';
+  pecas.forEach(function(pc){
+    var v=parseFloat(pc.dataset.vel),g=parseFloat(pc.dataset.giro);
+    pc.style.transform='translateY('+(-y*v)+'px) rotate('+(g+incl*0.7)+'deg)';
+  });
+  if(trilho){var max=trilho.scrollWidth-innerWidth;
+    var prog=Math.min(1,Math.max(0,(y-innerHeight*0.55)/(innerHeight*1.4)));
+    trilho.style.transform='translateX('+(-max*prog)+'px)';}
+  if(fotoEspaco){var r=fotoEspaco.getBoundingClientRect();
+    var pp=(r.top+r.height/2-innerHeight/2)/innerHeight;
+    fotoEspaco.style.transform='rotate('+(pp*-1.6)+'deg) translateY('+(pp*26)+'px)';}
+  requestAnimationFrame(loop);
+})();
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
 const reduzido=matchMedia('(prefers-reduced-motion: reduce)').matches;
-gsap.registerPlugin(ScrollTrigger);
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
 if(!reduzido){
   const lenis=new Lenis({duration:1.15,smoothTouch:false});
   lenis.on('scroll',ScrollTrigger.update);
@@ -219,36 +310,6 @@ gsap.utils.toArray('.reveal').forEach(el=>{
   gsap.to(el,{opacity:1,y:0,duration:1.05,ease:'expo.out',
     scrollTrigger:{trigger:el,start:'top 88%',once:true}});
 });
-/* MOTOR ÚNICO DE ROLAGEM: tudo lê o scrollY a cada frame.
-   Prato do canto gira nos dois sentidos com inércia; pecinhas do hero
-   derivam em velocidades diferentes; a faixa desliza; o espaço inclina. */
-const disco=document.getElementById('pratoDisco');
-const pecas=[...document.querySelectorAll('.peca')];
-const trilho=document.getElementById('trilho');
-const fotoEspaco=document.getElementById('fotoEspaco');
-let rot=0,rotAlvo=0,yAnt=scrollY,vel=0;
-(function motor(){
-  const y=scrollY,d=y-yAnt;yAnt=y;
-  rotAlvo+=d*0.85;                       /* desce gira pra um lado, sobe pro outro */
-  rot+=(rotAlvo-rot)*0.09;              /* inércia do torno */
-  vel=vel*0.86+d*0.14;
-  disco.style.transform=`rotate(${rot}deg)`;
-  const inclina=Math.max(-6,Math.min(6,vel*0.10));
-  document.getElementById('pratoCanto').style.transform=`translateY(${inclina}px)`;
-  pecas.forEach(p=>{
-    const v=parseFloat(p.dataset.vel),g=parseFloat(p.dataset.giro);
-    p.style.transform=`translateY(${-y*v}px) rotate(${g+inclina*0.7}deg)`;
-  });
-  const max=trilho.scrollWidth-innerWidth;
-  const prog=Math.min(1,Math.max(0,(y-innerHeight*0.55)/(innerHeight*1.4)));
-  trilho.style.transform=`translateX(${-max*prog}px)`;
-  if(fotoEspaco){
-    const r=fotoEspaco.getBoundingClientRect();
-    const p=(r.top+r.height/2-innerHeight/2)/innerHeight;
-    fotoEspaco.style.transform=`rotate(${p*-1.6}deg) translateY(${p*26}px)`;
-  }
-  requestAnimationFrame(motor);
-})();
 /* MOLDAGEM: etapa no centro da tela troca a foto do palco e a cor do fundo */
 const fotosPalco=[...document.querySelectorAll('#palco img')];
 const selo=document.getElementById('selo');
@@ -269,27 +330,11 @@ ScrollTrigger.create({trigger:'.final',start:'top 65%',
   onEnter:()=>document.body.style.backgroundColor='#F2C4B8',
   onLeaveBack:()=>document.body.style.backgroundColor='#F4EAD9'});
 
-/* PLAQUINHA: o barro se forma liso, depois o texto é riscado letra a letra; repete */
-document.querySelectorAll('[data-riscar]').forEach(el=>{
-  el.innerHTML=[...el.textContent].map(c=>c===' '?' ':`<span class="letra">${c}</span>`).join('');
-});
-const tlPlaque=gsap.timeline({repeat:-1,repeatDelay:2.6,delay:.7});
-tlPlaque.fromTo('#plaquinha',{scale:.55,rotate:-5,opacity:0},{scale:1,rotate:-1.5,opacity:1,duration:1.15,ease:'expo.out'})
- .fromTo('#barroPath',{scale:.82,transformOrigin:'50% 50%'},{scale:1,duration:1.15,ease:'elastic.out(1,.55)'},'<')
- .to('#plaquinha .letra',{opacity:1,y:0,rotate:0,duration:.34,ease:'power2.out',stagger:.055},'-=.35')
- .to('#plaquinha',{rotate:0,duration:.6,ease:'sine.inOut'})
- .to('#plaquinha',{opacity:0,scale:.92,duration:.7,ease:'power2.in'},'+=2.2')
- .set('#plaquinha .letra',{opacity:0,y:6,rotate:-3});
-/* giro também direto da roda/toque, sem depender só do scroll */
-addEventListener('wheel',e=>{rotAlvo+=e.deltaY*0.45;},{passive:true});
-let toqueY=null;
-addEventListener('touchstart',e=>{toqueY=e.touches[0].clientY;},{passive:true});
-addEventListener('touchmove',e=>{if(toqueY!==null){rotAlvo+=(toqueY-e.touches[0].clientY)*0.9;toqueY=e.touches[0].clientY;}},{passive:true});
 /* KINTSUGI */
 const kp=document.getElementById('kintsugiPath'),L=kp.getTotalLength();
 kp.style.strokeDasharray=L;kp.style.strokeDashoffset=reduzido?0:L;
 gsap.to(kp,{strokeDashoffset:0,duration:1.8,ease:'power2.inOut',
-  scrollTrigger:{trigger:'.kintsugi',start:'top 86%',once:true}});
+  scrollTrigger:{trigger:'.kintsugi',start:'top 86%',once:true}});}
 </script>
 </body>
 </html>
