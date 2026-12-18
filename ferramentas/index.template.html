@@ -56,29 +56,48 @@ img,video,canvas{display:block;max-width:100%}
 .topo ul a:hover{background-size:calc(100% - 24px) 1.5px}
 .topo .btn{min-height:44px;padding:0 18px}.topo .btn svg{width:16px;height:16px}
 .menu{display:none}
+.topo ul .num,.topo ul .mini,.topo ul .extra{display:none}
 @media(max-width:900px){
- .topo ul{position:fixed;left:0;right:0;top:72px;height:calc(100svh - 72px);flex-direction:column;padding:24px var(--gut);background:var(--creme);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .4s var(--ease),visibility 0s .4s}
- .topo.aberto ul{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .4s var(--ease)}
- .topo.aberto{background:var(--creme)}
- .topo ul a{font:450 34px/1.2 var(--serif);min-height:64px;padding:0}
+ .topo .wrap{position:relative;z-index:2}
+ .marca,.menu{z-index:2}
+ .marca{position:relative}
+ .topo ul{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:0;padding:96px var(--gut) 28px;background:url(assets/textura-barro.webp) 0 0/180px,var(--vinho);opacity:0;visibility:hidden;clip-path:circle(0 at calc(100% - var(--gut) - 24px) 36px);transition:clip-path .65s cubic-bezier(.7,0,.2,1),opacity .2s .45s,visibility 0s .65s}
+ .topo ul::before{content:"";position:absolute;left:0;right:0;top:72px;height:10px;background:repeating-linear-gradient(90deg,#7f8a4c 0 6px,transparent 6px 26px) 50% 0/auto 100%;opacity:.85}
+ .topo.aberto ul{opacity:1;visibility:visible;clip-path:circle(150% at calc(100% - var(--gut) - 24px) 36px);transition:clip-path .7s cubic-bezier(.7,0,.2,1),opacity 0s,visibility 0s}
+ .topo.aberto{background:transparent;box-shadow:none}
+ .topo.aberto .marca{color:var(--creme2)}
+ .topo.aberto .marca i::after{background:var(--creme2)}
+ .topo li{border-bottom:1px solid rgba(244,238,229,.16);opacity:0;transform:translateY(18px);transition:opacity .3s,transform .3s}
+ .topo.aberto li{opacity:1;transform:none;transition:opacity .5s calc(.25s + var(--i)*.06s),transform .6s calc(.25s + var(--i)*.06s) var(--ease)}
+ .topo ul a{display:flex;align-items:center;gap:14px;min-height:72px;padding:6px 0;background:none;color:var(--creme2);font:400 clamp(30px,8.4vw,40px)/1.05 var(--serif)}
+ .topo ul .num{display:block;width:34px;font:700 22px/1 var(--hand);color:var(--rosa)}
+ .topo ul .nm{flex:1}
+ .topo ul .mini{display:block;width:54px;height:54px;border-radius:14px;object-fit:cover;transform:rotate(-3deg);box-shadow:0 8px 18px -8px rgba(0,0,0,.5);transition:transform .3s var(--ease)}
+ .topo li:nth-child(even) .mini{transform:rotate(3deg)}
+ .topo ul a:active .mini{transform:scale(.94)}
+ .topo ul .extra{display:block;border:0;margin-top:28px}
+ .topo ul .extra .btn{width:100%;min-height:54px;font:600 17px/1 var(--sans)}
+ .topo ul .extra p{margin-top:14px;font-size:14px;color:rgba(244,238,229,.7);text-align:center}
  .topo .zap{display:none}
- .menu{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;cursor:pointer}
- .menu span,.menu span::before,.menu span::after{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform .3s,background .3s}
- .menu span::before,.menu span::after{content:"";position:absolute;left:0}
- .menu span::before{top:-6px}.menu span::after{top:6px}
- .topo.aberto .menu span{background:transparent}
- .topo.aberto .menu span::before{transform:translateY(6px) rotate(45deg)}.topo.aberto .menu span::after{transform:translateY(-6px) rotate(-45deg)}
+ .menu{position:relative;display:inline-grid;place-items:center;width:50px;height:50px;border:0;border-radius:50%;cursor:pointer;color:#fbf1e6;background:url(assets/textura-barro.webp) 0 0/180px,linear-gradient(170deg,#bd7256,#b0654a);box-shadow:0 3px 0 #83432f;transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .2s}
+ .menu:active{transform:translateY(3px);box-shadow:0 0 0 #83432f}
+ .menu span,.menu span::before{display:block;height:2.2px;border-radius:2px;background:currentColor;transition:transform .35s var(--ease),width .35s var(--ease)}
+ .menu span{width:20px;transform:translateY(-3.5px)}
+ .menu span::before{content:"";position:absolute;left:0;top:7px;width:13px}
+ .topo.aberto .menu span{transform:rotate(45deg)}
+ .topo.aberto .menu span::before{width:20px;transform:translateY(-7px) rotate(-90deg)}
 }
 </style>
 <header class="topo" id="topo">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Par de Jarras, voltar ao início"><i aria-hidden="true"></i>par de jarras</a>
     <nav aria-label="Principal"><ul id="lista">
-      <li><a href="#moldagem">Processo</a></li>
-      <li><a href="#oferece">O que tem</a></li>
-      <li><a href="#aulas">Como funciona</a></li>
-      <li><a href="#atelie">Ateliê</a></li>
-      <li><a href="#visite">Visite</a></li>
+      <li style="--i:0"><a href="#moldagem"><span class="num" aria-hidden="true">01</span><span class="nm">Processo</span><img class="mini" src="assets/peca-cru-jarra.webp" alt="" loading="lazy" width="900" height="900"></a></li>
+      <li style="--i:1"><a href="#oferece"><span class="num" aria-hidden="true">02</span><span class="nm">O que tem</span><img class="mini" src="assets/foto-workshop-pintando.webp" alt="" loading="lazy" width="900" height="900"></a></li>
+      <li style="--i:2"><a href="#aulas"><span class="num" aria-hidden="true">03</span><span class="nm">Como funciona</span><img class="mini" src="assets/foto-workshop-mesa.webp" alt="" loading="lazy" width="900" height="900"></a></li>
+      <li style="--i:3"><a href="#atelie"><span class="num" aria-hidden="true">04</span><span class="nm">Ateliê</span><img class="mini" src="assets/foto-aula-torno.webp" alt="" loading="lazy" width="900" height="900"></a></li>
+      <li style="--i:4"><a href="#visite"><span class="num" aria-hidden="true">05</span><span class="nm">Visite</span><img class="mini" src="assets/foto-pecas-prateleira.webp" alt="" loading="lazy" width="900" height="900"></a></li>
+      <li class="extra" style="--i:5"><a class="btn cheio" href="https://wa.link/644veo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 01-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>Chamar no WhatsApp</a><p>@parde.jarras · Rua Nova York, 986 · Brooklin</p></li>
     </ul></nav>
     <a class="btn cheio zap" href="https://wa.link/644veo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 01-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>Chamar no WhatsApp</a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="lista" aria-label="Abrir menu"><span></span></button>
@@ -510,9 +529,10 @@ const LISTA=[['verde','Traços verdes'],['rosa','Listras rosa'],['xadrez','Xadre
 
 /* ---------- menu ---------- */
 const topo=$('#topo'), mb=$('#menuBtn');
-const fecha=()=>{topo.classList.remove('aberto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu');};
-mb.addEventListener('click',()=>{const o=topo.classList.toggle('aberto');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');});
-document.querySelectorAll('#lista a').forEach(a=>a.addEventListener('click',fecha));
+const fecha=()=>{try{lenis&&lenis.start()}catch(_){};topo.classList.remove('aberto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu');};
+mb.addEventListener('click',()=>{const o=topo.classList.toggle('aberto');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');document.documentElement.style.overflow=o?'hidden':''; try{ o?lenis&&lenis.stop():lenis&&lenis.start(); }catch(_){} });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&topo.classList.contains('aberto')){ fecha(); document.documentElement.style.overflow=''; mb.focus(); } });
+document.querySelectorAll('#lista a').forEach(a=>a.addEventListener('click',()=>{ fecha(); document.documentElement.style.overflow=''; }));
 
 /* ---------- scroll suave ---------- */
 let lenis=null;
