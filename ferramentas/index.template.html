@@ -451,24 +451,27 @@ img,video,canvas{display:block;max-width:100%}
 </main>
 
 <style>
-footer{position:relative;background:var(--vinho);color:var(--creme2);padding:clamp(64px,10vh,110px) 0 0;overflow:hidden}
-footer .borda{position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,transparent 0 14px,#7f8a4c 14px 20px,transparent 20px 34px);-webkit-mask:linear-gradient(#000,#000);opacity:.9;transform:translateY(-4px)}
+footer{position:relative;background:var(--vinho);color:var(--creme2);padding:clamp(72px,11vh,112px) 0 0;overflow:hidden}
+footer .borda{position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,#7f8a4c 0 6px,transparent 6px 26px) 50% 0/auto 100%;opacity:.9}
 footer .wrap{width:100%}
-footer .topo-f{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-footer .g{display:block;white-space:nowrap;font:700 clamp(60px,6.4vw,104px)/.85 var(--hand);color:var(--rosa);text-decoration:none}
-footer .frase{margin-top:18px;max-width:30ch;font-size:17px;opacity:.82}
-footer h4{margin:6px 0 14px;font:700 14px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--rosa);opacity:.9}
-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-footer ul a{display:inline-flex;align-items:center;gap:10px;min-height:40px;text-decoration:none;color:var(--creme2);opacity:.88;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1.5px no-repeat;transition:background-size .3s var(--ease),opacity .2s}
+footer .topo-f{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:clamp(48px,8vw,128px);align-items:start}
+footer .g{display:block;white-space:nowrap;font:700 clamp(52px,5.4vw,84px)/.8 var(--hand);color:var(--rosa);text-decoration:none;margin-top:-4px}
+footer .frase{margin-top:22px;max-width:34ch;font-size:16px;line-height:1.55;opacity:.82}
+footer h4{margin:0 0 16px;font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rosa)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+footer ul a{display:inline-flex;align-items:center;gap:10px;font-size:16px;line-height:1.3;text-decoration:none;color:var(--creme2);opacity:.88;padding:2px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s var(--ease),opacity .2s}
 footer ul a:hover{opacity:1;background-size:100% 1.5px}
-footer ul svg{width:19px;height:19px;flex:none}
-footer .base{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:clamp(48px,8vh,90px);padding:22px 0 28px;border-top:1px solid rgba(244,238,229,.18);font-size:14px;opacity:.7}
-footer .base a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
-footer .base a:hover{text-decoration:underline}
+footer ul svg{width:18px;height:18px;flex:none}
+footer .base{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;margin-top:clamp(56px,9vh,96px);padding:20px 0 24px;border-top:1px solid rgba(244,238,229,.18);font-size:14px;color:rgba(244,238,229,.7)}
+footer .base a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+footer .base a:hover{color:var(--creme2)}
 @media(max-width:860px){
- footer .topo-f{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
+ footer .topo-f{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 16px}
+ footer ul a{white-space:nowrap}
  footer .topo-f>div:first-child{grid-column:1/-1}
- footer .base{flex-direction:column;align-items:flex-start;padding-bottom:110px}
+ footer ul{gap:14px}
+ footer ul a{min-height:28px}
+ footer .base{flex-direction:column;align-items:flex-start;gap:0;padding-bottom:104px}
 }
 </style>
 <footer>
@@ -489,7 +492,7 @@ footer .base a:hover{text-decoration:underline}
       </div>
     </div>
     <div class="base">
-      <span>Cerâmica · Pintura · Bordado · Eventos · Brooklin, São Paulo</span>
+      <span>Cerâmica · Pintura · Bordado · Eventos · <span style="white-space:nowrap">Brooklin, São Paulo</span></span>
       <a href="#inicio">Voltar ao topo ↑</a>
     </div>
   </div>
