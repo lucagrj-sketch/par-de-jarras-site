@@ -99,10 +99,10 @@ L.new(inv2.outputs[0], mx.inputs['Factor']); L.new(rp.outputs[0], mx.inputs['A']
 # o fundo do sulco fica mais escuro (sombra e barro mais úmido lá dentro): legível mesmo pequeno
 sx = nt.nodes.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sx.inputs[0])
 mr = nt.nodes.new('ShaderNodeMapRange'); L.new(sx.outputs['Z'], mr.inputs[0])
-mr.inputs['From Min'].default_value = ESP / 2 - .05; mr.inputs['From Max'].default_value = ESP / 2 - .022
-mr.inputs['To Min'].default_value = .78; mr.inputs['To Max'].default_value = 0
+mr.inputs['From Min'].default_value = ESP / 2 - .03; mr.inputs['From Max'].default_value = ESP / 2 - .016
+mr.inputs['To Min'].default_value = 1; mr.inputs['To Max'].default_value = 0
 mx2 = nt.nodes.new('ShaderNodeMix'); mx2.data_type = 'RGBA'; mx2.blend_type = 'MIX'
-L.new(mr.outputs[0], mx2.inputs['Factor']); L.new(mx.outputs['Result'], mx2.inputs['A']); mx2.inputs['B'].default_value = srgb(fundo)
+L.new(mr.outputs[0], mx2.inputs['Factor']); L.new(mx.outputs['Result'], mx2.inputs['A']); mx2.inputs['B'].default_value = srgb('#3a0d16')
 L.new(mx2.outputs['Result'], b.inputs['Base Color'])
 b.inputs['Roughness'].default_value = .88
 gr = nt.nodes.new('ShaderNodeTexNoise'); gr.inputs['Scale'].default_value = 420; gr.inputs['Detail'].default_value = 8; L.new(tc.outputs['Object'], gr.inputs['Vector'])
