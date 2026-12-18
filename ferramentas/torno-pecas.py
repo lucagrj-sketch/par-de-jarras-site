@@ -84,11 +84,12 @@ def roteiro(k):
     q = []
     for a, b in zip(K, K[1:]):
         q.append((a[1], 1, a[2], set(), a[0]))
-        meio = 2 if a[0] in ('centrar', 'abrir o piso') else 1
+        meio = 3 if a[0] in ('centrar', 'abrir o piso') else 2
         for m in range(1, meio + 1):
             t = m / (meio + 1); q.append((lerp_forma(a[1], b[1], t), 1, a[2] + (b[2] - a[2]) * t, set(), a[0] + '+'))
     q.append((fin, 1, 1, set(), 'forma final'))
     q.append((fin, 1, .9, {'extras'}, 'acabamento'))
+    q.append((fin, .5, .6, {'extras'}, 'secando'))
     q.append((fin, 0, .25, {'extras', 'seca'}, 'seca'))
     return q, sc, H
 
@@ -108,22 +109,22 @@ def material_barro(molhado, aneis, seed):
     sn = no(nt, 'ShaderNodeMath', operation='SINE'); L.new(jit.outputs[0], sn.inputs[0])
     gr = no(nt, 'ShaderNodeTexNoise'); gr.inputs['Scale'].default_value = 320; gr.inputs['Detail'].default_value = 6; L.new(tc.outputs['Object'], gr.inputs['Vector'])
     mx = no(nt, 'ShaderNodeMath', operation='MULTIPLY_ADD'); L.new(sn.outputs[0], mx.inputs[0]); mx.inputs[1].default_value = .18 * aneis; L.new(gr.outputs['Fac'], mx.inputs[2])
-    bump = no(nt, 'ShaderNodeBump'); bump.inputs['Strength'].default_value = .28 if molhado else .2; bump.inputs['Distance'].default_value = .004
+    bump = no(nt, 'ShaderNodeBump'); bump.inputs['Strength'].default_value = .2 + .08 * molhado; bump.inputs['Distance'].default_value = .004
     L.new(mx.outputs[0], bump.inputs['Height']); L.new(bump.outputs[0], b.inputs['Normal'])
     mn = no(nt, 'ShaderNodeTexNoise'); mn.noise_dimensions = '4D'; mn.inputs['Scale'].default_value = 5; mn.inputs['Detail'].default_value = 4; mn.inputs['W'].default_value = seed + 3
     L.new(tc.outputs['Object'], mn.inputs['Vector'])
     rp = no(nt, 'ShaderNodeValToRGB'); L.new(mn.outputs['Fac'], rp.inputs[0])
     # cor do barro tirada das fotos: seco = pêssego claro; molhado = o mesmo barro, mais escuro e saturado
-    c1, c2 = ('#99674a', '#a26e50') if molhado else ('#c9976f', '#c08e67')
+    c1, c2 = mixhex('#c9976f', '#99674a', molhado), mixhex('#c08e67', '#a26e50', molhado)
     rp.color_ramp.elements[0].color = srgb(c1); rp.color_ramp.elements[0].position = .3
     rp.color_ramp.elements[1].color = srgb(c2); rp.color_ramp.elements[1].position = .7
     L.new(rp.outputs[0], b.inputs['Base Color'])
     rr = no(nt, 'ShaderNodeMapRange'); L.new(mn.outputs['Fac'], rr.inputs[0])
-    rr.inputs['To Min'].default_value, rr.inputs['To Max'].default_value = ((.2, .34) if molhado else (.78, .9))
+    rr.inputs['To Min'].default_value, rr.inputs['To Max'].default_value = (.78 - .58 * molhado, .9 - .56 * molhado)
     L.new(rr.outputs[0], b.inputs['Roughness'])
     b.inputs['Subsurface Weight'].default_value = .05; b.inputs['Subsurface Radius'].default_value = (.02, .008, .005)
-    b.inputs['Specular IOR Level'].default_value = .55 if molhado else .3
-    b.inputs['Coat Weight'].default_value = .22 if molhado else 0; b.inputs['Coat Roughness'].default_value = .3
+    b.inputs['Specular IOR Level'].default_value = .3 + .25 * molhado
+    b.inputs['Coat Weight'].default_value = .22 * molhado; b.inputs['Coat Roughness'].default_value = .3
     return m
 
 def material_torno(seed):
@@ -183,7 +184,7 @@ def px(k, sc, x, y):
 def cena(k, i, q, sc, H):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s_ = bpy.context.scene
-    s_.render.engine = 'CYCLES'; s_.cycles.device = 'CPU'; s_.cycles.samples = SAMPLES; s_.cycles.use_denoising = True
+    s_.render.engine = 'CYCLES'; s_.cycles.seed = 3; s_.cycles.device = 'CPU'; s_.cycles.samples = SAMPLES; s_.cycles.use_denoising = True
     s_.render.resolution_x = s_.render.resolution_y = RES; s_.render.film_transparent = True
     s_.view_settings.view_transform = 'AgX'; s_.view_settings.look = 'AgX - Medium High Contrast'
     s_.cycles.max_bounces = 6
@@ -191,7 +192,8 @@ def cena(k, i, q, sc, H):
     w.node_tree.nodes['Background'].inputs[0].default_value = srgb('#efe6da'); w.node_tree.nodes['Background'].inputs[1].default_value = .55
     (ext, inn), molhado, aneis, extras, nome = q[i]
     perfil = ext + inn
-    seed = 7 + i * 3 + len(k)
+    seed = 7 + len(k)
+    giro = 0.0 if 'extras' in extras else -i * .42
     mat = material_barro(molhado, aneis, seed * .31)
     z0 = 0
     if 'extras' in extras and k == 'xicara':
@@ -208,7 +210,7 @@ def cena(k, i, q, sc, H):
             d = th - (-math.pi / 2); d = math.atan2(math.sin(d), math.cos(d)); f = math.exp(-d * d / .05 - ((z - H * .45) / (H * .17)) ** 2)
             return r - .07 * f, z
         return r, z
-    ob = bpy.data.objects.new('peca', malha(perfil, seed, H, deforma)); s_.collection.objects.link(ob); ob.data.materials.append(mat); ob.location.z = z0
+    ob = bpy.data.objects.new('peca', malha(perfil, seed, H, deforma)); s_.collection.objects.link(ob); ob.data.materials.append(mat); ob.location.z = z0; ob.rotation_euler.z = giro
     if 'extras' in extras and k in ('jarra', 'caneca'):
         pts = PF[k]['direita']
         cen = [px(k, sc, x, y) for y, x in pts if x - PF[k]['x0'] > 0 and y > PF[k]['ytop'] + 25 and y < PF[k]['ybase'] - 30]
@@ -227,7 +229,7 @@ def cena(k, i, q, sc, H):
     hd = bpy.context.active_object; hd.data.materials.append(material_torno(seed * 1.7))
     bev = hd.modifiers.new('b', 'BEVEL'); bev.width = .02; bev.segments = 4
     for p in hd.data.polygons: p.use_smooth = True
-    hd.rotation_euler.z = random.Random(seed * 13).uniform(0, 6.28)
+    hd.rotation_euler.z = 1.3 + giro
     bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, -.42)); bpy.context.active_object.is_shadow_catcher = True
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=.35, depth=.32, location=(0, 0, -.26)); sh = bpy.context.active_object
     mt = bpy.data.materials.new('eixo'); mt.use_nodes = True; mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = srgb('#3a3634'); sh.data.materials.append(mt)

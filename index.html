@@ -401,15 +401,14 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
 
 /* ---------- stop motion: as peças subindo no torno, uma de cada vez ---------- */
 {
-  const box=$('#torno'), nomeEl=$('#pecaNome'), N=19, FPS=5;
+  const box=$('#torno'), nomeEl=$('#pecaNome'), N=27, FPS=7;
   const PECAS=[['copo','Copo'],['jarra','Jarra com tampa'],['caneca','Xícara cônica'],['xicara','Xícara com pires']];
-  const PAUSA={0:600,15:300,16:500,17:700,18:2200};
+  const PAUSA={0:700,23:250,24:450,26:1900};
   const src=(k,i)=>`assets/torno-${k}-${String(i).padStart(2,'0')}.webp`;
   const cache={};
-  function carrega(k){ if(cache[k]) return cache[k]; cache[k]=Promise.all(Array.from({length:N},(_,i)=>new Promise(ok=>{ const im=new Image(); im.decoding='async'; im.alt=''; im.onload=im.onerror=()=>ok(im); im.src=src(k,i); }))); return cache[k]; }
+  function carrega(k){ if(cache[k]) return cache[k]; cache[k]=Promise.all(Array.from({length:N},(_,i)=>new Promise(ok=>{ const im=new Image(); im.decoding='async'; im.alt=''; im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>ok(im)); }; im.onerror=()=>ok(im); im.src=src(k,i); }))); return cache[k]; }
   let p=0, f=0, ims=[], t=null, parado=false;
-  function mostra(i){ if(ims[f]) ims[f].classList.remove('on'); f=i; ims[f].classList.add('on');
-    if(!RM) box.style.transform=`translate(${rnd(-1.8,1.8).toFixed(1)}px,${rnd(-1.4,1.4).toFixed(1)}px) rotate(${rnd(-.45,.45).toFixed(2)}deg)`; }
+  function mostra(i){ const ant=ims[f]; f=i; ims[f].classList.add('on'); if(ant&&ant!==ims[f]) ant.classList.remove('on'); }
   async function peca(j){
     p=(j+PECAS.length)%PECAS.length; const [k,n]=PECAS[p];
     const lista=await carrega(k); box.replaceChildren(...lista); ims=lista; f=0; ims.forEach(im=>im.classList.remove('on'));
