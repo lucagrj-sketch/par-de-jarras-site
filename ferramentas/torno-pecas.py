@@ -103,6 +103,15 @@ def roteiro(k):
             ex = {'dedo': t}; q.append((fin, 1, .9, ex, 'dedo')); fim = ex
     q.append((fin, .5, .6, dict(fim), 'secando'))
     q.append((fin, 0, .25, dict(fim, seca=1), 'seca'))
+    if os.environ.get('VIDA'):   # a vida inteira da peça: queima, pintura, esmalte e pronta
+        f = dict(fim, fase=1)
+        for nome, ex in [('forno', dict(calor=1)), ('forno', dict(calor=.4)), ('biscoito', dict(bisc=1)),
+                         ('pintura', dict(bisc=1, banda=.5)), ('pintura', dict(bisc=1, banda=1)),
+                         ('pintura', dict(bisc=1, banda=1, pint=.3)), ('pintura', dict(bisc=1, banda=1, pint=.65)), ('pintura', dict(bisc=1, banda=1, pint=1)),
+                         ('esmalte', dict(bisc=1, banda=1, pint=1, esm=.5)), ('esmalte', dict(bisc=1, banda=1, pint=1, esm=1)),
+                         ('2ª queima', dict(bisc=1, banda=1, pint=1, esm=1, calor=.9)),
+                         ('pronta', dict(bisc=1, banda=1, pint=1, brilho=1)), ('pronta', dict(bisc=1, banda=1, pint=1, brilho=1))]:
+            q.append((fin, 0, .25, dict(f, **ex), nome))
     return q, sc, H
 
 # ---------- cena ----------
@@ -137,6 +146,77 @@ def material_barro(molhado, aneis, seed):
     b.inputs['Subsurface Weight'].default_value = .05; b.inputs['Subsurface Radius'].default_value = (.02, .008, .005)
     b.inputs['Specular IOR Level'].default_value = .3 + .25 * molhado
     b.inputs['Coat Weight'].default_value = .22 * molhado; b.inputs['Coat Roughness'].default_value = .3
+    return m
+
+def material_fase(ex, seed, H, parte='corpo'):
+    """Barro seco que vira biscoito, é pintado (filete vinho na boca e traços verdes), esmaltado e queimado."""
+    m = bpy.data.materials.new('fase'); m.use_nodes = True; nt = m.node_tree; L = nt.links
+    b = nt.nodes['Principled BSDF']
+    tc = no(nt, 'ShaderNodeTexCoord'); sep = no(nt, 'ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sep.inputs[0])
+    def val(v):
+        n = no(nt, 'ShaderNodeValue'); n.outputs[0].default_value = v; return n.outputs[0]
+    def op(o, a, b_=None, c=None):
+        n = no(nt, 'ShaderNodeMath', operation=o)
+        for i_, x in enumerate((a, b_, c)):
+            if x is None: continue
+            if isinstance(x, (int, float)): n.inputs[i_].default_value = x
+            else: L.new(x, n.inputs[i_])
+        return n.outputs[0]
+    def mixc(f, a, b_):
+        n = no(nt, 'ShaderNodeMix', data_type='RGBA')
+        if isinstance(f, (int, float)): n.inputs['Factor'].default_value = f
+        else: L.new(f, n.inputs['Factor'])
+        for nm, x in (('A', a), ('B', b_)):
+            if isinstance(x, str): n.inputs[nm].default_value = srgb(x)
+            else: L.new(x, n.inputs[nm])
+        return n.outputs['Result']
+    Z = sep.outputs['Z']; ang = op('ARCTAN2', sep.outputs['Y'], sep.outputs['X'])
+    nz = no(nt, 'ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 5; nz.inputs['Detail'].default_value = 4; L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    nzf = no(nt, 'ShaderNodeTexNoise'); nzf.inputs['Scale'].default_value = 60; nzf.inputs['Detail'].default_value = 3; L.new(tc.outputs['Object'], nzf.inputs['Vector'])
+    bisc = ex.get('bisc', 0)
+    base = mixc(nz.outputs['Fac'], mixhex('#c9976f', '#d2a081', bisc), mixhex('#c08e67', '#c9946f', bisc))
+    cor = base
+    # filete vinho na boca da peça (pintado com o torno girando)
+    if ex.get('banda') and parte != 'alca':
+        if parte == 'tampa': mb = val(1)
+        else:
+            w = op('MULTIPLY_ADD', nzf.outputs['Fac'], .012, Z)
+            mb = op('MULTIPLY', op('GREATER_THAN', w, H * .875), op('LESS_THAN', w, H * .935))
+        # a banda vai sendo fechada em volta
+        vol = op('LESS_THAN', op('DIVIDE', op('ADD', ang, math.pi), 2 * math.pi), ex['banda'] + .001)
+        cor = mixc(op('MULTIPLY', mb, vol), cor, '#45091a')
+    # traços verdes em volta do corpo, um a um
+    if ex.get('pint') and parte == 'corpo':
+        N = 16
+        fr = op('FRACT', op('MULTIPLY_ADD', op('ADD', ang, math.pi), N / (2 * math.pi), op('MULTIPLY', nzf.outputs['Fac'], .25)))
+        larg = op('LESS_THAN', op('ABSOLUTE', op('SUBTRACT', fr, .5)), .17)
+        zz = op('MULTIPLY_ADD', nz.outputs['Fac'], .05, Z)
+        alt = op('MULTIPLY', op('GREATER_THAN', zz, H * .38), op('LESS_THAN', zz, H * .74))
+        idx = op('FLOOR', op('MULTIPLY', op('ADD', ang, math.pi), N / (2 * math.pi)))
+        vis = op('LESS_THAN', idx, N * ex['pint'] - .5)
+        mp = op('MULTIPLY', op('MULTIPLY', larg, alt), vis)
+        verde = mixc(nzf.outputs['Fac'], '#26300d', '#343f15')
+        cor = mixc(mp, cor, verde)
+    rough = .9
+    # esmalte cru: camada branca e farinhenta que cobre de baixo para cima
+    if ex.get('esm'):
+        lim = H * 1.15 * ex['esm'] if parte == 'corpo' else (10 if ex['esm'] >= 1 else -10)
+        me_ = op('LESS_THAN', op('MULTIPLY_ADD', nz.outputs['Fac'], .06, Z), lim)
+        cor = mixc(op('MULTIPLY', me_, .88), cor, '#ece6da')
+    if ex.get('brilho'):   # depois da 2ª queima: vidrado, cores mais fundas
+        cor = mixc(.25, cor, '#7a4a32') if False else cor
+        rough = .07
+        b.inputs['Coat Weight'].default_value = 1; b.inputs['Coat Roughness'].default_value = .04
+        b.inputs['Specular IOR Level'].default_value = .6
+    else:
+        b.inputs['Specular IOR Level'].default_value = .25
+    L.new(cor, b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = rough
+    # no forno: a peça fica em brasa
+    if ex.get('calor'):
+        L.new(mixc(.7 * ex['calor'], cor, '#3a1a10'), b.inputs['Base Color'])   # em brasa: a cor some no brilho
+        em = mixc(nz.outputs['Fac'], '#ff3a08', '#ff7a1a')
+        L.new(em, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 2.2 * ex['calor'] ** 1.4
     return m
 
 def material_torno(seed):
@@ -203,10 +283,14 @@ def cena(k, i, q, sc, H):
     w = bpy.data.worlds.new('w'); s_.world = w; w.use_nodes = True
     w.node_tree.nodes['Background'].inputs[0].default_value = srgb('#efe6da'); w.node_tree.nodes['Background'].inputs[1].default_value = .55
     (ext, inn), molhado, aneis, extras, nome = q[i]
+    if extras.get('calor'):   # no forno: sem o AgX, que lava o laranja da brasa
+        s_.view_settings.view_transform = 'Standard'; s_.view_settings.look = 'None'; s_.view_settings.exposure = -.35
     perfil = ext + inn
     seed = 7 + len(k)
     giro = 0.0 if extras else -i * .42
-    mat = material_barro(molhado, aneis, seed * .31)
+    mat = material_fase(extras, seed, H) if extras.get('fase') else material_barro(molhado, aneis, seed * .31)
+    mat_alca = material_fase(extras, seed, H, 'alca') if extras.get('fase') else mat
+    mat_tampa = material_fase(extras, seed, H, 'tampa') if extras.get('fase') else mat
     z0 = 0
     def deforma(th, r, z):
         if extras.get('bico') and z > H * .9:  # bico da jarra, do lado esquerdo da foto
@@ -231,11 +315,11 @@ def cena(k, i, q, sc, H):
             return pts_[-1][0]
         a0, a1 = lin[0], lin[-1]
         lin = [(rcorpo(a0[2]) - .06, 0, a0[2]), (rcorpo(a0[2]) + .01, 0, a0[2])] + lin[1:-1] + [(rcorpo(a1[2]) + .01, 0, a1[2]), (rcorpo(a1[2]) - .06, 0, a1[2])]
-        al = tubo(lin, rad, mat); al.data.bevel_factor_mapping_end = 'SPLINE'; al.data.bevel_factor_end = extras['alca']
+        al = tubo(lin, rad, mat_alca); al.data.bevel_factor_mapping_end = 'SPLINE'; al.data.bevel_factor_end = extras['alca']
     if extras.get('tampa') is not None:
         rt = PF[k]['perfil'][-1][0] * sc
         tp = [(0, 0), (rt * .92, 0), (rt * 1.08, .005), (rt * 1.12, .03), (rt * 1.08, .052), (0, .055)]
-        tob = bpy.data.objects.new('tampa', malha(reamostra(tp, 40), seed + 2, .06)); s_.collection.objects.link(tob); tob.data.materials.append(mat); tob.location.z = H - .01 + extras['tampa']
+        tob = bpy.data.objects.new('tampa', malha(reamostra(tp, 40), seed + 2, .06)); s_.collection.objects.link(tob); tob.data.materials.append(mat_tampa); tob.location.z = H - .01 + extras['tampa']
     # torno
     bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=1.15, depth=.1, location=(0, 0, -.05))
     hd = bpy.context.active_object; hd.data.materials.append(material_torno(seed * 1.7))

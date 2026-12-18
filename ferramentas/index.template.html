@@ -74,7 +74,7 @@ img,video,canvas{display:block;max-width:100%}
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Par de Jarras, voltar ao início"><i aria-hidden="true"></i>par de jarras</a>
     <nav aria-label="Principal"><ul id="lista">
-      <li><a href="#moldagem">Moldagem</a></li>
+      <li><a href="#moldagem">Processo</a></li>
       <li><a href="#pratos">Pratos</a></li>
       <li><a href="#aulas">Aulas</a></li>
       <li><a href="#atelie">Ateliê</a></li>
@@ -162,44 +162,69 @@ img,video,canvas{display:block;max-width:100%}
   </div>
 </section>
 
-<!-- ===== MOLDAGEM (scroll) ===== -->
+<!-- ===== DO BARRO À PEÇA PRONTA (o visitante gira o torno) ===== -->
 <style>
-#moldagem{position:relative;height:340vh;background:var(--creme2)}
-.palco{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:88px 0 40px}
-.palco>.wrap{width:100%}
-.palco .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.palco .cab p{max-width:40ch;color:var(--muted)}
-.etapas{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:28px 0 0;padding:0}
-.etapas li{font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);transition:background .3s,color .3s,border-color .3s}
-.etapas li.on{background:var(--vinho);border-color:var(--vinho);color:var(--creme2)}
-.pecas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,28px);margin-top:clamp(18px,4vh,44px)}
-.peca{position:relative}
-.peca .q{position:relative;aspect-ratio:1}
-.peca canvas{position:absolute;inset:0;width:100%;height:100%}
-.peca h3{font-size:clamp(18px,1.6vw,24px);text-align:center;margin-top:6px}
-.barra{height:3px;background:var(--line);border-radius:3px;margin-top:clamp(18px,4vh,36px);overflow:hidden}
-.barra i{display:block;height:100%;width:0;background:var(--vinho)}
+#moldagem{background:var(--creme2);padding:clamp(80px,12vh,140px) 0;min-height:100vh;display:flex;align-items:center}
+#moldagem>.wrap{width:100%}
+.vida{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.vida .cab p{color:var(--muted);max-width:40ch;margin-top:14px}
+.roda{position:relative;aspect-ratio:1;max-width:620px;width:100%;margin:0 auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:url(assets/torno-vida-0.webp) center/contain no-repeat}
+.roda.pega{cursor:grabbing}
+.roda canvas{position:absolute;inset:0;width:100%;height:100%}
+.roda{-webkit-mask-image:radial-gradient(ellipse 56% 50% at 50% 50%,#000 80%,transparent 100%);mask-image:radial-gradient(ellipse 56% 50% at 50% 50%,#000 80%,transparent 100%)}
+.roda .dica{position:absolute;left:50%;top:9%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font:700 clamp(22px,2vw,28px)/1 var(--hand);color:var(--vinho);white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.roda .dica svg{width:58px;height:24px;flex:none;animation:empurra 1.6s var(--ease) infinite}
+.roda.usou .dica{opacity:0}
+@keyframes empurra{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.fases{list-style:none;margin:30px 0 0;padding:0;border-top:1.5px solid var(--line)}
+.fases li{border-bottom:1.5px solid var(--line)}
+.fases button{display:grid;grid-template-columns:44px 1fr;align-items:baseline;gap:4px 10px;width:100%;padding:12px 0;background:none;border:0;text-align:left;font:inherit;color:var(--muted);cursor:pointer;transition:color .25s}
+.fases b{font:400 26px/1 var(--serif);color:inherit}
+.fases span{font-weight:600;color:inherit}
+.fases small{grid-column:2;font-size:15px;line-height:1.45;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s var(--ease),opacity .35s}
+.fases button:hover{color:var(--ink)}
+.fases li.on button{color:var(--vinho)}
+.fases li.on small{max-height:4.5em;opacity:1;color:var(--ink)}
+.fases li.feito b{color:var(--vinho)}
+.trilha{height:3px;border-radius:3px;background:var(--line);margin:4px auto 0;max-width:620px;overflow:hidden}
+.trilha i{display:block;height:100%;width:0;background:var(--terra,#b0654a);transition:width .15s}
 @media(max-width:860px){
- #moldagem{height:300vh}
- .palco{padding:84px 0 24px}
- .palco .cab p{display:none}
- .pecas{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:10px}
- .peca .q{aspect-ratio:1.12}
- .peca h3{font-size:16px;margin-top:0}
- .etapas{margin-top:14px;gap:4px}.etapas li{font-size:12px;padding:7px 10px}
+ .vida{grid-template-columns:minmax(0,1fr);gap:8px}
+ .vida .cab{order:-1}
+ .roda{margin-top:-14%}
+ .trilha{margin-top:-6%}
+ .fases{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:0;margin-top:14px;gap:4px}
+ .fases li{border:0}
+ .fases button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;min-height:44px}
+ .fases b{font-size:22px}
+ .fases span{font-size:11px;text-align:center;line-height:1.15}
+ .fases small{display:none}
+ .agora{display:block!important;margin-top:10px;min-height:3em;color:var(--ink);text-align:center}
 }
-@media(max-width:860px) and (max-height:720px){.peca h3{display:none}}
+.agora{display:none}
 </style>
 <section id="moldagem" aria-labelledby="h-molde">
-  <div class="palco">
-    <div class="wrap">
-      <div class="cab">
-        <h2 id="h-molde">Do bolo de barro<br>à peça pronta</h2>
-        <p>Role a página e acompanhe o barro no torno: centrar, abrir, levantar a parede e dar forma. Cada peça do ateliê começa assim.</p>
+  <div class="wrap vida">
+    <div>
+      <div class="roda" id="roda" role="img" aria-label="Jarra no torno: do bolo de barro à peça esmaltada">
+        <canvas id="vidaTela" width="520" height="520"></canvas>
+        <div class="dica" aria-hidden="true">arraste para girar o torno <svg viewBox="0 0 58 24"><path d="M3 15c12-6 26-8 46-4M42 4l8 7-9 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
-      <ol class="etapas" id="etapas"><li>Centrar</li><li>Abrir</li><li>Levantar</li><li>Dar forma</li><li>Acabamento</li></ol>
-      <div class="pecas" id="pecas"></div>
-      <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+      <div class="trilha" aria-hidden="true"><i id="vidaTrilha"></i></div>
+      <p class="agora" id="vidaAgora" aria-live="polite"></p>
+    </div>
+    <div class="cab">
+      <h2 id="h-molde">Do barro<br>à peça pronta</h2>
+      <p>Gire o torno e acompanhe uma jarra do começo ao fim, do jeito que ela é feita aqui no ateliê. Ou toque numa etapa.</p>
+      <ol class="fases" id="fases">
+        <li><button type="button" data-f="0"><b>1</b><span>Barro</span><small>Um bolo de barro é centrado no torno.</small></button></li>
+        <li><button type="button" data-f="4"><b>2</b><span>Torno</span><small>Abrir, levantar a parede e dar forma. Depois vêm a alça, o bico e a tampa.</small></button></li>
+        <li><button type="button" data-f="31"><b>3</b><span>Secagem</span><small>A peça descansa e seca devagar, até ficar clara.</small></button></li>
+        <li><button type="button" data-f="33"><b>4</b><span>1ª queima</span><small>No forno ela fica em brasa e sai dura, pronta para pintar.</small></button></li>
+        <li><button type="button" data-f="36"><b>5</b><span>Pintura</span><small>O filete da boca com o torno girando, e os traços à mão, um a um.</small></button></li>
+        <li><button type="button" data-f="41"><b>6</b><span>Esmalte</span><small>Um banho de esmalte cobre a pintura com uma camada branca.</small></button></li>
+        <li><button type="button" data-f="43"><b>7</b><span>Pronta</span><small>No forno de novo, o esmalte vira vidro e a pintura aparece.</small></button></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -443,25 +468,45 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
   peca(0);
 }
 
-/* ---------- stop motion: moldagem conforme o scroll ---------- */
+/* ---------- do barro à peça pronta: quem gira o torno é o visitante ---------- */
 {
-  const PECAS=[['xicara','Xícara com pires'],['copo','Copo'],['jarra','Jarra com tampa'],['caneca','Xícara cônica']], N=9, F=480;
-  const caixa=$('#pecas'), sec=$('#moldagem'), barra=$('#barra'), etapas=[...$('#etapas').children];
-  caixa.innerHTML=PECAS.map(([k,n])=>`<div class="peca"><div class="q" role="img" aria-label="${n} sendo moldada no torno"><canvas width="${F}" height="${F}"></canvas></div><h3>${n}</h3></div>`).join('');
-  const qs=[...caixa.querySelectorAll('.q')], cs=qs.map(q=>q.firstChild.getContext('2d')), folhas=PECAS.map(()=>null), ult=qs.map(()=>-1);
-  let pedido=false;
-  function pede(){ if(pedido) return; pedido=true; PECAS.forEach(([k],i)=>{ const im=new Image(); im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{ folhas[i]=im; ult[i]=-1; quadros(); }); }; im.src=`assets/molde-${k}.webp`; }); }
-  let tornoOk=false, perto=false; addEventListener('torno-pronto',()=>{ tornoOk=true; if(perto) pede(); },{once:true}); setTimeout(()=>{ tornoOk=true; if(perto) pede(); },8000);
-  new IntersectionObserver(es=>{ perto=es[0].isIntersecting; if(perto && (tornoOk || es[0].boundingClientRect.top<innerHeight)) pede(); },{rootMargin:'900px 0px'}).observe(sec);
-  function quadros(){
-    const r=sec.getBoundingClientRect(), tot=sec.offsetHeight-innerHeight; const p=clamp(-r.top/tot);
-    barra.style.width=(p*100).toFixed(1)+'%';
-    const et=Math.min(4,Math.floor(p*5.2)); etapas.forEach((li,i)=>li.classList.toggle('on',i===et));
-    qs.forEach((q,i)=>{ if(!folhas[i]) return; const pi=clamp((p-.04-i*.05)/.78); const f=RM? N-1 : Math.min(N-1,Math.floor(pi*N));
-      if(f!==ult[i]){ ult[i]=f; const c=cs[i]; c.clearRect(0,0,F,F); c.drawImage(folhas[i],(f%3)*F,Math.floor(f/3)*F,F,F,0,0,F,F);
-        if(!RM) q.style.transform=`translate(${rnd(-2,2).toFixed(1)}px,${rnd(-1.5,1.5).toFixed(1)}px) rotate(${rnd(-.8,.8).toFixed(2)}deg)`; } });
+  const N=46, T=520, COLS=6;   // arrastar a largura do torno avança 18 quadros: a vida toda em ~2,5 arrastes
+  const roda=$('#roda'), tela=$('#vidaTela'), c=tela.getContext('2d'), trilha=$('#vidaTrilha'), agora=$('#vidaAgora');
+  const bts=[...$('#fases').querySelectorAll('button')], lis=bts.map(b=>b.parentNode), INI=bts.map(b=>+b.dataset.f);
+  let folha=null, pos=0, ult=-1, vel=0, solto=true, alvo=null, raf=0;
+  new IntersectionObserver(es=>{ if(es[0].isIntersecting && !folha){ const im=new Image(); im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{ folha=im; ult=-1; desenha(); }); }; im.src='assets/torno-vida.webp'; } },{rootMargin:'900px 0px'}).observe(roda);
+  function fase(f){ let k=0; INI.forEach((v,i)=>{ if(f>=v) k=i; }); return k; }
+  function desenha(){
+    const f=Math.max(0,Math.min(N-1,Math.round(pos)));
+    trilha.style.width=(f/(N-1)*100).toFixed(1)+'%';
+    const k=fase(f); lis.forEach((li,i)=>{ li.classList.toggle('on',i===k); li.classList.toggle('feito',i<k); });
+    agora.textContent=bts[k].querySelector('span').textContent+': '+bts[k].querySelector('small').textContent;
+    if(!folha || f===ult) return; ult=f;
+    c.clearRect(0,0,T,T); c.drawImage(folha,(f%COLS)*T,Math.floor(f/COLS)*T,T,T,0,0,T,T); roda.style.backgroundImage='none';
+    if(!RM) tela.style.transform=`translate(${rnd(-1.5,1.5).toFixed(1)}px,${rnd(-1,1).toFixed(1)}px) rotate(${rnd(-.6,.6).toFixed(2)}deg)`;
   }
-  addEventListener('scroll',quadros,{passive:true}); addEventListener('resize',quadros); quadros();
+  function anda(){   // embalo depois de soltar, ou indo até uma etapa tocada
+    raf=0;
+    if(alvo!==null){ const d=alvo-pos; if(Math.abs(d)<.5){ pos=alvo; alvo=null; } else { pos+=Math.sign(d)*Math.max(.18,Math.min(.6,Math.abs(d)*.08)); } }
+    else if(solto && Math.abs(vel)>.02){ pos+=vel; vel*=.93; }
+    else { vel=0; desenha(); return; }
+    if(pos<0||pos>N-1){ pos=Math.max(0,Math.min(N-1,pos)); vel=0; }
+    desenha(); raf=requestAnimationFrame(anda);
+  }
+  let x0=0, y0=0, t0=0, arrastando=false, decidido=false;
+  roda.addEventListener('pointerdown',e=>{ x0=e.clientX; y0=e.clientY; t0=performance.now(); arrastando=true; decidido=e.pointerType!=='touch'; solto=false; vel=0; alvo=null; if(decidido){ roda.setPointerCapture(e.pointerId); roda.classList.add('pega'); } });
+  roda.addEventListener('pointermove',e=>{
+    if(!arrastando) return;
+    const dx=e.clientX-x0, dy=e.clientY-y0;
+    if(!decidido){ if(Math.abs(dx)<6 && Math.abs(dy)<6) return; if(Math.abs(dy)>Math.abs(dx)){ arrastando=false; return; } decidido=true; roda.setPointerCapture(e.pointerId); }
+    const now=performance.now(), d=dx/(roda.clientWidth/18); pos=Math.max(0,Math.min(N-1,pos+d)); vel=d/Math.max(1,(now-t0)/16.7); x0=e.clientX; y0=e.clientY; t0=now;
+    roda.classList.add('usou'); desenha();
+  });
+  const solta=()=>{ if(!arrastando) return; arrastando=false; solto=true; roda.classList.remove('pega'); if(RM) vel=0; vel=Math.max(-1.2,Math.min(1.2,vel)); if(!raf) raf=requestAnimationFrame(anda); };
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>roda.addEventListener(t,solta));
+  bts.forEach(b=>b.addEventListener('click',()=>{ roda.classList.add('usou'); vel=0; alvo=+b.dataset.f + (b===bts[bts.length-1]?2:0); if(RM){ pos=alvo; alvo=null; desenha(); } else if(!raf) raf=requestAnimationFrame(anda); }));
+  roda.tabIndex=0; roda.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); pos=Math.max(0,Math.min(N-1,Math.round(pos)+(e.key==='ArrowRight'?1:-1))); roda.classList.add('usou'); desenha(); } });
+  desenha();
 }
 
 /* ---------- galeria de pratos ---------- */
