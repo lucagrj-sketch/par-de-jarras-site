@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Par de Jarras — propostas de botões</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@500;600&family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#ece4d8;--vinho:#5c1322;--vinho2:#7d1d30;--ink:#2a1418;--muted:#6d5a52;--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.5 "Figtree",system-ui,sans-serif;padding:48px 20px 80px}
+h1{font:400 clamp(30px,4vw,44px)/1.1 "Fraunces",serif;font-variation-settings:"SOFT" 100;color:var(--vinho);text-align:center;margin:0}
+.sub{text-align:center;color:var(--muted);margin:10px auto 40px;max-width:52ch}
+.op{max-width:900px;margin:0 auto 22px;padding:38px 24px 30px;border-radius:20px;background:#f4eee5;text-align:center;position:relative}
+.op.rec{outline:2px solid var(--vinho2)}
+.op h2{font:700 30px/1 "Caveat",cursive;color:var(--vinho);margin:0 0 6px}
+.op p{color:var(--muted);margin:0 auto 26px;max-width:56ch;font-size:15px}
+.tag{position:absolute;top:14px;right:16px;font-size:12px;font-weight:600;background:var(--vinho);color:#f4eee5;padding:4px 10px;border-radius:999px}
+.par{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+a.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;font:600 16px/1 "Figtree",sans-serif;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .25s,color .25s;-webkit-tap-highlight-color:transparent}
+a.b svg{width:18px;height:18px;flex:none}
+
+/* ---------- A: esmalte + biscoito ---------- */
+.esm{color:#fbefe6;background:radial-gradient(120% 90% at 28% 18%,#8e2a3f 0,#6a1729 38%,#4d0f1c 100%);border-radius:30px 36px 32px 38px/34px 28px 36px 30px;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -6px 12px rgba(30,0,8,.45),0 10px 22px -10px rgba(92,19,34,.7)}
+.esm::before{content:"";position:absolute;left:16%;top:7px;width:44%;height:12px;border-radius:50%;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,0));filter:blur(1px)}
+.esm::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.esm:hover{transform:translateY(-2px)}.esm:hover::after{transform:translateX(120%)}
+.esm:active{transform:translateY(1px) scale(.97,.94)}
+.bis{color:var(--vinho);background:var(--grao),linear-gradient(#ecc8a6,#e0b48f);background-size:160px,auto;border-radius:34px 30px 38px 32px/30px 36px 28px 34px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -4px 8px rgba(120,60,30,.22),0 8px 18px -12px rgba(120,60,30,.6)}
+.bis:hover{transform:translateY(-2px);background:var(--grao),linear-gradient(#c99a75,#b9855f);color:#fff7ef}
+.bis:active{transform:translateY(1px) scale(.97,.94)}
+
+/* ---------- B: carimbo no barro ---------- */
+.car{color:#8f7655;background:var(--grao),radial-gradient(110% 120% at 40% 30%,#efe2cf,#d6c1a5);background-size:160px,auto;border-radius:38px 30px 40px 28px/30px 40px 26px 38px;font-family:"Fraunces",serif;font-weight:600;font-size:18px;text-shadow:0 1.5px 0 rgba(255,255,255,.7),0 -1px 0 rgba(90,60,30,.35);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -5px 10px rgba(120,85,50,.25),0 10px 20px -12px rgba(90,60,30,.7)}
+.car.escuro{color:#5c1322;text-shadow:0 1.5px 0 rgba(255,255,255,.55),0 -1px 0 rgba(60,10,20,.4)}
+.car:hover{transform:translateY(-2px) rotate(-.6deg)}
+.car:active{transform:translateY(2px) scale(.97);box-shadow:inset 0 4px 10px rgba(120,85,50,.35)}
+
+/* ---------- C: borda pintada a pincel ---------- */
+.pin{color:var(--vinho);background:transparent;padding:0 34px;min-height:58px}
+.pin .borda{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pin .borda path{fill:none;stroke:var(--vinho2);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.6,.1,.2,1)}
+.pin .tinta{position:absolute;inset:7px 9px 6px 7px;border-radius:40% 36% 42% 34%/48% 40% 52% 44%;background:var(--vinho);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.6,.1,.2,1);z-index:-1}
+.pin span{position:relative;z-index:1;transition:color .3s .1s}
+.pin.cheio .tinta{transform:scaleX(1)}.pin.cheio span{color:#fbefe6}
+.pin:hover .tinta{transform:scaleX(1)}.pin:hover span{color:#fbefe6}
+.pin.cheio:hover .tinta{background:var(--vinho2)}
+.pin:active{transform:scale(.97)}
+.pin{isolation:isolate}
+.atual a{border-radius:999px;min-height:50px;padding:0 24px;font:600 16px/1 "Figtree";text-decoration:none;display:inline-flex;align-items:center;border:1.5px solid var(--ink);color:var(--ink)}
+.atual a:first-child{background:var(--vinho);border-color:var(--vinho);color:#f4eee5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Botões com cara de cerâmica</h1>
+<p class="sub">Passe o mouse e clique em cada um (no celular, toque). Os textos e links são os mesmos do site.</p>
+
+<div class="op atual">
+  <h2>Hoje</h2>
+  <p>Os botões que estão no site agora, para comparar.</p>
+  <div class="par"><a href="#">Ver aulas e workshops</a><a href="#">Chamar no WhatsApp</a></div>
+</div>
+
+<div class="op rec">
+  <span class="tag">Minha recomendação</span>
+  <h2>A · Esmalte e biscoito</h2>
+  <p>O principal parece uma peça esmaltada em vinho, com brilho de vidrado e borda levemente irregular, como feita à mão. Ao passar o mouse, um reflexo corre pelo esmalte. O segundo é barro cru, fosco e com grão, e escurece como barro molhado.</p>
+  <div class="par">
+    <a class="b esm" href="#">Ver aulas e workshops</a>
+    <a class="b bis" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Chamar no WhatsApp</a>
+  </div>
+</div>
+
+<div class="op">
+  <h2>B · Carimbo no barro</h2>
+  <p>Os dois botões viram plaquinhas de barro com o texto afundado, igual à placa "Férias no Ateliê". Muito marcante, mas o texto fica com menos contraste, então é melhor em poucos lugares.</p>
+  <div class="par">
+    <a class="b car escuro" href="#">Ver aulas e workshops</a>
+    <a class="b car" href="#">Chamar no WhatsApp</a>
+  </div>
+</div>
+
+<div class="op">
+  <h2>C · Borda pintada a pincel</h2>
+  <p>Contorno feito a pincel, como a borda dos pratos. Ao passar o mouse, o botão é "pintado" de vinho da esquerda para a direita. Mais leve e elegante, menos chamativo que o A.</p>
+  <div class="par">
+    <a class="b pin cheio" href="#"><span class="tinta"></span><svg class="borda" viewBox="0 0 240 58" preserveAspectRatio="none" aria-hidden="true"><path d="M30 5C80 1 170 2 212 6c22 2 26 18 24 26-2 12-12 21-30 22-60 3-120 2-178-1C10 51 3 41 4 29 5 15 14 6 30 5z"/></svg><span>Ver aulas e workshops</span></a>
+    <a class="b pin" href="#"><span class="tinta"></span><svg class="borda" viewBox="0 0 240 58" preserveAspectRatio="none" aria-hidden="true"><path d="M28 6c56-5 140-3 184 0 20 2 25 16 23 25-2 13-13 21-31 22-58 3-122 3-176 0-15-1-23-10-23-23C5 17 12 7 28 6z"/></svg><span>Chamar no WhatsApp</span></a>
+  </div>
+</div>
+<script>document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))</script>
+</body>
+</html>
