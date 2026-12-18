@@ -76,7 +76,7 @@ img,video,canvas{display:block;max-width:100%}
     <nav aria-label="Principal"><ul id="lista">
       <li><a href="#moldagem">Processo</a></li>
       <li><a href="#oferece">O que tem</a></li>
-      <li><a href="#aulas">Aulas</a></li>
+      <li><a href="#aulas">Como funciona</a></li>
       <li><a href="#atelie">Ateliê</a></li>
       <li><a href="#visite">Visite</a></li>
     </ul></nav>
@@ -156,7 +156,7 @@ img,video,canvas{display:block;max-width:100%}
       </figure>
     </div>
     <div class="acoes" data-entra>
-      <a class="btn cheio" href="#aulas">Ver aulas e workshops<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      <a class="btn cheio" href="#oferece">Ver aulas e workshops<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       <a class="btn" href="https://wa.link/644veo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 01-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>Chamar no WhatsApp</a>
     </div>
   </div>
@@ -351,33 +351,41 @@ img,video,canvas{display:block;max-width:100%}
   </div>
 </section>
 
-<!-- ===== AULAS ===== -->
+<!-- ===== COMO FUNCIONA ===== -->
 <style>
 #aulas{background:var(--creme);padding:clamp(80px,12vh,140px) 0;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-#aulas .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,5vh,52px)}
+#aulas .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 #aulas .cab p{max-width:40ch;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.card{display:flex;flex-direction:column;text-decoration:none;background:var(--creme2);border-radius:18px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
-.card:hover{transform:translateY(-2px);box-shadow:0 20px 40px -24px rgba(92,19,34,.4)}
-.card .f{aspect-ratio:4/5;overflow:hidden}
-.card .f img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.card:hover .f img{transform:scale(1.03)}
-.card .t{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
-.card h3{font-size:25px}
-.card p{margin-top:8px;color:var(--muted);font-size:16px}
-.card .m{margin-top:auto;padding-top:16px;font-size:14px;font-weight:600;color:var(--vinho2)}
-@media(max-width:1024px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.card .f{aspect-ratio:4/3}}
+.passos{position:relative;list-style:none;margin:clamp(34px,6vh,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.passos::before,.passos::after{content:"";position:absolute;left:22px;right:12%;top:21px;height:2px;background:var(--line)}
+.passos::after{background:var(--terra,#b0654a);right:auto;width:calc((88% - 22px) * var(--p,0));transition:width .9s var(--ease)}
+.passos li{position:relative;z-index:1;opacity:0;transform:translateY(24px);transition:opacity .7s calc(var(--i)*.18s),transform .7s calc(var(--i)*.18s) var(--ease)}
+.passos.vis li{opacity:1;transform:none}
+.passos .num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--creme);border:2px solid var(--terra,#b0654a);font:400 21px/1 var(--serif);color:var(--terra,#b0654a);transition:background .4s calc(var(--i)*.18s + .3s),color .4s calc(var(--i)*.18s + .3s)}
+.passos.vis .num{background:var(--terra,#b0654a);color:#fbf1e6}
+.passos figure{margin:18px 0 0;aspect-ratio:4/3.4;border-radius:16px;overflow:hidden;background:#e3d6c5}
+.passos img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.passos li:hover img{transform:scale(1.03)}
+.passos h3{font-size:clamp(21px,1.7vw,25px);margin-top:16px}
+.passos p{color:var(--muted);margin-top:6px;font-size:16px}
+#aulas .fim{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:clamp(30px,5vh,48px)}
+#aulas .fim span{font:700 25px/1 var(--hand);color:var(--vinho)}
+@media(max-width:860px){
+ .passos{grid-template-columns:minmax(0,1fr);gap:26px}
+ .passos::before,.passos::after{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto}
+ .passos::after{bottom:auto;height:calc((100% - 44px) * var(--p,0));width:2px}
+ .passos li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px}
+ .passos .num{grid-row:1/4}
+ .passos figure{margin:0;aspect-ratio:16/10;grid-column:2}
+ .passos h3,.passos p{grid-column:2}
+ #aulas .fim .btn{width:100%}
+}
 </style>
 <section id="aulas" aria-labelledby="h-aulas">
   <div class="wrap">
-    <div class="cab"><h2 id="h-aulas">Aulas e workshops</h2><p>Turmas pequenas e material incluído. Ninguém precisa saber nada antes de chegar.</p></div>
-    <div class="cards">
-      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-prateleira.webp" alt="Prateleira do ateliê com livros de cerâmica e uma peça de barro" loading="lazy"></div><div class="t"><h3>Cerâmica</h3><p>Modelagem à mão e torno, do bolo de barro até a peça queimada.</p><span class="m">Grade de horários pelo WhatsApp</span></div></a>
-      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-pintura.webp" alt="Aluna pintando um prato ralador no ateliê" loading="lazy"></div><div class="t"><h3>Pinte o seu prato</h3><p>Workshop de um dia: você pinta um prato ralador do zero e leva para casa depois da queima.</p><span class="m">Última turma: sábado, 10h às 13h, R$ 390</span></div></a>
-      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-ferias.webp" alt="Plaquinha de barro escrita Férias no Ateliê na prateleira" loading="lazy"></div><div class="t"><h3>Férias no Ateliê</h3><p>Adultos, crianças e adolescentes trocando um pouco de tela por barro, tinta e linha.</p><span class="m">Datas e vagas pelo WhatsApp</span></div></a>
-      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-cozinha.webp" alt="Bancada do ateliê com peças de cerâmica, pão e tomates" loading="lazy"></div><div class="t"><h3>Eventos</h3><p>Aniversários e encontros no ateliê, com uma atividade de arte no meio da festa.</p><span class="m">Orçamento pelo WhatsApp</span></div></a>
-    </div>
+    <div class="cab"><h2 id="h-aulas">Como funciona</h2><p>Do primeiro oi até a peça pronta na sua mesa, em quatro passos.</p></div>
+    <ol class="passos" id="passos"><li style="--i:0"><span class="num">1</span><figure><img src="assets/foto-pecas-prateleira.webp" alt="Vasos e tigelas do ateliê na mesa" loading="lazy" width="900" height="900"></figure><h3>Chame no WhatsApp</h3><p>Conte o que você quer fazer: aula de cerâmica, pintar um prato, férias ou uma festa.</p></li><li style="--i:1"><span class="num">2</span><figure><img src="assets/foto-workshop-mesa.webp" alt="Mesa comprida do ateliê pronta para a turma" loading="lazy" width="900" height="900"></figure><h3>Reserve o seu lugar</h3><p>A gente te passa as próximas turmas e guarda a sua vaga.</p></li><li style="--i:2"><span class="num">3</span><figure><img src="assets/foto-workshop-pintando.webp" alt="Aluna pintando um prato no workshop" loading="lazy" width="900" height="900"></figure><h3>Venha pôr a mão na massa</h3><p>Avental, barro, pincéis e tintas ficam por nossa conta. Ninguém precisa saber nada antes.</p></li><li style="--i:3"><span class="num">4</span><figure><img src="assets/peca-prato-listras.webp" alt="Prato ralador pronto, com listras rosa" loading="lazy" width="900" height="900"></figure><h3>Busque a sua peça</h3><p>Ela vai ao forno, ganha o brilho do esmalte e fica pronta para usar em casa.</p></li></ol>
+    <div class="fim"><a class="btn cheio" href="https://wa.link/644veo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 01-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>Chamar no WhatsApp</a><span>é só mandar um oi</span></div>
   </div>
 </section>
 
@@ -421,7 +429,7 @@ footer small{display:block;width:100%;opacity:.6;font-size:13px;margin-top:20px}
 <footer>
   <div class="wrap">
     <span class="g">par de jarras</span>
-    <ul><li><a href="https://www.instagram.com/parde.jarras/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.link/644veo" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#aulas">Aulas</a></li><li><a href="#visite">Visite</a></li></ul>
+    <ul><li><a href="https://www.instagram.com/parde.jarras/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.link/644veo" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#aulas">Como funciona</a></li><li><a href="#visite">Visite</a></li></ul>
     <small>Cerâmica · Pintura · Bordado · Eventos — Brooklin, São Paulo</small>
   </div>
 </footer>
@@ -609,6 +617,14 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
   new IntersectionObserver(es=>{ visivel=es[0].isIntersecting; clearTimeout(prox); if(visivel && !parou) escolhe(atual); },{threshold:.3}).observe(oferta);
   if(RM) oferta.classList.add('parou');
   setTimeout(()=>bts.forEach(b=>b.dataset.img.split(',').forEach(pega)),3000);
+}
+
+/* ---------- como funciona: passos entram e a linha vai enchendo ---------- */
+{
+  const ol=$('#passos');
+  const enche=()=>{ const r=ol.getBoundingClientRect(); const p=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.2)); ol.style.setProperty('--p',RM?1:p.toFixed(3)); };
+  new IntersectionObserver(es=>{ if(es[0].isIntersecting) ol.classList.add('vis'); },{threshold:.2}).observe(ol);
+  addEventListener('scroll',enche,{passive:true}); enche();
 }
 
 /* ---------- a cerâmica ensina: um cartão aberto por vez ---------- */
