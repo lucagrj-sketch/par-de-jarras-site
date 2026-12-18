@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Par de Jarras — ateliê de cerâmica no Brooklin</title>
+<meta name="description" content="Par de Jarras: ateliê de cerâmica e artes no Brooklin, São Paulo. Peças moldadas e pintadas à mão, aulas de cerâmica, workshop de pintura de prato ralador, férias no ateliê e eventos.">
+<meta property="og:title" content="Par de Jarras — ateliê de cerâmica no Brooklin">
+<meta property="og:description" content="Peças moldadas e pintadas à mão, aulas, workshops e eventos no Brooklin, São Paulo.">
+<meta property="og:image" content="assets/prato-verde.webp">
+<meta name="theme-color" content="#ece4d8">
+<link rel="icon" href="assets/prato-verde.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/prato-verde-cru.webp">
+<style>
+:root{--creme:#ece4d8;--creme2:#f4eee5;--vinho:#5c1322;--vinho2:#7d1d30;--rosa:#eba3a7;--verde:#3f4a1c;--ink:#2a1418;--muted:#6d5a52;--line:rgba(42,20,24,.14);--serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--hand:"Caveat","Segoe Print",cursive;--gut:clamp(18px,4vw,56px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:450;line-height:1.04;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(36px,4.6vw,60px)}
+p{margin:0}
+a{color:inherit}
+img,video,canvas{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px) scale(.98)}
+.btn.cheio{background:var(--vinho);border-color:var(--vinho);color:var(--creme2)}
+.btn.cheio:hover{background:var(--vinho2);border-color:var(--vinho2)}
+.link{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s var(--ease);padding-bottom:2px}
+.link:hover{background-size:100% 1.5px}
+:focus-visible{outline:3px solid var(--vinho2);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--creme2);padding:10px 14px;border-radius:8px}
+.skip:focus{top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===== MENU ===== -->
+<style>
+.topo{position:fixed;inset:0 0 auto;z-index:90;transition:background .35s,box-shadow .35s}
+.topo.fundo{background:rgba(236,228,216,.94);box-shadow:0 1px 0 var(--line)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.marca{font:700 32px/1 var(--hand);color:var(--vinho);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.marca i{width:30px;height:30px;border-radius:50%;background:var(--rosa);position:relative;flex:none}
+.marca i::after{content:"";position:absolute;inset:7px 6px 5px 11px;border-radius:40% 40% 30% 30%;background:var(--vinho)}
+.topo ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.topo ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;background:linear-gradient(currentColor,currentColor) 12px calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .3s var(--ease)}
+.topo ul a:hover{background-size:calc(100% - 24px) 1.5px}
+.topo .btn{min-height:44px;padding:0 18px}
+.menu{display:none}
+@media(max-width:900px){
+ .topo ul{position:fixed;left:0;right:0;top:72px;height:calc(100svh - 72px);flex-direction:column;padding:24px var(--gut);background:var(--creme);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .4s var(--ease),visibility 0s .4s}
+ .topo.aberto ul{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .4s var(--ease)}
+ .topo.aberto{background:var(--creme)}
+ .topo ul a{font:450 34px/1.2 var(--serif);min-height:64px;padding:0}
+ .topo .zap{display:none}
+ .menu{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;cursor:pointer}
+ .menu span,.menu span::before,.menu span::after{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform .3s,background .3s}
+ .menu span::before,.menu span::after{content:"";position:absolute;left:0}
+ .menu span::before{top:-6px}.menu span::after{top:6px}
+ .topo.aberto .menu span{background:transparent}
+ .topo.aberto .menu span::before{transform:translateY(6px) rotate(45deg)}.topo.aberto .menu span::after{transform:translateY(-6px) rotate(-45deg)}
+}
+</style>
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Par de Jarras, voltar ao início"><i aria-hidden="true"></i>par de jarras</a>
+    <nav aria-label="Principal"><ul id="lista">
+      <li><a href="#moldagem">Moldagem</a></li>
+      <li><a href="#pratos">Pratos</a></li>
+      <li><a href="#aulas">Aulas</a></li>
+      <li><a href="#atelie">Ateliê</a></li>
+      <li><a href="#visite">Visite</a></li>
+    </ul></nav>
+    <a class="btn cheio zap" href="https://wa.link/644veo" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="lista" aria-label="Abrir menu"><span></span></button>
+  </div>
+</header>
+
+<!-- ===== PRATO DO CANTO (gira com o scroll) ===== -->
+<style>
+.giro{position:fixed;right:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.4vw,32px);z-index:80;width:clamp(84px,9vw,132px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;filter:drop-shadow(0 14px 22px rgba(42,20,24,.28));transition:transform .35s var(--ease),filter .35s}
+.giro:hover{transform:translateY(-3px) scale(1.04);filter:drop-shadow(0 20px 28px rgba(42,20,24,.32))}
+.giro img{width:100%;height:100%;will-change:transform}
+.giro .dica{position:absolute;right:100%;top:50%;margin-right:10px;transform:translate(6px,-50%);white-space:nowrap;font-size:14px;font-weight:600;background:var(--creme2);padding:8px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.giro:hover .dica,.giro:focus-visible .dica{opacity:1;transform:translate(0,-50%)}
+@media(hover:none){.giro .dica{display:none}}
+</style>
+<button class="giro" id="giro" type="button" aria-label="Voltar ao topo"><img id="giroImg" src="assets/prato-verde.webp" alt="" width="132" height="132"><span class="dica" aria-hidden="true">Voltar ao topo</span></button>
+
+<main id="conteudo">
+
+<!-- ===== HERO: torno e pintura em stop motion ===== -->
+<style>
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:92px 0 40px;position:relative;overflow:hidden}
+.hero .wrap{width:100%;text-align:center}
+.hero h1{font-size:clamp(34px,3.9vw,58px);font-weight:400;color:var(--vinho);max-width:24ch;margin:0 auto}
+.hero h1 em{font-style:italic;font-weight:350}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,80px);max-width:1080px;margin:clamp(10px,2.4vh,28px) auto 0;align-items:end}
+.cena{position:relative;display:flex;flex-direction:column;align-items:center}
+.quadro{position:relative;width:min(100%,50vh);aspect-ratio:1}
+.torno{-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.quadro img,.quadro canvas{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.quadro img{opacity:0}.quadro img.on{opacity:1}
+.mesa canvas{inset:7%;width:86%;height:86%;filter:drop-shadow(0 22px 30px rgba(60,30,20,.22))}
+.pincel{position:absolute;left:0;top:0;width:clamp(90px,22%,140px);pointer-events:none;transform-origin:0 0;opacity:0;transition:opacity .2s}
+.pincel.on{opacity:1}
+.legenda{display:flex;align-items:center;gap:8px;margin-top:-4px;font:700 clamp(26px,2.4vw,36px)/1 var(--hand);color:var(--vinho)}
+.legenda svg{width:clamp(34px,3vw,46px);height:auto;flex:none;color:var(--vinho2)}
+.legenda small{display:block;font:500 14px/1.3 var(--sans);color:var(--muted);margin-top:6px}
+.hero .acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(16px,3vh,30px)}
+@media(max-width:860px){
+ .hero{justify-content:flex-start;padding-top:96px}
+ .hero h1{font-size:clamp(32px,8.6vw,46px)}
+ .duo{gap:6px;margin-top:18px}
+ .quadro{width:100%}
+ .legenda{font-size:24px;flex-direction:column;gap:0;text-align:center}
+ .legenda svg{width:30px;transform:rotate(-80deg)}
+ .legenda small{font-size:12px;margin-top:4px}
+ .hero .acoes{flex-direction:column;align-items:stretch;margin-top:22px}
+}
+</style>
+<section class="hero" id="inicio" aria-labelledby="h1">
+  <div class="wrap">
+    <h1 id="h1" data-entra>Cerâmica moldada e <em>pintada à mão</em> no Brooklin</h1>
+    <div class="duo" data-entra>
+      <figure class="cena" style="margin:0">
+        <div class="quadro torno" id="torno" role="img" aria-label="Barro subindo no torno, quadro a quadro, até virar um vaso"></div>
+        <figcaption class="legenda"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M44 34C30 34 14 28 8 8"/><path d="M2 15 8 7l8 5"/></svg><span>moldado no torno<small id="pecaNome">Copo</small></span></figcaption>
+      </figure>
+      <figure class="cena mesa" id="mesa" style="margin:0">
+        <div class="quadro">
+          <canvas id="tela" width="800" height="800" role="img" aria-label="Prato ralador sendo pintado à mão, quadro a quadro"></canvas>
+          <svg class="pincel" id="pincel" viewBox="0 0 150 150" aria-hidden="true">
+            <path d="M10 10 L26 20 L34 30 L28 36 L18 30 Z" id="ponta" fill="#3f4a1c"/>
+            <path d="M24 22 L36 34" stroke="#c9b18f" stroke-width="11" stroke-linecap="round"/>
+            <path d="M33 31 L142 140" stroke="#9a6a3f" stroke-width="10" stroke-linecap="round"/>
+            <path d="M60 58 L142 140" stroke="#b8834f" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+        <figcaption class="legenda"><span>pintado à mão<small id="pratoNome">Traços verdes</small></span><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M44 34C30 34 14 28 8 8"/><path d="M2 15 8 7l8 5"/></svg></figcaption>
+      </figure>
+    </div>
+    <div class="acoes" data-entra>
+      <a class="btn cheio" href="#aulas">Ver aulas e workshops</a>
+      <a class="btn" href="https://wa.link/644veo" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MOLDAGEM (scroll) ===== -->
+<style>
+#moldagem{position:relative;height:340vh;background:var(--creme2)}
+.palco{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:88px 0 40px}
+.palco>.wrap{width:100%}
+.palco .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.palco .cab p{max-width:40ch;color:var(--muted)}
+.etapas{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:28px 0 0;padding:0}
+.etapas li{font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);transition:background .3s,color .3s,border-color .3s}
+.etapas li.on{background:var(--vinho);border-color:var(--vinho);color:var(--creme2)}
+.pecas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,28px);margin-top:clamp(18px,4vh,44px)}
+.peca{position:relative}
+.peca .q{position:relative;aspect-ratio:1}
+.peca img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.peca img.on{opacity:1}
+.peca h3{font-size:clamp(18px,1.6vw,24px);text-align:center;margin-top:6px}
+.barra{height:3px;background:var(--line);border-radius:3px;margin-top:clamp(18px,4vh,36px);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--vinho)}
+@media(max-width:860px){
+ #moldagem{height:300vh}
+ .palco{padding:84px 0 24px}
+ .palco .cab p{display:none}
+ .pecas{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:10px}
+ .peca .q{aspect-ratio:1.12}
+ .peca h3{font-size:16px;margin-top:0}
+ .etapas{margin-top:14px;gap:4px}.etapas li{font-size:12px;padding:7px 10px}
+}
+@media(max-width:860px) and (max-height:720px){.peca h3{display:none}}
+</style>
+<section id="moldagem" aria-labelledby="h-molde">
+  <div class="palco">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="h-molde">Do bolo de barro<br>à peça pronta</h2>
+        <p>Role a página e acompanhe o barro no torno: centrar, abrir, levantar a parede e dar forma. Cada peça do ateliê começa assim.</p>
+      </div>
+      <ol class="etapas" id="etapas"><li>Centrar</li><li>Abrir</li><li>Levantar</li><li>Dar forma</li><li>Acabamento</li></ol>
+      <div class="pecas" id="pecas"></div>
+      <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRATOS PINTADOS ===== -->
+<style>
+#pratos{background:var(--creme);padding:clamp(80px,12vh,140px) 0;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+#pratos>.wrap,#aulas>.wrap{width:100%}
+#pratos .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+#pratos .cab p{max-width:42ch;color:var(--muted)}
+.trilho{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,24vw,330px);gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:36px var(--gut) 12px;margin:0 calc(var(--gut)*-1);scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.prato{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none}
+.prato .disco{width:100%;aspect-ratio:1;transition:transform 1.4s var(--ease);filter:drop-shadow(0 18px 24px rgba(60,30,20,.2))}
+.prato:hover .disco{transform:rotate(38deg) translateY(-4px)}
+.prato h3{font-size:24px;margin-top:18px}
+.prato span{margin-top:6px;font-weight:600;font-size:15px;color:var(--vinho2)}
+.setas{display:flex;gap:8px}
+.setas button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;font-size:20px;transition:transform .25s var(--ease),background .25s,color .25s}
+.setas button:hover{background:var(--ink);color:var(--creme)}
+.setas button:active{transform:scale(.94)}
+</style>
+<section id="pratos" aria-labelledby="h-pratos">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="h-pratos">Pratos raladores<br>pintados à mão</h2>
+      <div><p>Cada prato tem o centro com relevo para ralar tomate, alho e gengibre. A pintura é feita à mão sobre o biscoito, antes da queima do esmalte.</p>
+      <div class="setas" style="margin-top:20px"><button type="button" id="antes" aria-label="Pratos anteriores">←</button><button type="button" id="depois" aria-label="Próximos pratos">→</button></div></div>
+    </div>
+    <div class="trilho" id="trilho" tabindex="0" aria-label="Pratos pintados"></div>
+  </div>
+</section>
+
+<!-- ===== ATELIÊ (placa entalhada) ===== -->
+<style>
+#atelie{background:var(--vinho);color:var(--creme2);padding:clamp(80px,12vh,140px) 0;min-height:100vh;display:flex;align-items:center}
+#atelie .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;width:100%}
+#atelie video{width:100%;aspect-ratio:880/664;object-fit:cover;border-radius:6px;background:#e7ddd0}
+#atelie p{margin-top:22px;opacity:.88;max-width:44ch;font-size:18px}
+#atelie .fatos{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid rgba(244,238,229,.25)}
+#atelie .fatos b{display:block;font:450 30px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--rosa)}
+#atelie .fatos small{font-size:14px;opacity:.75}
+@media(max-width:860px){#atelie .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="atelie" aria-labelledby="h-atelie">
+  <div class="wrap">
+    <video src="assets/placa.mp4" poster="assets/placa.webp" muted loop playsinline preload="metadata" aria-label="Placa de barro sendo entalhada com o nome par de jarras" id="placa"></video>
+    <div>
+      <h2 id="h-atelie">Um espaço para criar, experimentar e se conectar com a arte</h2>
+      <p>O Par de Jarras abriu em novembro de 2026, no Brooklin. É um ateliê de sócias onde tem cerâmica, pintura, bordado e muito encontro em volta da mesa.</p>
+      <div class="fatos"><div><b>Cerâmica</b><small>modelagem e torno</small></div><div><b>Pintura</b><small>sobre o biscoito</small></div><div><b>Bordado</b><small>com calma</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AULAS ===== -->
+<style>
+#aulas{background:var(--creme);padding:clamp(80px,12vh,140px) 0;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+#aulas .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,5vh,52px)}
+#aulas .cab p{max-width:40ch;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--creme2);border-radius:18px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.card:hover{transform:translateY(-2px);box-shadow:0 20px 40px -24px rgba(92,19,34,.4)}
+.card .f{aspect-ratio:4/5;overflow:hidden}
+.card .f img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .f img{transform:scale(1.03)}
+.card .t{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:25px}
+.card p{margin-top:8px;color:var(--muted);font-size:16px}
+.card .m{margin-top:auto;padding-top:16px;font-size:14px;font-weight:600;color:var(--vinho2)}
+@media(max-width:1024px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.card .f{aspect-ratio:4/3}}
+</style>
+<section id="aulas" aria-labelledby="h-aulas">
+  <div class="wrap">
+    <div class="cab"><h2 id="h-aulas">Aulas e workshops</h2><p>Turmas pequenas e material incluído. Ninguém precisa saber nada antes de chegar.</p></div>
+    <div class="cards">
+      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-prateleira.webp" alt="Prateleira do ateliê com livros de cerâmica e uma peça de barro" loading="lazy"></div><div class="t"><h3>Cerâmica</h3><p>Modelagem à mão e torno, do bolo de barro até a peça queimada.</p><span class="m">Grade de horários pelo WhatsApp</span></div></a>
+      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-pintura.webp" alt="Aluna pintando um prato ralador no ateliê" loading="lazy"></div><div class="t"><h3>Pinte o seu prato</h3><p>Workshop de um dia: você pinta um prato ralador do zero e leva para casa depois da queima.</p><span class="m">Última turma: sábado, 10h às 13h, R$ 390</span></div></a>
+      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-ferias.webp" alt="Plaquinha de barro escrita Férias no Ateliê na prateleira" loading="lazy"></div><div class="t"><h3>Férias no Ateliê</h3><p>Adultos, crianças e adolescentes trocando um pouco de tela por barro, tinta e linha.</p><span class="m">Datas e vagas pelo WhatsApp</span></div></a>
+      <a class="card" href="https://wa.link/644veo" target="_blank" rel="noopener"><div class="f"><img src="assets/foto-cozinha.webp" alt="Bancada do ateliê com peças de cerâmica, pão e tomates" loading="lazy"></div><div class="t"><h3>Eventos</h3><p>Aniversários e encontros no ateliê, com uma atividade de arte no meio da festa.</p><span class="m">Orçamento pelo WhatsApp</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISITE ===== -->
+<style>
+#visite{background:var(--rosa);color:var(--vinho);padding:clamp(80px,12vh,140px) 0;min-height:90vh;display:flex;align-items:center;overflow:hidden}
+#visite .wrap{width:100%}
+.end{font:400 clamp(54px,10.5vw,170px)/.92 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.03em}
+.end span{display:block}.end span+span{font-style:italic;padding-left:clamp(20px,8vw,150px)}
+.linha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,7vh,80px);border-top:1.5px solid rgba(92,19,34,.3);padding-top:28px}
+.linha h3{font-size:clamp(24px,2.4vw,32px)}
+.linha p{margin-top:10px;font-size:16px}
+.linha .acoes{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+@media(max-width:860px){.linha{grid-template-columns:minmax(0,1fr)}.linha .acoes .btn{width:100%}}
+</style>
+<section id="visite" aria-labelledby="h-visite">
+  <div class="wrap">
+    <h2 class="end" id="h-visite"><span>Rua Nova York,</span><span>Brooklin.</span></h2>
+    <div class="linha">
+      <div><h3>Venha conhecer</h3><p>Para visitar o ateliê, ver a grade de aulas ou reservar um workshop, mande uma mensagem antes.</p></div>
+      <div><h3>Encomendas</h3><p>Pratos, xícaras e jarras sob encomenda. Conte o que você quer e a gente responde com prazo.</p></div>
+      <div class="acoes">
+        <a class="btn cheio" href="https://wa.link/644veo" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua+Nova+York+Brooklin+S%C3%A3o+Paulo" target="_blank" rel="noopener">Ver o caminho no mapa</a>
+        <a class="btn" href="https://www.instagram.com/parde.jarras/" target="_blank" rel="noopener">Seguir no Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--vinho);color:var(--creme2);padding:56px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+footer .g{font:700 clamp(56px,9vw,120px)/.85 var(--hand);color:var(--rosa)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+footer ul a{display:inline-flex;min-height:44px;align-items:center;padding:0 10px;text-decoration:none;opacity:.85}
+footer ul a:hover{opacity:1;text-decoration:underline}
+footer small{display:block;width:100%;opacity:.6;font-size:13px;margin-top:20px}
+</style>
+<footer>
+  <div class="wrap">
+    <span class="g">par de jarras</span>
+    <ul><li><a href="https://www.instagram.com/parde.jarras/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.link/644veo" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#aulas">Aulas</a></li><li><a href="#visite">Visite</a></li></ul>
+    <small>Cerâmica · Pintura · Bordado · Eventos — Brooklin, São Paulo</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const PRATOS=__PRATOS__;
+const LISTA=[['verde','Traços verdes'],['rosa','Listras rosa'],['xadrez','Xadrez azul'],['ramos','Ramos e flores'],['tomate','Rama de tomate']];
+
+/* ---------- menu ---------- */
+const topo=$('#topo'), mb=$('#menuBtn');
+const fecha=()=>{topo.classList.remove('aberto');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu');};
+mb.addEventListener('click',()=>{const o=topo.classList.toggle('aberto');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');});
+document.querySelectorAll('#lista a').forEach(a=>a.addEventListener('click',fecha));
+
+/* ---------- scroll suave ---------- */
+let lenis=null;
+if(!RM && window.Lenis){ try{ lenis=new Lenis({lerp:.1}); const r=t=>{lenis.raf(t);requestAnimationFrame(r)}; requestAnimationFrame(r);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();lenis.scrollTo(el,{offset:a.getAttribute('href')==='#inicio'?0:-72});}}));
+}catch(e){lenis=null} }
+
+/* ---------- entrada do hero ---------- */
+if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{opacity:0,translate:'0 26px'},{opacity:1,translate:'0 0'}],{duration:1000,delay:120+i*180,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+
+/* ---------- prato do canto: gira conforme o scroll ---------- */
+{
+  const img=$('#giroImg'); let alvo=0, ang=0, ultimo=scrollY;
+  addEventListener('scroll',()=>{ const y=scrollY; alvo+=(y-ultimo)*.22; ultimo=y; topo.classList.toggle('fundo',y>40); },{passive:true});
+  (function gira(){ ang+=(alvo-ang)*.1; img.style.transform=`rotate(${ang.toFixed(2)}deg)`; requestAnimationFrame(gira); })();
+  $('#giro').addEventListener('click',()=>{ lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:RM?'auto':'smooth'}); });
+}
+
+/* ---------- stop motion: pintando os pratos ---------- */
+{
+  const tela=$('#tela'), g=tela.getContext('2d',{willReadFrequently:true}), pincel=$('#pincel'), ponta=$('#ponta'), mesa=$('#mesa').querySelector('.quadro');
+  const S=800, F=20, FPS=8;
+  const cache={};
+  function carrega(src){ return new Promise((ok,erro)=>{ const im=new Image(); im.decoding='async'; im.onload=()=>ok(im); im.onerror=erro; im.src=src; }); }
+  function dados(im){ const c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0,S,S); return x.getImageData(0,0,S,S); }
+  async function prepara(k){
+    if(cache[k]) return cache[k];
+    const [p,c,o]=await Promise.all([carrega(`assets/prato-${k}.webp`),carrega(`assets/prato-${k}-cru.webp`),carrega(`assets/prato-${k}-ordem.png`)]);
+    const pd=dados(p), cd=dados(c), od=dados(o).data;
+    const listas=Array.from({length:F+1},()=>[]);
+    for(let i=0,n=S*S;i<n;i++){ const v=od[i*4]; if(v>0&&v<=F) listas[v].push(i*4); }
+    return cache[k]={pd,cd,listas:listas.map(l=>Uint32Array.from(l))};
+  }
+  let atual=0, img=null, timer=null, quadro=0, fase='pintar', parado=false;
+  function treme(){ if(RM) return; tela.style.transform=`translate(${rnd(-1.6,1.6).toFixed(1)}px,${rnd(-1.6,1.6).toFixed(1)}px) rotate(${rnd(-.5,.5).toFixed(2)}deg)`; tela.style.filter=`drop-shadow(0 22px 30px rgba(60,30,20,.22)) brightness(${rnd(.98,1.025).toFixed(3)})`; }
+  function posPincel(k,f){ const b=PRATOS[k].b[f-1], cor=PRATOS[k].c[f-1]; const r=mesa.getBoundingClientRect(); ponta.setAttribute('fill',cor);
+    pincel.style.transform=`translate(${((.07+b[0]*.86)*r.width+rnd(-6,6)).toFixed(0)}px,${((.07+b[1]*.86)*r.height+rnd(-6,6)).toFixed(0)}px) rotate(${rnd(-8,8).toFixed(1)}deg) translate(-9px,-9px)`; pincel.classList.add('on'); }
+  async function comeca(i){
+    clearTimeout(timer); atual=(i+LISTA.length)%LISTA.length; const k=LISTA[atual][0];
+    const d=await prepara(k); if(LISTA[atual][0]!==k) return; $('#pratoNome').textContent='Prato '+LISTA[atual][1].toLowerCase();
+    img=new ImageData(new Uint8ClampedArray(d.cd.data),S,S);
+    // entra o prato cru, em 3 passos
+    tela.style.opacity=1;
+    const entra=[[-28,.0],[-14,.6],[-5,1],[0,1]];
+    if(RM){ g.putImageData(d.pd,0,0); return; }
+    let e=0; (function passo(){ const [x,o]=entra[e]; g.putImageData(img,0,0); tela.style.translate=`${x}% 0`; tela.style.opacity=o; treme(); e++; if(e<entra.length) timer=setTimeout(passo,1000/FPS); else { quadro=0; timer=setTimeout(pinta,450); } })();
+    prepara(LISTA[(atual+1)%LISTA.length][0]);
+  }
+  function pinta(){
+    const k=LISTA[atual][0], d=cache[k]; quadro++;
+    const l=d.listas[quadro], src=d.pd.data, dst=img.data;
+    for(let j=0;j<l.length;j++){ const p=l[j]; dst[p]=src[p]; dst[p+1]=src[p+1]; dst[p+2]=src[p+2]; dst[p+3]=src[p+3]; }
+    g.putImageData(img,0,0); treme(); posPincel(k,quadro);
+    if(quadro<F) timer=setTimeout(pinta,1000/FPS);
+    else { timer=setTimeout(()=>{ pincel.classList.remove('on'); },260); timer=setTimeout(sai,2400); }
+  }
+  function sai(){ if(parado){ timer=setTimeout(sai,800); return; } const saida=[[6,1],[16,.7],[32,0]]; let e=0; (function passo(){ const [x,o]=saida[e]; tela.style.translate=`${x}% 0`; tela.style.opacity=o; treme(); e++; if(e<saida.length) timer=setTimeout(passo,1000/FPS); else comeca(atual+1); })(); }
+  new IntersectionObserver(es=>{ parado=!es[0].isIntersecting; },{threshold:.2}).observe(mesa);
+  comeca(0);
+}
+
+
+/* ---------- stop motion: as peças subindo no torno, uma de cada vez ---------- */
+{
+  const box=$('#torno'), nomeEl=$('#pecaNome'), FPS=7;
+  const ROTEIRO=__ROTEIRO__;
+  const PECAS=[['copo','Copo'],['jarra','Jarra com tampa'],['caneca','Xícara cônica'],['xicara','Xícara']];
+  const PAUSA={'centrar':500,'forma final':250,'alça':160,'tampa':140,'dedo':180,'secando':120,'seca':1900};
+  let N=0;
+  const pad=i=>(i<10?'0':'')+i, src=(k,i)=>`assets/torno-${k}-${pad(i)}.webp`;
+  const cache={};
+  function carrega(k){ if(cache[k]) return cache[k]; cache[k]=Promise.all(Array.from({length:ROTEIRO[k].length},(_,i)=>new Promise(ok=>{ const im=new Image(); im.decoding='async'; im.alt=''; im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>ok(im)); }; im.onerror=()=>ok(im); im.src=src(k,i); }))); return cache[k]; }
+  let p=0, f=0, ims=[], t=null, parado=false;
+  function mostra(i){ const ant=ims[f]; f=i; ims[f].classList.add('on'); if(ant&&ant!==ims[f]) ant.classList.remove('on'); }
+  async function peca(j){
+    p=(j+PECAS.length)%PECAS.length; const [k,n]=PECAS[p];
+    const lista=await carrega(k); N=lista.length; box.replaceChildren(...lista); ims=lista; f=0; ims.forEach(im=>im.classList.remove('on'));
+    nomeEl.textContent=n; box.setAttribute('aria-label',`${n} subindo no torno, quadro a quadro`);
+    carrega(PECAS[(p+1)%PECAS.length][0]);
+    if(RM){ mostra(N-1); return; }
+    mostra(0); t=setTimeout(passo,(PAUSA[ROTEIRO[k][0]]||0)+1000/FPS);
+  }
+  function passo(){ if(parado){ t=setTimeout(passo,500); return; }
+    if(f>=N-1){ peca(p+1); return; }
+    mostra(f+1); const nome=ROTEIRO[PECAS[p][0]][f]; t=setTimeout(passo,(f===0?PAUSA.centrar:(PAUSA[nome]||0))+1000/FPS); }
+  new IntersectionObserver(es=>{ parado=!es[0].isIntersecting; },{threshold:.2}).observe(box);
+  peca(0);
+}
+
+/* ---------- stop motion: moldagem conforme o scroll ---------- */
+{
+  const PECAS=[['xicara','Xícara com pires'],['copo','Copo'],['jarra','Jarra com tampa'],['caneca','Xícara cônica']], N=9;
+  const caixa=$('#pecas'), sec=$('#moldagem'), barra=$('#barra'), etapas=[...$('#etapas').children];
+  caixa.innerHTML=PECAS.map(([k,n])=>`<div class="peca"><div class="q" data-k="${k}">${Array.from({length:N},(_,i)=>`<img src="assets/molde-${k}-${i}.webp" alt="" ${i?'loading="lazy"':''} decoding="async">`).join('')}</div><h3>${n}</h3></div>`).join('');
+  const qs=[...caixa.querySelectorAll('.q')]; const ult=qs.map(()=>-1);
+  qs.forEach(q=>q.setAttribute('role','img')); qs.forEach((q,i)=>q.setAttribute('aria-label',`${PECAS[i][1]} sendo moldada no torno`));
+  function quadros(){
+    const r=sec.getBoundingClientRect(), tot=sec.offsetHeight-innerHeight; const p=clamp(-r.top/tot);
+    barra.style.width=(p*100).toFixed(1)+'%';
+    const et=Math.min(4,Math.floor(p*5.2)); etapas.forEach((li,i)=>li.classList.toggle('on',i===et));
+    qs.forEach((q,i)=>{ const pi=clamp((p-.04-i*.05)/.78); const f=RM? N-1 : Math.min(N-1,Math.floor(pi*N)); if(f!==ult[i]){ const ims=q.children; if(ult[i]>=0) ims[ult[i]].classList.remove('on'); ims[f].classList.add('on'); ult[i]=f;
+        if(!RM) q.style.transform=`translate(${rnd(-2,2).toFixed(1)}px,${rnd(-1.5,1.5).toFixed(1)}px) rotate(${rnd(-.8,.8).toFixed(2)}deg)`; } });
+  }
+  addEventListener('scroll',quadros,{passive:true}); addEventListener('resize',quadros); quadros();
+}
+
+/* ---------- galeria de pratos ---------- */
+{
+  const t=$('#trilho');
+  t.innerHTML=LISTA.map(([k,n])=>`<a class="prato" href="https://wa.link/644veo" target="_blank" rel="noopener"><img class="disco" src="assets/prato-${k}.webp" alt="Prato ralador ${n.toLowerCase()}, pintado à mão" loading="lazy" width="400" height="400"><h3>${n}</h3><span>Encomendar</span></a>`).join('');
+  const passo=()=>t.querySelector('.prato').getBoundingClientRect().width+24;
+  $('#antes').addEventListener('click',()=>t.scrollBy({left:-passo(),behavior:RM?'auto':'smooth'}));
+  $('#depois').addEventListener('click',()=>t.scrollBy({left:passo(),behavior:RM?'auto':'smooth'}));
+  t.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();$('#depois').click();} if(e.key==='ArrowLeft'){e.preventDefault();$('#antes').click();} });
+}
+
+/* ---------- vídeo da placa: toca quando aparece ---------- */
+{
+  const v=$('#placa');
+  if(!RM) new IntersectionObserver(es=>{ es[0].isIntersecting? v.play().catch(()=>{}) : v.pause(); },{threshold:.35}).observe(v);
+}
+}
+</script>
+</body>
+</html>
