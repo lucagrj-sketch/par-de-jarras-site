@@ -7,138 +7,115 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--creme:#ece4d8;--creme2:#f4eee5;--vinho:#5c1322;--vinho2:#7d1d30;--rosa:#eba3a7;--ink:#2a1418;--muted:#6d5a52;--e:cubic-bezier(.2,.8,.2,1);--e2:cubic-bezier(.7,0,.2,1)}
+:root{--creme:#ece4d8;--creme2:#f4eee5;--vinho:#5c1322;--vinho2:#7a1b2e;--rosa:#eba3a7;--rosa2:#f3c6c8;--ink:#1f1416;--muted:#6d5a52;--e:cubic-bezier(.2,.8,.2,1);--e2:cubic-bezier(.65,0,.25,1)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.5 "Figtree",system-ui,sans-serif;padding:48px 20px 90px}
-h1{font:400 clamp(30px,4vw,46px)/1.1 "Fraunces",serif;font-variation-settings:"SOFT" 100;color:var(--vinho);text-align:center;margin:0}
-.sub{text-align:center;color:var(--muted);margin:10px auto 36px;max-width:58ch}
-.op{max-width:920px;margin:0 auto 20px;padding:34px 24px 34px;border-radius:20px;background:var(--creme2);text-align:center;position:relative}
-.op h2{font:500 22px/1.2 "Fraunces",serif;font-variation-settings:"SOFT" 100;color:var(--vinho);margin:0 0 6px}
-.op p{color:var(--muted);margin:0 auto 4px;max-width:60ch;font-size:15px}
-.op .ref{font-size:13px;color:#8a776f;margin-bottom:26px}
-.par{display:flex;gap:14px 18px;justify-content:center;align-items:center;flex-wrap:wrap}
-.num{position:absolute;top:16px;left:20px;font:700 26px/1 "Caveat",cursive;color:var(--vinho2)}
-a{color:inherit;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--vinho2);outline-offset:4px}
+body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.5 "Figtree",system-ui,sans-serif;padding:56px 20px 90px;-webkit-font-smoothing:antialiased}
+h1{font:600 clamp(28px,3.6vw,40px)/1.1 "Figtree";letter-spacing:-.025em;text-align:center;margin:0}
+.sub{text-align:center;color:var(--muted);margin:10px auto 40px;max-width:56ch}
+.op{max-width:920px;margin:0 auto 16px;padding:30px 28px 34px;border-radius:24px;background:var(--creme2);position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 30px;align-items:center}
+.op .t{max-width:40ch}
+.op h2{font:600 19px/1.25 "Figtree";letter-spacing:-.01em;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+.op h2 small{font:600 12px/1 "Figtree";color:var(--vinho2);background:rgba(122,27,46,.09);padding:5px 8px;border-radius:999px}
+.op p{color:var(--muted);margin:0;font-size:14.5px}
+.par{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:760px){.op{grid-template-columns:minmax(0,1fr)}.par{justify-content:flex-start}}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--vinho2);outline-offset:3px}
+.ic{width:18px;height:18px;flex:none}
 
-/* 1 · editorial com seta */
-.ed{display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 22px 0 26px;border-radius:4px;background:var(--vinho);color:var(--creme2);text-decoration:none;font:600 13px/1 "Figtree";letter-spacing:.12em;text-transform:uppercase;transition:background .3s,gap .35s var(--e)}
-.ed i{width:18px;height:1.5px;background:currentColor;position:relative;transition:width .35s var(--e)}
-.ed i::after{content:"";position:absolute;right:0;top:-3.5px;width:8px;height:8px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
-.ed:hover{background:var(--vinho2);gap:18px}.ed:hover i{width:28px}
-.ed:active{transform:scale(.98)}
-.ul{font:500 17px/1 "Figtree";text-decoration:none;padding:10px 2px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;transition:background-size .45s var(--e2)}
-.ul:hover{background-size:0 1.5px;background-position:100% 100%}
+/* 1 · pílula com ícone que troca */
+.p1{display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 6px 0 24px;border-radius:999px;background:var(--vinho);color:#fff;font:600 15.5px/1 "Figtree";letter-spacing:-.01em;transition:background .3s,transform .3s var(--e)}
+.p1 .ch{position:relative;width:44px;height:44px;border-radius:50%;background:var(--creme2);color:var(--vinho);overflow:hidden;transition:transform .4s var(--e)}
+.p1 .ch svg{position:absolute;inset:13px;transition:transform .45s var(--e2)}
+.p1 .ch svg+svg{transform:translateX(-160%)}
+.p1:hover{background:var(--vinho2)}.p1:hover .ch{transform:scale(1.06)}
+.p1:hover .ch svg{transform:translateX(160%)}.p1:hover .ch svg+svg{transform:none}
+.p1:active{transform:scale(.97)}
+.p1.leve{background:rgba(122,27,46,.08);color:var(--vinho)}.p1.leve .ch{background:var(--vinho);color:#fff}.p1.leve:hover{background:rgba(122,27,46,.14)}
 
-/* 2 · mergulho no esmalte (o fundo sobe como esmalte, com borda ondulada) + texto que rola */
-.dip{position:relative;display:inline-flex;align-items:center;height:56px;padding:0 30px;border-radius:999px;border:1.5px solid var(--vinho);color:var(--vinho);text-decoration:none;font:600 16px/1 "Figtree";overflow:hidden;isolation:isolate;transition:color .35s .05s}
-.dip .glz{position:absolute;left:-10%;right:-10%;top:100%;height:140%;background:var(--vinho);z-index:-1;transition:top .6s var(--e2)}
-.dip .glz::before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px;background:radial-gradient(14px 10px at 14px 12px,var(--vinho) 98%,transparent) 0 0/28px 12px repeat-x;animation:onda 1.6s linear infinite}
-@keyframes onda{to{background-position:28px 0}}
-.dip:hover{color:var(--creme2)}.dip:hover .glz{top:-15%}
-.dip .r{display:block;height:16px;overflow:hidden;position:relative}
-.dip .r span{display:block;transition:transform .45s var(--e2)}
-.dip .r span+span{position:absolute;top:100%;left:0}
-.dip:hover .r span{transform:translateY(-100%)}
-.dip.cheio{background:var(--vinho);color:var(--creme2)}.dip.cheio .glz{background:var(--rosa)}.dip.cheio .glz::before{background:radial-gradient(14px 10px at 14px 12px,var(--rosa) 98%,transparent) 0 0/28px 12px repeat-x}.dip.cheio:hover{color:var(--vinho)}
+/* 2 · texto que rola */
+.p2{display:inline-flex;align-items:center;height:54px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;font:600 15.5px/1 "Figtree";letter-spacing:-.01em;transition:background .35s,transform .3s var(--e)}
+.p2 .r{display:block;height:20px;line-height:20px;overflow:hidden}
+.p2 .r i{display:block;font-style:normal;transition:transform .5s var(--e2)}
+.p2:hover .r i{transform:translateY(-100%)}
+.p2:hover{background:var(--vinho)}
+.p2:active{transform:scale(.97)}
+.p2.vazado{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(31,20,22,.25)}.p2.vazado:hover{background:var(--ink);color:#fff}
 
-/* 3 · círculo com seta que cresce */
-.cir{position:relative;display:inline-flex;align-items:center;height:58px;padding:0 74px 0 26px;border-radius:999px;background:var(--creme);color:var(--ink);text-decoration:none;font:600 16px/1 "Figtree";isolation:isolate;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(42,20,24,.18);transition:color .4s .05s}
-.cir b{position:absolute;right:5px;top:5px;width:48px;height:48px;border-radius:999px;background:var(--vinho);z-index:-1;transition:width .55s var(--e2)}
-.cir svg{position:absolute;right:19px;top:21px;width:18px;height:16px;color:var(--creme2);transition:transform .45s var(--e)}
-.cir:hover{color:var(--creme2)}.cir:hover b{width:calc(100% - 10px)}.cir:hover svg{transform:translateX(4px)}
-.cir.claro b{background:var(--rosa)}.cir.claro svg{color:var(--vinho)}.cir.claro:hover{color:var(--vinho)}
+/* 3 · forma orgânica (a pílula amolece como barro) */
+.p3{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 28px;border-radius:999px;background:var(--vinho);color:#fff;font:600 15.5px/1 "Figtree";letter-spacing:-.01em;transition:border-radius .6s var(--e),transform .5s var(--e),background .3s}
+.p3:hover{border-radius:42% 58% 46% 54%/62% 44% 56% 38%;transform:scale(1.04) rotate(-1deg);background:var(--vinho2)}
+.p3:active{transform:scale(.95,.92)}
+.p3.claro{background:var(--rosa);color:var(--vinho)}.p3.claro:hover{background:var(--rosa2);border-radius:56% 44% 60% 40%/40% 58% 42% 60%}
 
-/* 4 · magnético com gota de esmalte que se espalha do ponto do mouse */
-.mag{position:relative;display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 34px;border-radius:999px;background:var(--vinho);color:var(--creme2);text-decoration:none;font:600 16px/1 "Figtree";overflow:hidden;isolation:isolate;transition:transform .4s var(--e)}
-.mag .gota{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:var(--rosa);transform:translate(-50%,-50%) scale(0);z-index:-1;transition:transform .6s var(--e2)}
-.mag:hover .gota{transform:translate(-50%,-50%) scale(60)}
-.mag span{transition:color .3s .1s}.mag:hover span{color:var(--vinho)}
-.mag.contorno{background:transparent;color:var(--vinho);box-shadow:inset 0 0 0 1.5px var(--vinho)}.mag.contorno .gota{background:var(--vinho)}.mag.contorno:hover span{color:var(--creme2)}
+/* 4 · magnético (o texto anda mais que o botão) */
+.p4{display:inline-grid;place-items:center;height:60px;padding:0 32px;border-radius:999px;background:var(--vinho);color:#fff;font:600 15.5px/1 "Figtree";letter-spacing:-.01em;transition:transform .5s var(--e),background .3s;will-change:transform}
+.p4 span{display:block;transition:transform .5s var(--e)}
+.p4:hover{background:var(--vinho2)}
+.p4.vazado{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(31,20,22,.06),0 0 0 1px rgba(31,20,22,.06)}
 
-/* 5 · link editorial grande, sublinhado a mão */
-.hand{position:relative;display:inline-flex;align-items:baseline;gap:10px;padding:6px 2px 14px;text-decoration:none;font:400 30px/1.1 "Fraunces",serif;font-variation-settings:"SOFT" 100;color:var(--vinho)}
-.hand em{font-style:italic}
-.hand svg.tr{position:absolute;left:0;bottom:0;width:100%;height:14px;overflow:visible}
-.hand svg.tr path{fill:none;stroke:var(--vinho2);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset .7s var(--e2)}
-.hand:hover svg.tr path{stroke-dashoffset:0}
-.hand .seta{font:400 26px/1 "Fraunces";transition:transform .4s var(--e)}
-.hand:hover .seta{transform:translate(6px,-6px) rotate(-12deg)}
-.hand.menor{font-size:22px;color:var(--ink)}
+/* 5 · rótulo + círculo de seta separado */
+.p5{display:inline-flex;align-items:center;gap:6px}
+.p5 .lb{display:inline-flex;align-items:center;height:54px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font:600 15.5px/1 "Figtree";letter-spacing:-.01em;transition:transform .45s var(--e),background .3s}
+.p5 .ci{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .45s var(--e),background .3s}
+.p5 .ci svg{transition:transform .45s var(--e)}
+.p5:hover .lb{transform:translateX(-4px);background:var(--vinho)}.p5:hover .ci{transform:translateX(4px);background:var(--vinho)}.p5:hover .ci svg{transform:rotate(-45deg)}
+.p5:active .lb,.p5:active .ci{transform:scale(.96)}
+.p5.claro .lb,.p5.claro .ci{background:#fff;color:var(--ink)}.p5.claro:hover .lb,.p5.claro:hover .ci{background:var(--rosa);color:var(--vinho)}
 
-/* 6 · faixa que corre (marquee) */
-.mq{display:inline-flex;align-items:center;height:56px;width:250px;border-radius:999px;background:var(--ink);color:var(--creme2);text-decoration:none;font:600 15px/1 "Figtree";overflow:hidden;position:relative}
-.mq .fixo,.mq .anda{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .25s,transform .45s var(--e)}
-.mq .anda{opacity:0;justify-content:flex-start;white-space:nowrap;transform:translateY(100%)}
-.mq .anda span{display:inline-block;padding-right:18px;animation:corre 5s linear infinite}
-@keyframes corre{to{transform:translateX(-100%)}}
-.mq:hover .fixo{opacity:0;transform:translateY(-100%)}.mq:hover .anda{opacity:1;transform:none}
-.mq.rosa{background:var(--rosa);color:var(--vinho)}
-.mq .anda b{font-weight:400;font-family:"Caveat";font-size:20px;padding:0 10px}
-
+/* 6 · vidro sobre a foto */
+.foto{position:relative;border-radius:18px;overflow:hidden;padding:44px 26px;background:url(assets/prato-xadrez.webp) center 40%/150% no-repeat,#d9cdbd;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.p6{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:999px;color:#fff;font:600 15.5px/1 "Figtree";letter-spacing:-.01em;background:rgba(40,12,18,.38);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.18);transition:background .3s,transform .3s var(--e)}
+.p6:hover{background:rgba(92,19,34,.72);transform:translateY(-2px)}
+.p6.claro{background:rgba(255,255,255,.55);color:var(--ink)}.p6.claro:hover{background:rgba(255,255,255,.85)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <h1>Versões de botões</h1>
-<p class="sub">Inspiradas em marcas de cerâmica de fora e em estúdios premiados. Passe o mouse (ou toque, no celular) para ver o movimento de cada uma.</p>
+<p class="sub">Estilo dos estúdios e marcas atuais: letra sem serifa, pílula, ícone e movimento. Passe o mouse em cada uma.</p>
 
-<section class="op"><span class="num">1</span>
-  <h2>Editorial com seta</h2>
-  <p>Retangular, letras pequenas em caixa alta e uma seta que estica no mouse. O secundário é só um link com sublinhado que se apaga. Sóbrio e caro.</p>
-  <p class="ref">Na linha de Heath Ceramics, Aesop e East Fork</p>
-  <div class="par"><a class="ed" href="#">Ver aulas e workshops <i></i></a><a class="ul" href="#">Chamar no WhatsApp</a></div>
-</section>
-
-<section class="op"><span class="num">2</span>
-  <h2>Mergulho no esmalte</h2>
-  <p>No mouse, a cor sobe pelo botão com a borda ondulando, como uma peça sendo mergulhada no esmalte. O texto rola para cima ao mesmo tempo.</p>
-  <p class="ref">A ideia de cerâmica fica no movimento, não no desenho do botão</p>
+<section class="op"><div class="t"><h2>1 · Pílula com ícone <small>recomendo</small></h2><p>O círculo da seta fica dentro do botão; no mouse a seta sai e entra de novo. Padrão de estúdio moderno, claro e chamativo.</p></div>
   <div class="par">
-    <a class="dip cheio" href="#"><span class="glz"></span><span class="r"><span>Ver aulas e workshops</span><span>Ver aulas e workshops</span></span></a>
-    <a class="dip" href="#"><span class="glz"></span><span class="r"><span>Chamar no WhatsApp</span><span>Chamar no WhatsApp</span></span></a>
+    <a class="p1" href="#">Ver aulas e workshops<span class="ch"><svg class="ic" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg><svg class="ic" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a>
+    <a class="p1 leve" href="#">WhatsApp<span class="ch"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></span></a>
   </div>
 </section>
 
-<section class="op"><span class="num">3</span>
-  <h2>Círculo com seta que cresce</h2>
-  <p>Um círculo com a seta fica encaixado na ponta e, no mouse, se abre e cobre o botão inteiro.</p>
-  <p class="ref">Comum em estúdios de design premiados no Awwwards</p>
+<section class="op"><div class="t"><h2>2 · Texto que rola</h2><p>Botão escuro e limpo; no mouse o texto sobe e é trocado por ele mesmo, e o fundo vira vinho. Muito usado por estúdios de design.</p></div>
   <div class="par">
-    <a class="cir" href="#">Ver aulas e workshops<b></b><svg viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 8h15M10 2l6 6-6 6"/></svg></a>
-    <a class="cir claro" href="#">Chamar no WhatsApp<b></b><svg viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 8h15M10 2l6 6-6 6"/></svg></a>
+    <a class="p2" href="#"><span class="r"><i>Ver aulas e workshops</i><i>Ver aulas e workshops</i></span></a>
+    <a class="p2 vazado" href="#"><span class="r"><i>Chamar no WhatsApp</i><i>Chamar no WhatsApp</i></span></a>
   </div>
 </section>
 
-<section class="op"><span class="num">4</span>
-  <h2>Magnético, com gota de esmalte</h2>
-  <p>O botão é puxado de leve na direção do mouse e a cor se espalha a partir do ponto onde o mouse entra, como uma gota de esmalte caindo.</p>
-  <p class="ref">Botão magnético, comum em sites de estúdios conceituais</p>
+<section class="op"><div class="t"><h2>3 · Forma orgânica</h2><p>Pílula comum que, no mouse, amolece numa forma irregular, como barro sendo apertado. O toque de cerâmica fica só no movimento.</p></div>
   <div class="par">
-    <a class="mag" href="#"><span class="gota"></span><span>Ver aulas e workshops</span></a>
-    <a class="mag contorno" href="#"><span class="gota"></span><span>Chamar no WhatsApp</span></a>
+    <a class="p3" href="#">Ver aulas e workshops</a>
+    <a class="p3 claro" href="#">Chamar no WhatsApp</a>
   </div>
 </section>
 
-<section class="op"><span class="num">5</span>
-  <h2>Link editorial, sublinhado à mão</h2>
-  <p>Sem caixa: a chamada é um texto grande na mesma letra dos títulos, com um sublinhado desenhado à mão que aparece no mouse e uma seta que levanta. Muito usado em estúdios conceituais.</p>
-  <p class="ref">Mais elegante e menos "botão"</p>
-  <div class="par" style="gap:10px 40px">
-    <a class="hand" href="#">Ver aulas e <em>workshops</em><span class="seta">↗</span><svg class="tr" viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 9C60 4 120 11 180 6s90 3 116-1"/></svg></a>
-    <a class="hand menor" href="#">Chamar no WhatsApp<span class="seta">↗</span><svg class="tr" viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 8c50-5 110 4 170-1s95 2 126-2"/></svg></a>
+<section class="op"><div class="t"><h2>4 · Magnético</h2><p>O botão é puxado na direção do mouse e o texto anda um pouco mais que ele, dando profundidade. Efeito típico de sites premiados.</p></div>
+  <div class="par">
+    <a class="p4" href="#"><span>Ver aulas e workshops</span></a>
+    <a class="p4 vazado" href="#"><span>Chamar no WhatsApp</span></a>
   </div>
 </section>
 
-<section class="op"><span class="num">6</span>
-  <h2>Faixa que corre</h2>
-  <p>No mouse, o texto sai e entra uma faixa correndo dentro do botão, como um letreiro.</p>
-  <p class="ref">Mais ousado e moderno; chama bastante atenção</p>
+<section class="op"><div class="t"><h2>5 · Rótulo e seta separados</h2><p>O texto e o círculo da seta são duas peças; no mouse eles se afastam e a seta gira. Bem atual e bom no celular.</p></div>
   <div class="par">
-    <a class="mq" href="#"><span class="fixo">Ver aulas e workshops</span><span class="anda"><span>Cerâmica <b>·</b> Pintura <b>·</b> Bordado <b>·</b> Férias no Ateliê <b>·</b>&nbsp;</span><span>Cerâmica <b>·</b> Pintura <b>·</b> Bordado <b>·</b> Férias no Ateliê <b>·</b>&nbsp;</span></span></a>
-    <a class="mq rosa" href="#"><span class="fixo">Chamar no WhatsApp</span><span class="anda"><span>Fale com a gente <b>·</b> Fale com a gente <b>·</b>&nbsp;</span><span>Fale com a gente <b>·</b> Fale com a gente <b>·</b>&nbsp;</span></span></a>
+    <a class="p5" href="#"><span class="lb">Ver aulas e workshops</span><span class="ci"><svg class="ic" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a>
+    <a class="p5 claro" href="#"><span class="lb">WhatsApp</span><span class="ci"><svg class="ic" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a>
+  </div>
+</section>
+
+<section class="op"><div class="t"><h2>6 · Vidro sobre a foto</h2><p>Botão translúcido e desfocado, para usar em cima de fotos das peças. É a tendência mais recente (o "vidro líquido" da Apple).</p></div>
+  <div class="foto">
+    <a class="p6" href="#">Ver aulas e workshops</a>
+    <a class="p6 claro" href="#">Chamar no WhatsApp</a>
   </div>
 </section>
 
@@ -146,11 +123,10 @@ a{color:inherit;-webkit-tap-highlight-color:transparent}
 {
   document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.mag').forEach(b=>{
-    const g=b.querySelector('.gota');
-    b.addEventListener('pointerenter',e=>{ const r=b.getBoundingClientRect(); g.style.left=(e.clientX-r.left)+'px'; g.style.top=(e.clientY-r.top)+'px'; });
-    b.addEventListener('pointermove',e=>{ if(RM||e.pointerType!=='mouse') return; const r=b.getBoundingClientRect(); const x=(e.clientX-r.left-r.width/2)*.22, y=(e.clientY-r.top-r.height/2)*.3; b.style.transform=`translate(${x}px,${y}px)`; });
-    b.addEventListener('pointerleave',e=>{ const r=b.getBoundingClientRect(); g.style.left=(e.clientX-r.left)+'px'; g.style.top=(e.clientY-r.top)+'px'; b.style.transform=''; });
+  if(!RM) document.querySelectorAll('.p4').forEach(b=>{
+    const s=b.querySelector('span');
+    b.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const r=b.getBoundingClientRect(); const x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2; b.style.transform=`translate(${x*.25}px,${y*.35}px)`; s.style.transform=`translate(${x*.12}px,${y*.18}px)`; });
+    b.addEventListener('pointerleave',()=>{ b.style.transform=''; s.style.transform=''; });
   });
 }
 </script>
