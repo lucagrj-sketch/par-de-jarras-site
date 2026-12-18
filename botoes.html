@@ -4,70 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Par de Jarras · botões pintados</title>
+<title>Par de Jarras · botões de tecla</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--creme:#ece4d8;--creme2:#f4eee5;--vinho:#5c1322;--vinho2:#7d1d30;--verde:#3f4a1c;--ink:#2a1418;--muted:#6d5a52}
-*{box-sizing:border-box}
+:root{--creme:#ece4d8;--creme2:#f4eee5;--vinho:#5c1322;--vinho2:#7d1d30;--rosa:#eba3a7;--verde:#3f4a1c;--ink:#2a1418;--muted:#6d5a52;--mola:cubic-bezier(.3,1.6,.5,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;padding:48px 24px 80px}
-h1{font:700 34px/1.1 "Figtree";letter-spacing:-.02em;text-align:center;margin:0 0 10px}
-.sub{color:var(--muted);text-align:center;margin:0 auto 34px;max-width:56ch}
-.op{max-width:940px;margin:0 auto 18px;background:var(--creme2);border-radius:22px;padding:28px 28px 34px}
-.op h2{font:700 20px/1.2 "Figtree";margin:0 0 6px}
-.op p{color:var(--muted);margin:0 0 26px;font-size:15px;max-width:66ch}
-.par{display:flex;flex-wrap:wrap;gap:22px 30px;justify-content:center}
+h1{font:800 34px/1.1 "Figtree";letter-spacing:-.02em;text-align:center;margin:0 0 10px}
+.sub{color:var(--muted);text-align:center;margin:0 auto 34px;max-width:58ch}
+.op{max-width:940px;margin:0 auto 18px;background:var(--creme2);border-radius:22px;padding:28px 28px 40px}
+.op h2{font:800 20px/1.2 "Figtree";margin:0 0 6px}
+.op p{color:var(--muted);margin:0 0 30px;font-size:15px;max-width:66ch}
+.par{display:flex;flex-wrap:wrap;gap:26px 22px;justify-content:center;align-items:center}
+.ic{width:20px;height:20px;flex:none}
 
-/* botão pintado: a tira tem 7 quadros; o último é o botão pronto.
-   No mouse, os 7 quadros passam a 8 por segundo: o botão é pintado de novo, em stop-motion.
-   Na pincelada o quadro 0 é o botão pronto e o mouse passa uma segunda demão por cima. */
-.pb{position:relative;display:inline-grid;place-items:center;width:300px;height:68px;padding:0 26px;isolation:isolate;text-decoration:none;font:700 16.5px/1 "Figtree";letter-spacing:-.005em;color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.pb::before{content:"";position:absolute;inset:-12px;z-index:-1;background:var(--tira) 0 100%/100% 700% no-repeat}
-.pb:hover::before{animation:pinta .875s steps(7,jump-none) both}
-.pb:hover{transform:translateY(-2px)}
-.pb:active{transform:scale(.97)}
-@keyframes pinta{from{background-position:0 0}to{background-position:0 100%}}
-.pb[class*=pinc]::before{background-position:0 0}
-.pb.pinc-vinho{--tira:url(assets/btn-pinc-vinho.webp);color:#f8efe6}
-.pb.pinc-rosa{--tira:url(assets/btn-pinc-rosa.webp);color:var(--vinho)}
-.pb.borda-verde{--tira:url(assets/btn-borda-verde.webp);color:var(--verde)}
-.pb.borda-vinho{--tira:url(assets/btn-borda-vinho.webp);color:var(--vinho)}
-.pb.listra-rosa{--tira:url(assets/btn-listra-rosa.webp);color:var(--vinho)}
-.pb.listra-verde{--tira:url(assets/btn-listra-verde.webp);color:var(--verde)}
-.pb.listra-rosa span,.pb.listra-verde span{background:#f7f0e6;padding:6px 12px;border-radius:999px}
-@media (max-width:600px){.par{flex-direction:column;align-items:stretch}.pb{width:auto}}
-@media (prefers-reduced-motion:reduce){.pb:hover::before{animation:none}}
+/* ============ A · Tecla esmaltada ============
+   Tecla grossa e brilhante, como peça vidrada, com a espessura aparecendo embaixo.
+   No clique ela afunda até encostar: a lateral some e a sombra encolhe. */
+.tk{--c1:#8f2c42;--c2:#5c1322;--lado:#370811;--tx:#fbefe6;--chip:rgba(255,255,255,.16);
+  position:relative;display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 24px 0 10px;border-radius:18px;
+  font:700 17px/1 "Figtree";letter-spacing:-.01em;color:var(--tx);text-decoration:none;cursor:pointer;user-select:none;
+  background:linear-gradient(180deg,var(--c1),var(--c2));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 -2px 5px rgba(0,0,0,.14),0 6px 0 var(--lado),0 14px 18px -6px rgba(60,18,24,.45);
+  transform:translateY(0);transition:transform .25s var(--mola),box-shadow .25s var(--mola)}
+.tk::before{content:"";position:absolute;left:10px;right:10px;top:4px;height:42%;border-radius:14px 14px 30px 30px;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,0));pointer-events:none}
+.tk .chip{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--chip);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.tk:hover{transform:translateY(-2px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 -2px 5px rgba(0,0,0,.14),0 8px 0 var(--lado),0 18px 22px -6px rgba(60,18,24,.45)}
+.tk:active,.tk.aperta{transform:translateY(5px);transition-duration:.06s;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 -1px 3px rgba(0,0,0,.18),0 1px 0 var(--lado),0 3px 5px -2px rgba(60,18,24,.4)}
+.tk.rosa{--c1:#f7c9cb;--c2:#eba3a7;--lado:#c47680;--tx:#5c1322;--chip:rgba(255,255,255,.45)}
+.tk.verde{--c1:#dfe5c4;--c2:#c6cf9f;--lado:#8f9a62;--tx:#333c12;--chip:rgba(255,255,255,.45)}
+.tk.creme{--c1:#fffaf3;--c2:#f1e6d6;--lado:#cdbba2;--tx:#2a1418;--chip:#eba3a7}
+
+/* ============ B · Tecla de argila ============
+   Fosca, macia, cor de barro cru, saindo do fundo como botão de borracha de celular.
+   No clique ela entra no fundo (a sombra vira para dentro) e o selo esmaltado acende. */
+.ar{position:relative;display:inline-flex;align-items:center;gap:14px;height:62px;padding:0 10px 0 26px;border-radius:999px;
+  font:700 17px/1 "Figtree";letter-spacing:-.01em;color:var(--ink);text-decoration:none;cursor:pointer;user-select:none;
+  background:linear-gradient(160deg,#fbf6ee,#ece2d3);
+  box-shadow:-6px -6px 14px rgba(255,255,255,.9),7px 9px 18px rgba(120,90,70,.28),inset 0 0 0 1px rgba(255,255,255,.6);
+  transition:box-shadow .3s var(--mola),transform .3s var(--mola)}
+.ar .selo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;
+  background:radial-gradient(circle at 35% 28%,#a83a52,#5c1322 70%);box-shadow:inset 0 2px 2px rgba(255,255,255,.35),0 3px 8px rgba(92,19,34,.35);transition:transform .3s var(--mola),box-shadow .3s}
+.ar:hover{transform:translateY(-1px)}
+.ar:hover .selo{transform:translateX(2px)}
+.ar:active,.ar.aperta{transform:translateY(1px) scale(.985);transition-duration:.08s;
+  box-shadow:inset 5px 6px 12px rgba(120,90,70,.3),inset -5px -5px 12px rgba(255,255,255,.85),0 0 0 rgba(0,0,0,0)}
+.ar:active .selo,.ar.aperta .selo{transform:scale(.92);box-shadow:inset 0 2px 2px rgba(255,255,255,.35),0 0 0 6px rgba(235,163,167,.45)}
+.ar.zap .selo{background:radial-gradient(circle at 35% 28%,#6c7a33,#3f4a1c 70%);box-shadow:inset 0 2px 2px rgba(255,255,255,.3),0 3px 8px rgba(63,74,28,.35)}
+.ar.zap:active .selo,.ar.zap.aperta .selo{box-shadow:inset 0 2px 2px rgba(255,255,255,.3),0 0 0 6px rgba(198,207,159,.6)}
+
+/* ============ C · Etiqueta de ateliê ============
+   Mais leve: etiqueta clara com a bolinha do ícone, como as tags de status, com a borda
+   de baixo mais grossa (dá o clique). Serve para os botões menores do site. */
+.et{--f:#f6d9da;--b:#e3b1b5;--t:#5c1322;--bol:#5c1322;
+  display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 8px;border-radius:999px;
+  font:700 16.5px/1 "Figtree";color:var(--t);text-decoration:none;cursor:pointer;user-select:none;
+  background:var(--f);box-shadow:inset 0 0 0 1.5px var(--b),0 4px 0 var(--b);transform:translateY(0);transition:transform .22s var(--mola),box-shadow .22s var(--mola)}
+.et .bol{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bol);color:#fff}
+.et:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1.5px var(--b),0 5px 0 var(--b)}
+.et:active,.et.aperta{transform:translateY(4px);transition-duration:.06s;box-shadow:inset 0 0 0 1.5px var(--b),0 0 0 var(--b)}
+.et.verde{--f:#e4e8d0;--b:#b9c28f;--t:#333c12;--bol:#3f4a1c}
+.et.creme{--f:#fbf6ee;--b:#d9cbb6;--t:#2a1418;--bol:#eba3a7}
+
+@media (max-width:600px){.par{flex-direction:column;align-items:stretch}.par>a{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.tk,.ar,.et,.ar .selo{transition:none}}
 </style>
 </head>
 <body>
-<h1>Botões pintados à mão</h1>
-<p class="sub">Texto reto e fácil de ler, com a pintura dos pratos. Passe o mouse: o botão é pintado de novo em stop-motion, como os pratos da abertura.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="jarra" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 2.8h6M10 2.8v3.1C7.2 7.4 5.6 9.9 5.6 13c0 4.4 2.7 8.2 6.4 8.2s6.4-3.8 6.4-8.2c0-3.1-1.6-5.6-4.4-7.1V2.8M7 12.4c3.4 1.4 6.6 1.4 10 0"/></symbol>
+  <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 01-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></symbol>
+  <symbol id="seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<h1>Botões de tecla</h1>
+<p class="sub">Com cara de botão de celular: grossos, com espessura, e afundam quando você clica (no celular, aperte com o dedo). Nas cores e no acabamento das peças do ateliê.</p>
 
 <section class="op">
-  <h2>A · Pincelada</h2>
-  <p>Uma pincelada de guache, com as cerdas aparecendo e a ponta seca. Vinho no botão principal e rosa no WhatsApp. No mouse, passa uma segunda demão por cima.</p>
+  <h2>A · Tecla esmaltada</h2>
+  <p>Uma tecla grossa e brilhante, como uma peça vidrada, com a espessura aparecendo embaixo. No clique ela afunda inteira até encostar no fundo e volta com um pulinho.</p>
   <div class="par">
-    <a class="pb pinc-vinho" href="#"><span>Ver aulas e workshops</span></a>
-    <a class="pb pinc-rosa" href="#"><span>Chamar no WhatsApp</span></a>
+    <a class="tk" href="#"><span class="chip"><svg class="ic"><use href="#jarra"/></svg></span>Ver aulas e workshops</a>
+    <a class="tk rosa" href="#"><span class="chip"><svg class="ic"><use href="#zap"/></svg></span>Chamar no WhatsApp</a>
+  </div>
+  <div class="par" style="margin-top:26px">
+    <a class="tk creme" href="#"><span class="chip" style="color:#5c1322"><svg class="ic"><use href="#jarra"/></svg></span>Ver aulas e workshops</a>
+    <a class="tk verde" href="#"><span class="chip"><svg class="ic"><use href="#zap"/></svg></span>Chamar no WhatsApp</a>
   </div>
 </section>
 
 <section class="op">
-  <h2>B · Borda do prato</h2>
-  <p>A borda é a do prato verde: tracinhos pintados um a um em volta, sobre o creme do esmalte. No mouse, os tracinhos são pintados de novo, em volta.</p>
+  <h2>B · Tecla de argila</h2>
+  <p>Fosca e macia, na cor do barro cru, saindo do fundo como um botão de borracha de celular. Na ponta tem um selo redondo esmaltado. No clique, a tecla entra no fundo e o selo acende em volta.</p>
   <div class="par">
-    <a class="pb borda-verde" href="#"><span>Ver aulas e workshops</span></a>
-    <a class="pb borda-vinho" href="#"><span>Chamar no WhatsApp</span></a>
+    <a class="ar" href="#">Ver aulas e workshops<span class="selo"><svg class="ic"><use href="#seta"/></svg></span></a>
+    <a class="ar zap" href="#">Chamar no WhatsApp<span class="selo"><svg class="ic"><use href="#zap"/></svg></span></a>
   </div>
 </section>
 
 <section class="op">
-  <h2>C · Listras do prato</h2>
-  <p>As listras do prato rosa, pintadas na diagonal, com o filete do aro em volta. No mouse, as listras são pintadas uma a uma enquanto o aro dá a volta.</p>
+  <h2>C · Etiqueta de ateliê</h2>
+  <p>Mais leve, parecida com as etiquetas das suas referências: fundo clarinho, bolinha com o ícone e uma borda mais grossa embaixo, que some quando você clica. Boa para os botões menores do site.</p>
   <div class="par">
-    <a class="pb listra-rosa" href="#"><span>Ver aulas e workshops</span></a>
-    <a class="pb listra-verde" href="#"><span>Chamar no WhatsApp</span></a>
+    <a class="et" href="#"><span class="bol"><svg class="ic"><use href="#jarra"/></svg></span>Ver aulas e workshops</a>
+    <a class="et verde" href="#"><span class="bol"><svg class="ic"><use href="#zap"/></svg></span>Chamar no WhatsApp</a>
+    <a class="et creme" href="#"><span class="bol" style="color:#5c1322"><svg class="ic"><use href="#seta"/></svg></span>Como chegar</a>
   </div>
 </section>
+
+<script>
+// no celular: o botão afunda no toque e o aparelho dá um toque leve (onde o navegador permite)
+document.querySelectorAll('.tk,.ar,.et').forEach(b=>{
+  b.addEventListener('pointerdown',e=>{b.classList.add('aperta');if(e.pointerType==='touch'&&navigator.vibrate)navigator.vibrate(8)});
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>setTimeout(()=>b.classList.remove('aperta'),90)));
+  b.addEventListener('click',e=>{if(b.getAttribute('href')==='#')e.preventDefault()});
+});
+</script>
 </body>
 </html>
