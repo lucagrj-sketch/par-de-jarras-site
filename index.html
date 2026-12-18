@@ -401,25 +401,27 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
 
 /* ---------- stop motion: as peças subindo no torno, uma de cada vez ---------- */
 {
-  const box=$('#torno'), nomeEl=$('#pecaNome'), N=27, FPS=7;
-  const PECAS=[['copo','Copo'],['jarra','Jarra com tampa'],['caneca','Xícara cônica'],['xicara','Xícara com pires']];
-  const PAUSA={0:700,23:250,24:450,26:1900};
+  const box=$('#torno'), nomeEl=$('#pecaNome'), FPS=7;
+  const ROTEIRO={"copo":["centrar","centrar+","centrar+","centrar+","abrir","abrir+","abrir+","abrir o piso","abrir o piso+","abrir o piso+","abrir o piso+","1ª puxada","1ª puxada+","1ª puxada+","2ª puxada","2ª puxada+","2ª puxada+","3ª puxada","3ª puxada+","3ª puxada+","dar forma","dar forma+","dar forma+","forma final","secando","seca"],"jarra":["centrar","centrar+","centrar+","centrar+","abrir","abrir+","abrir+","abrir o piso","abrir o piso+","abrir o piso+","abrir o piso+","1ª puxada","1ª puxada+","1ª puxada+","2ª puxada","2ª puxada+","2ª puxada+","3ª puxada","3ª puxada+","3ª puxada+","dar forma","dar forma+","dar forma+","forma final","alça","alça","alça","alça","tampa","tampa","tampa","secando","seca"],"caneca":["centrar","centrar+","centrar+","centrar+","abrir","abrir+","abrir+","abrir o piso","abrir o piso+","abrir o piso+","abrir o piso+","1ª puxada","1ª puxada+","1ª puxada+","2ª puxada","2ª puxada+","2ª puxada+","3ª puxada","3ª puxada+","3ª puxada+","dar forma","dar forma+","dar forma+","forma final","alça","alça","alça","alça","secando","seca"],"xicara":["centrar","centrar+","centrar+","centrar+","abrir","abrir+","abrir+","abrir o piso","abrir o piso+","abrir o piso+","abrir o piso+","1ª puxada","1ª puxada+","1ª puxada+","2ª puxada","2ª puxada+","2ª puxada+","3ª puxada","3ª puxada+","3ª puxada+","dar forma","dar forma+","dar forma+","forma final","dedo","dedo","dedo","secando","seca"]};
+  const PECAS=[['copo','Copo'],['jarra','Jarra com tampa'],['caneca','Xícara cônica'],['xicara','Xícara']];
+  const PAUSA={'centrar':500,'forma final':250,'alça':160,'tampa':140,'dedo':180,'secando':120,'seca':1900};
+  let N=0;
   const src=(k,i)=>`assets/torno-${k}-${String(i).padStart(2,'0')}.webp`;
   const cache={};
-  function carrega(k){ if(cache[k]) return cache[k]; cache[k]=Promise.all(Array.from({length:N},(_,i)=>new Promise(ok=>{ const im=new Image(); im.decoding='async'; im.alt=''; im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>ok(im)); }; im.onerror=()=>ok(im); im.src=src(k,i); }))); return cache[k]; }
+  function carrega(k){ if(cache[k]) return cache[k]; cache[k]=Promise.all(Array.from({length:ROTEIRO[k].length},(_,i)=>new Promise(ok=>{ const im=new Image(); im.decoding='async'; im.alt=''; im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>ok(im)); }; im.onerror=()=>ok(im); im.src=src(k,i); }))); return cache[k]; }
   let p=0, f=0, ims=[], t=null, parado=false;
   function mostra(i){ const ant=ims[f]; f=i; ims[f].classList.add('on'); if(ant&&ant!==ims[f]) ant.classList.remove('on'); }
   async function peca(j){
     p=(j+PECAS.length)%PECAS.length; const [k,n]=PECAS[p];
-    const lista=await carrega(k); box.replaceChildren(...lista); ims=lista; f=0; ims.forEach(im=>im.classList.remove('on'));
+    const lista=await carrega(k); N=lista.length; box.replaceChildren(...lista); ims=lista; f=0; ims.forEach(im=>im.classList.remove('on'));
     nomeEl.textContent=n; box.setAttribute('aria-label',`${n} subindo no torno, quadro a quadro`);
     carrega(PECAS[(p+1)%PECAS.length][0]);
     if(RM){ mostra(N-1); return; }
-    mostra(0); t=setTimeout(passo,(PAUSA[0]||0)+1000/FPS);
+    mostra(0); t=setTimeout(passo,(PAUSA[ROTEIRO[k][0]]||0)+1000/FPS);
   }
   function passo(){ if(parado){ t=setTimeout(passo,500); return; }
     if(f>=N-1){ peca(p+1); return; }
-    mostra(f+1); t=setTimeout(passo,(PAUSA[f]||0)+1000/FPS); }
+    mostra(f+1); const nome=ROTEIRO[PECAS[p][0]][f]; t=setTimeout(passo,(f===0?PAUSA.centrar:(PAUSA[nome]||0))+1000/FPS); }
   new IntersectionObserver(es=>{ parado=!es[0].isIntersecting; },{threshold:.2}).observe(box);
   peca(0);
 }

@@ -83,14 +83,26 @@ def roteiro(k):
     K[6] = ('dar forma', lerp_forma(K[5][1], fin, .55), 1)
     q = []
     for a, b in zip(K, K[1:]):
-        q.append((a[1], 1, a[2], set(), a[0]))
+        q.append((a[1], 1, a[2], {}, a[0]))
         meio = 3 if a[0] in ('centrar', 'abrir o piso') else 2
         for m in range(1, meio + 1):
-            t = m / (meio + 1); q.append((lerp_forma(a[1], b[1], t), 1, a[2] + (b[2] - a[2]) * t, set(), a[0] + '+'))
-    q.append((fin, 1, 1, set(), 'forma final'))
-    q.append((fin, 1, .9, {'extras'}, 'acabamento'))
-    q.append((fin, .5, .6, {'extras'}, 'secando'))
-    q.append((fin, 0, .25, {'extras', 'seca'}, 'seca'))
+            t = m / (meio + 1); q.append((lerp_forma(a[1], b[1], t), 1, a[2] + (b[2] - a[2]) * t, {}, a[0] + '+'))
+    q.append((fin, 1, 1, {}, 'forma final'))
+    # acabamento aos poucos: nada surge do nada
+    fim = {}
+    if k in ('jarra', 'caneca'):
+        for t in (.2, .45, .7, 1):   # a alça vai sendo colada, de cima para baixo
+            ex = {'alca': t}
+            if k == 'jarra': ex['bico'] = t
+            q.append((fin, 1, .9, ex, 'alça')); fim = ex
+    if k == 'jarra':
+        for dz in (.32, .12, 0):     # a tampa desce até encaixar
+            ex = {'alca': 1, 'bico': 1, 'tampa': dz}; q.append((fin, 1, .9, ex, 'tampa')); fim = ex
+    if k == 'xicara':
+        for t in (.35, .7, 1):       # a marca do dedo vai afundando
+            ex = {'dedo': t}; q.append((fin, 1, .9, ex, 'dedo')); fim = ex
+    q.append((fin, .5, .6, dict(fim), 'secando'))
+    q.append((fin, 0, .25, dict(fim, seca=1), 'seca'))
     return q, sc, H
 
 # ---------- cena ----------
@@ -141,7 +153,7 @@ def material_torno(seed):
     asn = no(nt, 'ShaderNodeMath', operation='MULTIPLY'); L.new(at.outputs[0], asn.inputs[0]); asn.inputs[1].default_value = .35
     L.new(rs.outputs[0], v.inputs['X']); L.new(asn.outputs[0], v.inputs['Y']); v.inputs['Z'].default_value = seed
     nz = no(nt, 'ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.2; nz.inputs['Detail'].default_value = 9; nz.inputs['Roughness'].default_value = .62; L.new(v.outputs[0], nz.inputs['Vector'])
-    rp = no(nt, 'ShaderNodeValToRGB'); L.new(nz.outputs['Fac'], rp.inputs[0]); rp.color_ramp.elements[0].position = .57; rp.color_ramp.elements[1].position = .67
+    rp = no(nt, 'ShaderNodeValToRGB'); L.new(nz.outputs['Fac'], rp.inputs[0]); rp.color_ramp.elements[0].position = .52; rp.color_ramp.elements[1].position = .63
     mixc = no(nt, 'ShaderNodeMix', data_type='RGBA'); L.new(rp.outputs[0], mixc.inputs['Factor'])
     mixc.inputs['A'].default_value = srgb('#8e9196'); mixc.inputs['B'].default_value = srgb('#a06a4c')
     L.new(mixc.outputs['Result'], b.inputs['Base Color'])
@@ -193,43 +205,52 @@ def cena(k, i, q, sc, H):
     (ext, inn), molhado, aneis, extras, nome = q[i]
     perfil = ext + inn
     seed = 7 + len(k)
-    giro = 0.0 if 'extras' in extras else -i * .42
+    giro = 0.0 if extras else -i * .42
     mat = material_barro(molhado, aneis, seed * .31)
     z0 = 0
-    if 'extras' in extras and k == 'xicara':
-        # pires embaixo da xícara
-        pr = [(0, 0), (.62, 0), (.82, .03), (.96, .08), (.99, .1), (.95, .1), (.7, .055), (.3, .045), (0, .045)]
-        sp = bpy.data.objects.new('pires', malha(reamostra(pr, 60), seed + 1, .1)); s_.collection.objects.link(sp); sp.data.materials.append(mat)
-        z0 = .045
     def deforma(th, r, z):
-        if 'extras' not in extras: return r, z
-        if k == 'jarra' and z > H * .9:  # bico, do lado esquerdo da foto
-            d = (th - math.pi); d = math.atan2(math.sin(d), math.cos(d)); f = math.exp(-d * d / .06) * ((z - H * .9) / (H * .1)) ** 2
+        if extras.get('bico') and z > H * .9:  # bico da jarra, do lado esquerdo da foto
+            d = (th - math.pi); d = math.atan2(math.sin(d), math.cos(d)); f = math.exp(-d * d / .06) * ((z - H * .9) / (H * .1)) ** 2 * extras['bico']
             return r + .11 * f, z + .02 * f
-        if k == 'xicara':  # a marca do dedo na frente
-            d = th - (-math.pi / 2); d = math.atan2(math.sin(d), math.cos(d)); f = math.exp(-d * d / .05 - ((z - H * .45) / (H * .17)) ** 2)
+        if extras.get('dedo'):  # a marca do dedo na frente da xícara
+            d = th - (-math.pi / 2); d = math.atan2(math.sin(d), math.cos(d)); f = math.exp(-d * d / .05 - ((z - H * .45) / (H * .17)) ** 2) * extras['dedo']
             return r - .07 * f, z
         return r, z
     ob = bpy.data.objects.new('peca', malha(perfil, seed, H, deforma)); s_.collection.objects.link(ob); ob.data.materials.append(mat); ob.location.z = z0; ob.rotation_euler.z = giro
-    if 'extras' in extras and k in ('jarra', 'caneca'):
+    if extras.get('alca'):
         pts = PF[k]['direita']
         cen = [px(k, sc, x, y) for y, x in pts if x - PF[k]['x0'] > 0 and y > PF[k]['ytop'] + 25 and y < PF[k]['ybase'] - 30]
         cen = [c for c in cen if c[1] > .05]
         rad = (.05 if k == 'jarra' else .042)
         lin = [(x - rad * 1.05, 0, z) for x, z in cen]
         # entra no corpo nas pontas
-        lin = [(lin[0][0] - .07, 0, lin[0][2] + .01)] + lin + [(lin[-1][0] - .07, 0, lin[-1][2] - .01)]
-        tubo(lin, rad, mat)
-    if 'extras' in extras and k == 'jarra':
+        def rcorpo(z):  # raio da parede externa nessa altura
+            pts_ = [(r * sc, zz * sc) for r, zz in PF[k]['perfil']]
+            for (r0, z0_), (r1, z1_) in zip(pts_, pts_[1:]):
+                if z0_ <= z <= z1_: return r0 + (r1 - r0) * (z - z0_) / max(1e-6, z1_ - z0_)
+            return pts_[-1][0]
+        a0, a1 = lin[0], lin[-1]
+        lin = [(rcorpo(a0[2]) - .06, 0, a0[2]), (rcorpo(a0[2]) + .01, 0, a0[2])] + lin[1:-1] + [(rcorpo(a1[2]) + .01, 0, a1[2]), (rcorpo(a1[2]) - .06, 0, a1[2])]
+        al = tubo(lin, rad, mat); al.data.bevel_factor_mapping_end = 'SPLINE'; al.data.bevel_factor_end = extras['alca']
+    if extras.get('tampa') is not None:
         rt = PF[k]['perfil'][-1][0] * sc
         tp = [(0, 0), (rt * .92, 0), (rt * 1.08, .005), (rt * 1.12, .03), (rt * 1.08, .052), (0, .055)]
-        tob = bpy.data.objects.new('tampa', malha(reamostra(tp, 40), seed + 2, .06)); s_.collection.objects.link(tob); tob.data.materials.append(mat); tob.location.z = H - .01
+        tob = bpy.data.objects.new('tampa', malha(reamostra(tp, 40), seed + 2, .06)); s_.collection.objects.link(tob); tob.data.materials.append(mat); tob.location.z = H - .01 + extras['tampa']
     # torno
     bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=1.15, depth=.1, location=(0, 0, -.05))
     hd = bpy.context.active_object; hd.data.materials.append(material_torno(seed * 1.7))
     bev = hd.modifiers.new('b', 'BEVEL'); bev.width = .02; bev.segments = 4
     for p in hd.data.polygons: p.use_smooth = True
-    hd.rotation_euler.z = 1.3 + giro
+    ang_roda = 1.3 - i * .42
+    bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
+    s_.frame_set(1); hd.rotation_euler.z = ang_roda; hd.keyframe_insert('rotation_euler', index=2, frame=1)
+    hd.rotation_euler.z = ang_roda - .9; hd.keyframe_insert('rotation_euler', index=2, frame=2)
+    hd.cycles.motion_steps = 7
+    if not extras:  # a peça gira junto enquanto é torneada
+        ob.keyframe_insert('rotation_euler', index=2, frame=1); ob.rotation_euler.z = giro - .9; ob.keyframe_insert('rotation_euler', index=2, frame=2); ob.rotation_euler.z = giro
+        ob.cycles.motion_steps = 5
+    s_.frame_set(1)
+    s_.render.use_motion_blur = True; s_.render.motion_blur_shutter = .6
     bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, -.42)); bpy.context.active_object.is_shadow_catcher = True
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=.35, depth=.32, location=(0, 0, -.26)); sh = bpy.context.active_object
     mt = bpy.data.materials.new('eixo'); mt.use_nodes = True; mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = srgb('#3a3634'); sh.data.materials.append(mt)
