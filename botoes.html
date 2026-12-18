@@ -2,110 +2,72 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Par de Jarras — botões do ateliê</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Par de Jarras · botões pintados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--creme:#ece4d8;--creme2:#f4eee5;--vinho:#5c1322;--vinho2:#7a1b2e;--rosa:#eba3a7;--ink:#1f1416;--muted:#6d5a52;--e:cubic-bezier(.2,.8,.2,1);--e2:cubic-bezier(.65,0,.25,1)}
+:root{--creme:#ece4d8;--creme2:#f4eee5;--vinho:#5c1322;--vinho2:#7d1d30;--verde:#3f4a1c;--ink:#2a1418;--muted:#6d5a52}
 *{box-sizing:border-box}
-body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.5 "Figtree",system-ui,sans-serif;padding:56px 20px 90px;-webkit-font-smoothing:antialiased}
-h1{font:600 clamp(28px,3.6vw,40px)/1.1 "Figtree";letter-spacing:-.025em;text-align:center;margin:0}
-.sub{text-align:center;color:var(--muted);margin:10px auto 40px;max-width:58ch}
-.op{max-width:940px;margin:0 auto 18px;padding:34px 28px 40px;border-radius:24px;background:var(--creme2)}
-.op h2{font:600 20px/1.25 "Figtree";letter-spacing:-.01em;margin:0 0 4px}
-.op p{color:var(--muted);margin:0 0 30px;font-size:15px;max-width:66ch}
-.par{display:flex;gap:26px 34px;align-items:center;justify-content:center;flex-wrap:wrap}
-a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid var(--vinho2);outline-offset:4px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;padding:48px 24px 80px}
+h1{font:700 34px/1.1 "Figtree";letter-spacing:-.02em;text-align:center;margin:0 0 10px}
+.sub{color:var(--muted);text-align:center;margin:0 auto 34px;max-width:56ch}
+.op{max-width:940px;margin:0 auto 18px;background:var(--creme2);border-radius:22px;padding:28px 28px 34px}
+.op h2{font:700 20px/1.2 "Figtree";margin:0 0 6px}
+.op p{color:var(--muted);margin:0 0 26px;font-size:15px;max-width:66ch}
+.par{display:flex;flex-wrap:wrap;gap:22px 30px;justify-content:center}
 
-/* ===== A · selo-prato: o prato pintado no meio, o texto girando em volta ===== */
-.selo{position:relative;display:inline-grid;place-items:center;width:150px;height:150px;border-radius:50%}
-.selo .anel{position:absolute;inset:0;width:100%;height:100%;animation:gira 16s linear infinite}
-.selo .anel text{font:700 11px "Figtree";letter-spacing:.14em;text-transform:uppercase;fill:var(--vinho)}
-.selo img{width:96px;height:96px;border-radius:50%;filter:drop-shadow(0 8px 10px rgba(60,30,20,.25));transition:transform 1.4s var(--e)}
-.selo .seta{position:absolute;width:38px;height:38px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center;transition:transform .45s var(--e),background .3s}
-.selo:hover img{transform:rotate(300deg) scale(1.06)}
-.selo:hover .anel{animation-duration:5s}
-.selo:hover .seta{transform:scale(1.12) rotate(-45deg);background:var(--vinho2)}
-.selo:active img{transform:rotate(300deg) scale(.96)}
-.selo.zap .anel text{fill:var(--ink)}
-.selo.zap .seta{background:#fff;color:var(--vinho)}
-@keyframes gira{to{transform:rotate(360deg)}}
-.lado{display:flex;align-items:center;gap:14px}
-.lado .dica{font:700 22px/1 "Caveat";color:var(--vinho2);max-width:9ch;text-align:left}
-
-/* ===== B · pincelada: o botão é pintado como os pratos ===== */
-.pin{position:relative;display:inline-grid;place-items:center;height:66px;padding:0 40px;isolation:isolate;font:700 16px/1 "Figtree";letter-spacing:-.005em;color:var(--vinho)}
-.pin svg{position:absolute;inset:-6px -14px;width:calc(100% + 28px);height:calc(100% + 12px);z-index:-1;overflow:visible}
-.pin .base{fill:#e9c9c1}
-.pin .tinta{fill:var(--vinho);clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--e2)}
-.pin span{transition:color .25s .15s}
-.pin:hover .tinta{clip-path:inset(0 0 0 0)}
-.pin:hover span{color:#fff}
-.pin:active{transform:scale(.97)}
-.pin.cheio .base{fill:var(--vinho)}.pin.cheio span{color:#fff}.pin.cheio .tinta{fill:#3c0c16}
-.pin.verde .base{fill:#d8dcc4}.pin.verde .tinta{fill:#3f4a1c}.pin.verde{color:#2e3614}
-
-/* ===== C · esmalte escorrendo: o vidrado pinga na borda ===== */
-.esm{position:relative;display:inline-grid;place-items:center;height:58px;padding:0 32px;border-radius:999px;color:#fff;font:700 16px/1 "Figtree";letter-spacing:-.005em;background:linear-gradient(180deg,#8a2a3e 0%,#5c1322 55%,#4b0f1c 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -2px 6px rgba(0,0,0,.25);transition:transform .4s var(--e)}
-.esm::before{content:"";position:absolute;left:18px;right:40%;top:6px;height:9px;border-radius:999px;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,0))}
-.esm .pingos{position:absolute;left:0;right:0;top:calc(100% - 10px);height:40px;overflow:visible;pointer-events:none}
-.esm .pingos path{fill:#5c1322;transform-box:fill-box;transform-origin:top;transition:transform .9s var(--e)}
-.esm .pingos path:nth-child(1){transform:scaleY(.55)}.esm .pingos path:nth-child(2){transform:scaleY(.35)}.esm .pingos path:nth-child(3){transform:scaleY(.6)}.esm .pingos path:nth-child(4){transform:scaleY(.3)}
-.esm:hover .pingos path{transform:scaleY(1)}
-.esm:hover .pingos path:nth-child(2){transition-delay:.08s}.esm:hover .pingos path:nth-child(3){transition-delay:.15s}.esm:hover .pingos path:nth-child(4){transition-delay:.04s}
-.esm:hover{transform:translateY(-2px)}
-.esm:active{transform:scale(.97)}
-.esm.rosa{background:linear-gradient(180deg,#f6c4c6 0%,#eba3a7 55%,#d98c92 100%);color:var(--vinho)}.esm.rosa .pingos path{fill:#e19aa0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* botão pintado: a tira tem 7 quadros; o último é o botão pronto.
+   No mouse, os 7 quadros passam a 8 por segundo: o botão é pintado de novo, em stop-motion.
+   Na pincelada o quadro 0 é o botão pronto e o mouse passa uma segunda demão por cima. */
+.pb{position:relative;display:inline-grid;place-items:center;width:300px;height:68px;padding:0 26px;isolation:isolate;text-decoration:none;font:700 16.5px/1 "Figtree";letter-spacing:-.005em;color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pb::before{content:"";position:absolute;inset:-12px;z-index:-1;background:var(--tira) 0 100%/100% 700% no-repeat}
+.pb:hover::before{animation:pinta .875s steps(7,jump-none) both}
+.pb:hover{transform:translateY(-2px)}
+.pb:active{transform:scale(.97)}
+@keyframes pinta{from{background-position:0 0}to{background-position:0 100%}}
+.pb[class*=pinc]::before{background-position:0 0}
+.pb.pinc-vinho{--tira:url(assets/btn-pinc-vinho.webp);color:#f8efe6}
+.pb.pinc-rosa{--tira:url(assets/btn-pinc-rosa.webp);color:var(--vinho)}
+.pb.borda-verde{--tira:url(assets/btn-borda-verde.webp);color:var(--verde)}
+.pb.borda-vinho{--tira:url(assets/btn-borda-vinho.webp);color:var(--vinho)}
+.pb.listra-rosa{--tira:url(assets/btn-listra-rosa.webp);color:var(--vinho)}
+.pb.listra-verde{--tira:url(assets/btn-listra-verde.webp);color:var(--verde)}
+.pb.listra-rosa span,.pb.listra-verde span{background:#f7f0e6;padding:6px 12px;border-radius:999px}
+@media (max-width:600px){.par{flex-direction:column;align-items:stretch}.pb{width:auto}}
+@media (prefers-reduced-motion:reduce){.pb:hover::before{animation:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="pincel" x="-10%" y="-30%" width="120%" height="160%">
-      <feTurbulence type="fractalNoise" baseFrequency=".035 .9" numOctaves="2" seed="4" result="t"/>
-      <feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".008 .6" numOctaves="1" seed="9" result="c"/>
-      <feColorMatrix in="c" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.4" result="cerdas"/>
-      <feComposite in="d" in2="cerdas" operator="in"/>
-    </filter>
-  </defs>
-</svg>
-<h1>Botões que só existem no Par de Jarras</h1>
-<p class="sub">Feitos com o que o ateliê tem: os pratos, a pincelada e o esmalte. Passe o mouse em cada um.</p>
+<h1>Botões pintados à mão</h1>
+<p class="sub">Texto reto e fácil de ler, com a pintura dos pratos. Passe o mouse: o botão é pintado de novo em stop-motion, como os pratos da abertura.</p>
 
 <section class="op">
-  <h2>A · Selo-prato</h2>
-  <p>Um prato pintado do ateliê no meio e o texto girando em volta, como um carimbo de selo. No mouse o prato gira como no torno e o texto acelera. Conversa com o prato que gira no canto da tela.</p>
+  <h2>A · Pincelada</h2>
+  <p>Uma pincelada de guache, com as cerdas aparecendo e a ponta seca. Vinho no botão principal e rosa no WhatsApp. No mouse, passa uma segunda demão por cima.</p>
   <div class="par">
-    <div class="lado"><a class="selo" href="#"><svg class="anel" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="c1" d="M75 75m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0"/></defs><text textLength="386" lengthAdjust="spacing"><textPath href="#c1" textLength="386" lengthAdjust="spacing">ver aulas e workshops • par de jarras •</textPath></text></svg><img src="assets/prato-rosa.webp" alt=""><span class="seta"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span><span class="vh">Ver aulas e workshops</span></a></div>
-    <div class="lado"><a class="selo zap" href="#"><svg class="anel" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="c2" d="M75 75m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0"/></defs><text textLength="386" lengthAdjust="spacing"><textPath href="#c2" textLength="386" lengthAdjust="spacing">chamar no whatsapp • par de jarras •</textPath></text></svg><img src="assets/prato-verde.webp" alt=""><span class="seta"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span><span class="vh">Chamar no WhatsApp</span></a></div>
+    <a class="pb pinc-vinho" href="#"><span>Ver aulas e workshops</span></a>
+    <a class="pb pinc-rosa" href="#"><span>Chamar no WhatsApp</span></a>
   </div>
 </section>
 
 <section class="op">
-  <h2>B · Pincelada</h2>
-  <p>O botão é uma pincelada de verdade, com as cerdas e a borda irregular, nas cores dos pratos. No mouse ele é pintado de vinho da esquerda para a direita, como os pratos da abertura.</p>
+  <h2>B · Borda do prato</h2>
+  <p>A borda é a do prato verde: tracinhos pintados um a um em volta, sobre o creme do esmalte. No mouse, os tracinhos são pintados de novo, em volta.</p>
   <div class="par">
-    <a class="pin cheio" href="#"><svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#pincel)"><path class="base" d="M14 22C70 10 220 8 286 18c8 16 9 30 0 44-70 10-210 12-272 0-9-14-9-28 0-40z"/><path class="tinta" d="M14 22C70 10 220 8 286 18c8 16 9 30 0 44-70 10-210 12-272 0-9-14-9-28 0-40z"/></g></svg><span>Ver aulas e workshops</span></a>
-    <a class="pin" href="#"><svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#pincel)"><path class="base" d="M10 20c76-10 216-12 280 0 9 14 9 28 0 42-66 12-214 10-278 0-10-14-10-28-2-42z"/><path class="tinta" d="M10 20c76-10 216-12 280 0 9 14 9 28 0 42-66 12-214 10-278 0-10-14-10-28-2-42z"/></g></svg><span>Chamar no WhatsApp</span></a>
-    <a class="pin verde" href="#"><svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#pincel)"><path class="base" d="M12 18c72-8 214-10 278 2 8 14 8 28 0 42-70 10-212 12-276 0-10-14-10-30-2-44z"/><path class="tinta" d="M12 18c72-8 214-10 278 2 8 14 8 28 0 42-70 10-212 12-276 0-10-14-10-30-2-44z"/></g></svg><span>Ver o prato ralador</span></a>
+    <a class="pb borda-verde" href="#"><span>Ver aulas e workshops</span></a>
+    <a class="pb borda-vinho" href="#"><span>Chamar no WhatsApp</span></a>
   </div>
 </section>
 
 <section class="op">
-  <h2>C · Esmalte escorrendo</h2>
-  <p>Um botão vidrado, com brilho de esmalte, que pinga pela borda de baixo como uma peça recém esmaltada. No mouse os pingos escorrem mais.</p>
-  <div class="par" style="padding-bottom:22px">
-    <a class="esm" href="#">Ver aulas e workshops<svg class="pingos" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"><path d="M38 0h14c0 10-1 22-7 28-6-6-7-18-7-28z"/><path d="M92 0h10c0 8 0 15-5 19-5-4-5-11-5-19z"/><path d="M150 0h16c0 13-2 26-8 32-6-6-8-19-8-32z"/><path d="M196 0h9c0 7 0 12-4 15-4-3-5-8-5-15z"/></svg></a>
-    <a class="esm rosa" href="#">Chamar no WhatsApp<svg class="pingos" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"><path d="M30 0h12c0 9-1 19-6 24-5-5-6-15-6-24z"/><path d="M84 0h9c0 7 0 13-4 16-4-3-5-9-5-16z"/><path d="M140 0h15c0 12-2 24-7 30-6-6-8-18-8-30z"/><path d="M200 0h10c0 8-1 14-5 18-4-4-5-10-5-18z"/></svg></a>
+  <h2>C · Listras do prato</h2>
+  <p>As listras do prato rosa, pintadas na diagonal, com o filete do aro em volta. No mouse, as listras são pintadas uma a uma enquanto o aro dá a volta.</p>
+  <div class="par">
+    <a class="pb listra-rosa" href="#"><span>Ver aulas e workshops</span></a>
+    <a class="pb listra-verde" href="#"><span>Chamar no WhatsApp</span></a>
   </div>
 </section>
-<script>document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))</script>
 </body>
 </html>
