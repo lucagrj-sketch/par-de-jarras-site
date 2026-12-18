@@ -191,25 +191,23 @@ def material_fase(ex, seed, H, parte='corpo'):
         fr = op('FRACT', op('MULTIPLY_ADD', op('ADD', ang, math.pi), N / (2 * math.pi), op('MULTIPLY', nzf.outputs['Fac'], .25)))
         larg = op('LESS_THAN', op('ABSOLUTE', op('SUBTRACT', fr, .5)), .17)
         zz = op('MULTIPLY_ADD', nz.outputs['Fac'], .05, Z)
-        alt = op('MULTIPLY', op('GREATER_THAN', zz, H * .38), op('LESS_THAN', zz, H * .74))
         idx = op('FLOOR', op('MULTIPLY', op('ADD', ang, math.pi), N / (2 * math.pi)))
-        vis = op('LESS_THAN', idx, N * ex['pint'] - .5)
-        mp = op('MULTIPLY', op('MULTIPLY', larg, alt), vis)
+        # cada traço é puxado de cima para baixo, um depois do outro
+        prog = op('MINIMUM', op('MAXIMUM', op('SUBTRACT', N * ex['pint'], idx), 0), 1)
+        topo, pe = H * .74, H * .38
+        alt = op('MULTIPLY', op('GREATER_THAN', zz, op('MULTIPLY_ADD', prog, -(topo - pe), topo)), op('LESS_THAN', zz, topo))
+        mp = op('MULTIPLY', larg, alt)
         verde = mixc(nzf.outputs['Fac'], '#26300d', '#343f15')
         cor = mixc(mp, cor, verde)
-    rough = .9
-    # esmalte cru: camada branca e farinhenta que cobre de baixo para cima
+    vidro = ex.get('vidro', 1 if ex.get('brilho') else 0)
+    # esmalte cru: camada branca e farinhenta que cobre de baixo para cima; na 2ª queima ela vira vidro transparente
     if ex.get('esm'):
         lim = H * 1.15 * ex['esm'] if parte == 'corpo' else (10 if ex['esm'] >= 1 else -10)
         me_ = op('LESS_THAN', op('MULTIPLY_ADD', nz.outputs['Fac'], .06, Z), lim)
-        cor = mixc(op('MULTIPLY', me_, .88), cor, '#ece6da')
-    if ex.get('brilho'):   # depois da 2ª queima: vidrado, cores mais fundas
-        cor = mixc(.25, cor, '#7a4a32') if False else cor
-        rough = .07
-        b.inputs['Coat Weight'].default_value = 1; b.inputs['Coat Roughness'].default_value = .04
-        b.inputs['Specular IOR Level'].default_value = .6
-    else:
-        b.inputs['Specular IOR Level'].default_value = .25
+        cor = mixc(op('MULTIPLY', me_, .88 * (1 - vidro)), cor, '#ece6da')
+    rough = .9 + (.07 - .9) * vidro
+    b.inputs['Coat Weight'].default_value = vidro; b.inputs['Coat Roughness'].default_value = .04
+    b.inputs['Specular IOR Level'].default_value = .25 + .35 * vidro
     L.new(cor, b.inputs['Base Color'])
     b.inputs['Roughness'].default_value = rough
     # no forno: a peça fica em brasa
@@ -283,7 +281,7 @@ def cena(k, i, q, sc, H):
     w = bpy.data.worlds.new('w'); s_.world = w; w.use_nodes = True
     w.node_tree.nodes['Background'].inputs[0].default_value = srgb('#efe6da'); w.node_tree.nodes['Background'].inputs[1].default_value = .55
     (ext, inn), molhado, aneis, extras, nome = q[i]
-    if extras.get('calor'):   # no forno: sem o AgX, que lava o laranja da brasa
+    if extras.get('calor') or os.environ.get('PADRAO'):   # no forno: sem o AgX, que lava o laranja da brasa
         s_.view_settings.view_transform = 'Standard'; s_.view_settings.look = 'None'; s_.view_settings.exposure = -.35
     perfil = ext + inn
     seed = 7 + len(k)
