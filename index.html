@@ -131,7 +131,7 @@ img,video,canvas{display:block;max-width:100%}
     <div class="duo" data-entra>
       <figure class="cena" style="margin:0">
         <div class="quadro torno" id="torno" role="img" aria-label="Barro subindo no torno, quadro a quadro, até virar um vaso"></div>
-        <figcaption class="legenda"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M44 34C30 34 14 28 8 8"/><path d="M2 15 8 7l8 5"/></svg><span>moldado no torno<small>o barro sobe na roda, sem pressa</small></span></figcaption>
+        <figcaption class="legenda"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M44 34C30 34 14 28 8 8"/><path d="M2 15 8 7l8 5"/></svg><span>moldado no torno<small id="pecaNome">Copo</small></span></figcaption>
       </figure>
       <figure class="cena mesa" id="mesa" style="margin:0">
         <div class="quadro">
@@ -143,7 +143,7 @@ img,video,canvas{display:block;max-width:100%}
             <path d="M60 58 L142 140" stroke="#b8834f" stroke-width="5" stroke-linecap="round" opacity=".5"/>
           </svg>
         </div>
-        <figcaption class="legenda"><span>pintado à mão<small>pincelada por pincelada, sobre o biscoito</small></span><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M44 34C30 34 14 28 8 8"/><path d="M2 15 8 7l8 5"/></svg></figcaption>
+        <figcaption class="legenda"><span>pintado à mão<small id="pratoNome">Traços verdes</small></span><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M44 34C30 34 14 28 8 8"/><path d="M2 15 8 7l8 5"/></svg></figcaption>
       </figure>
     </div>
     <div class="acoes" data-entra>
@@ -376,7 +376,7 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
     pincel.style.transform=`translate(${((.07+b[0]*.86)*r.width+rnd(-6,6)).toFixed(0)}px,${((.07+b[1]*.86)*r.height+rnd(-6,6)).toFixed(0)}px) rotate(${rnd(-8,8).toFixed(1)}deg) translate(-9px,-9px)`; pincel.classList.add('on'); }
   async function comeca(i){
     clearTimeout(timer); atual=(i+LISTA.length)%LISTA.length; const k=LISTA[atual][0];
-    const d=await prepara(k); if(LISTA[atual][0]!==k) return;
+    const d=await prepara(k); if(LISTA[atual][0]!==k) return; $('#pratoNome').textContent='Prato '+LISTA[atual][1].toLowerCase();
     img=new ImageData(new Uint8ClampedArray(d.cd.data),S,S);
     // entra o prato cru, em 3 passos
     tela.style.opacity=1;
@@ -399,17 +399,30 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
 }
 
 
-/* ---------- stop motion: o barro subindo no torno ---------- */
+/* ---------- stop motion: as peças subindo no torno, uma de cada vez ---------- */
 {
-  const box=$('#torno'), N=12, FPS=5;
-  const PAUSA={0:700,3:500,5:400,8:500,11:2600};
-  box.innerHTML=Array.from({length:N},(_,i)=>`<img src="assets/torno-${String(i).padStart(2,'0')}.webp" alt="" decoding="async" ${i>2?'loading="lazy"':''}>`).join('');
-  const ims=[...box.children]; let f=-1, t=null, parado=false;
-  function mostra(i){ if(f>=0) ims[f].classList.remove('on'); f=i; ims[f].classList.add('on');
+  const box=$('#torno'), nomeEl=$('#pecaNome'), N=19, FPS=5;
+  const PECAS=[['copo','Copo'],['jarra','Jarra com tampa'],['caneca','Xícara cônica'],['xicara','Xícara com pires']];
+  const PAUSA={0:600,15:300,16:500,17:700,18:2200};
+  const src=(k,i)=>`assets/torno-${k}-${String(i).padStart(2,'0')}.webp`;
+  const cache={};
+  function carrega(k){ if(cache[k]) return cache[k]; cache[k]=Promise.all(Array.from({length:N},(_,i)=>new Promise(ok=>{ const im=new Image(); im.decoding='async'; im.alt=''; im.onload=im.onerror=()=>ok(im); im.src=src(k,i); }))); return cache[k]; }
+  let p=0, f=0, ims=[], t=null, parado=false;
+  function mostra(i){ if(ims[f]) ims[f].classList.remove('on'); f=i; ims[f].classList.add('on');
     if(!RM) box.style.transform=`translate(${rnd(-1.8,1.8).toFixed(1)}px,${rnd(-1.4,1.4).toFixed(1)}px) rotate(${rnd(-.45,.45).toFixed(2)}deg)`; }
-  function passo(){ if(parado){ t=setTimeout(passo,500); return; } const prox=(f+1)%N; mostra(prox); t=setTimeout(passo,(PAUSA[prox]||0)+1000/FPS); }
-  if(RM) mostra(N-1); else { mostra(0); t=setTimeout(passo,900); }
+  async function peca(j){
+    p=(j+PECAS.length)%PECAS.length; const [k,n]=PECAS[p];
+    const lista=await carrega(k); box.replaceChildren(...lista); ims=lista; f=0; ims.forEach(im=>im.classList.remove('on'));
+    nomeEl.textContent=n; box.setAttribute('aria-label',`${n} subindo no torno, quadro a quadro`);
+    carrega(PECAS[(p+1)%PECAS.length][0]);
+    if(RM){ mostra(N-1); return; }
+    mostra(0); t=setTimeout(passo,(PAUSA[0]||0)+1000/FPS);
+  }
+  function passo(){ if(parado){ t=setTimeout(passo,500); return; }
+    if(f>=N-1){ peca(p+1); return; }
+    mostra(f+1); t=setTimeout(passo,(PAUSA[f]||0)+1000/FPS); }
   new IntersectionObserver(es=>{ parado=!es[0].isIntersecting; },{threshold:.2}).observe(box);
+  peca(0);
 }
 
 /* ---------- stop motion: moldagem conforme o scroll ---------- */
