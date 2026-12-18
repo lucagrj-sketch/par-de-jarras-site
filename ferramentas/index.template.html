@@ -451,19 +451,47 @@ img,video,canvas{display:block;max-width:100%}
 </main>
 
 <style>
-footer{background:var(--vinho);color:var(--creme2);padding:56px 0 40px}
-footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-footer .g{font:700 clamp(56px,9vw,120px)/.85 var(--hand);color:var(--rosa)}
-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
-footer ul a{display:inline-flex;min-height:44px;align-items:center;padding:0 10px;text-decoration:none;opacity:.85}
-footer ul a:hover{opacity:1;text-decoration:underline}
-footer small{display:block;width:100%;opacity:.6;font-size:13px;margin-top:20px}
+footer{position:relative;background:var(--vinho);color:var(--creme2);padding:clamp(64px,10vh,110px) 0 0;overflow:hidden}
+footer .borda{position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,transparent 0 14px,#7f8a4c 14px 20px,transparent 20px 34px);-webkit-mask:linear-gradient(#000,#000);opacity:.9;transform:translateY(-4px)}
+footer .wrap{width:100%}
+footer .topo-f{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+footer .g{display:block;white-space:nowrap;font:700 clamp(60px,6.4vw,104px)/.85 var(--hand);color:var(--rosa);text-decoration:none}
+footer .frase{margin-top:18px;max-width:30ch;font-size:17px;opacity:.82}
+footer h4{margin:6px 0 14px;font:700 14px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--rosa);opacity:.9}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+footer ul a{display:inline-flex;align-items:center;gap:10px;min-height:40px;text-decoration:none;color:var(--creme2);opacity:.88;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1.5px no-repeat;transition:background-size .3s var(--ease),opacity .2s}
+footer ul a:hover{opacity:1;background-size:100% 1.5px}
+footer ul svg{width:19px;height:19px;flex:none}
+footer .base{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:clamp(48px,8vh,90px);padding:22px 0 28px;border-top:1px solid rgba(244,238,229,.18);font-size:14px;opacity:.7}
+footer .base a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+footer .base a:hover{text-decoration:underline}
+@media(max-width:860px){
+ footer .topo-f{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
+ footer .topo-f>div:first-child{grid-column:1/-1}
+ footer .base{flex-direction:column;align-items:flex-start;padding-bottom:110px}
+}
 </style>
 <footer>
+  <span class="borda" aria-hidden="true"></span>
   <div class="wrap">
-    <span class="g">par de jarras</span>
-    <ul><li><a href="https://www.instagram.com/parde.jarras/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.link/644veo" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#aulas">Como funciona</a></li><li><a href="#visite">Visite</a></li></ul>
-    <small>Cerâmica · Pintura · Bordado · Eventos — Brooklin, São Paulo</small>
+    <div class="topo-f">
+      <div>
+        <a class="g" href="#inicio">par de jarras</a>
+        <p class="frase">Um espaço para criar, experimentar e se conectar com a arte, no Brooklin.</p>
+      </div>
+      <div>
+        <h4>Navegue</h4>
+        <ul><li><a href="#moldagem">Processo</a></li><li><a href="#oferece">O que tem</a></li><li><a href="#aulas">Como funciona</a></li><li><a href="#atelie">Ateliê</a></li><li><a href="#visite">Visite</a></li></ul>
+      </div>
+      <div>
+        <h4>Fale com a gente</h4>
+        <ul><li><a href="https://wa.link/644veo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 01-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>WhatsApp</a></li><li><a href="https://www.instagram.com/parde.jarras/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>@parde.jarras</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Rua+Nova+York%2C+986+Brooklin+S%C3%A3o+Paulo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Rua Nova York, 986</a></li></ul>
+      </div>
+    </div>
+    <div class="base">
+      <span>Cerâmica · Pintura · Bordado · Eventos · Brooklin, São Paulo</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
   </div>
 </footer>
 
