@@ -26,12 +26,12 @@ p{margin:0}
 a{color:inherit}
 img,video,canvas{display:block;max-width:100%}
 .wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
-.btn{--lado:var(--vinho);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid var(--vinho);background:rgba(255,250,244,.55);color:var(--vinho);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 var(--lado);transform:translateY(0);transition:transform .22s cubic-bezier(.3,1.6,.5,1),box-shadow .22s cubic-bezier(.3,1.6,.5,1),background .25s}
+.btn{--lado:#b99878;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:30px 34px 27px 36px/28px 30px 33px 27px;font:600 16px/1 var(--sans);text-decoration:none;color:#5a3524;background:url(assets/textura-barro.webp) 30px 10px/180px,linear-gradient(170deg,#ecd8c0,#e3cbb0);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 0 var(--lado);transform:translateY(0);transition:transform .24s cubic-bezier(.3,1.5,.5,1),box-shadow .24s cubic-bezier(.3,1.5,.5,1),filter .25s}
+.btn:nth-child(2n){border-radius:34px 28px 35px 29px/30px 34px 27px 31px}
 .btn svg{width:18px;height:18px;flex:none}
-.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--lado)}
-.btn:active,.btn.aperta{transform:translateY(3px);box-shadow:0 0 0 var(--lado);transition-duration:.06s}
-.btn.cheio{--lado:#33070f;background:var(--vinho);border-color:var(--vinho);color:var(--creme2)}
-.btn.cheio:hover{background:var(--vinho2)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--lado);filter:brightness(1.03)}
+.btn:active,.btn.aperta{transform:translateY(4px);box-shadow:0 0 0 var(--lado);transition-duration:.06s}
+.btn.cheio{--lado:#83432f;color:#fbf1e6;background:url(assets/textura-barro.webp) 0 0/180px,linear-gradient(170deg,#bd7256,#b0654a)}
 .link{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s var(--ease);padding-bottom:2px}
 .link:hover{background-size:100% 1.5px}
 :focus-visible{outline:3px solid var(--vinho2);outline-offset:3px}
