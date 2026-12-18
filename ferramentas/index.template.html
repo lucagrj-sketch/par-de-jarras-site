@@ -306,25 +306,48 @@ img,video,canvas{display:block;max-width:100%}
   </div>
 </section>
 
-<!-- ===== ATELIÊ (placa entalhada) ===== -->
+<!-- ===== ATELIÊ: A CERÂMICA ENSINA ===== -->
 <style>
 #atelie{background:var(--vinho);color:var(--creme2);padding:clamp(80px,12vh,140px) 0;min-height:100vh;display:flex;align-items:center}
-#atelie .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;width:100%}
-#atelie video{width:100%;aspect-ratio:880/664;object-fit:cover;border-radius:6px;background:#e7ddd0}
-#atelie p{margin-top:22px;opacity:.88;max-width:44ch;font-size:18px}
-#atelie .fatos{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid rgba(244,238,229,.25)}
-#atelie .fatos b{display:block;font:450 30px/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--rosa)}
-#atelie .fatos small{font-size:14px;opacity:.75}
-@media(max-width:860px){#atelie .wrap{grid-template-columns:minmax(0,1fr)}}
+#atelie .wrap{width:100%}
+#atelie .cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:end}
+#atelie .cab h2 em{font:700 1.05em/1 var(--hand);color:var(--rosa);font-style:normal}
+#atelie .cab p{opacity:.88;max-width:46ch;font-size:17px}
+.ensina{list-style:none;margin:clamp(28px,5vh,48px) 0 0;padding:0;display:flex;gap:12px;height:clamp(380px,58vh,540px)}
+.ensina li{flex:1;min-width:0;transition:flex .7s var(--ease)}
+.ensina li.on{flex:3.2}
+.ensina button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#2a0b12;color:#fff;text-align:left}
+.ensina img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:saturate(.85) brightness(.8);transition:transform 1.2s var(--ease),filter .6s}
+.ensina li.on img{transform:scale(1);filter:none}
+.ensina button::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(30,6,12,.78))}
+.ensina .n{position:absolute;left:16px;top:14px;z-index:1;font:400 22px/1 var(--serif);color:var(--creme2);opacity:.9}
+.ensina .txt{position:absolute;left:20px;right:20px;bottom:18px;z-index:1}
+.ensina b{display:block;font:700 clamp(26px,2.6vw,40px)/1 var(--hand);color:var(--creme2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ensina small{display:block;max-width:38ch;margin-top:8px;font-size:16px;line-height:1.4;opacity:0;transform:translateY(10px);transition:opacity .5s .2s,transform .5s .2s var(--ease)}
+.ensina li.on small{opacity:1;transform:none}
+.ensina li:not(.on) b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(22px,1.9vw,30px);position:absolute;left:0;bottom:0}
+.ensina li:not(.on) .txt{left:12px;bottom:16px;top:56px}
+.ensina button:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+#atelie .assina{margin-top:22px;font-size:14px;opacity:.7}
+@media(max-width:860px){
+ #atelie .cab{grid-template-columns:minmax(0,1fr)}
+ .ensina{flex-direction:column;height:auto;gap:8px}
+ .ensina li,.ensina li.on{flex:none;height:64px;transition:height .6s var(--ease)}
+ .ensina li.on{height:min(78vw,380px)}
+ .ensina li:not(.on) b{writing-mode:horizontal-tb;transform:none;position:static;font-size:26px}
+ .ensina li:not(.on) .txt{left:56px;right:16px;top:50%;bottom:auto;transform:translateY(-50%)}
+ .ensina li:not(.on) small{display:none}
+ .ensina li:not(.on) b{font-size:24px}
+ .ensina li:not(.on) .n{top:50%;transform:translateY(-50%)}
+}
 </style>
 <section id="atelie" aria-labelledby="h-atelie">
   <div class="wrap">
-    <video src="assets/placa.mp4" poster="assets/placa.webp" muted loop playsinline preload="metadata" aria-label="Placa de barro sendo entalhada com o nome par de jarras" id="placa"></video>
-    <div>
-      <h2 id="h-atelie">Um espaço para criar, experimentar e se conectar com a arte</h2>
-      <p>O Par de Jarras abriu em novembro de 2026, no Brooklin. É um ateliê de sócias onde tem cerâmica, pintura, bordado e muito encontro em volta da mesa.</p>
-      <div class="fatos"><div><b>Cerâmica</b><small>modelagem e torno</small></div><div><b>Pintura</b><small>sobre o biscoito</small></div><div><b>Bordado</b><small>com calma</small></div></div>
+    <div class="cab">
+      <h2 id="h-atelie">A cerâmica <em>ensina...</em></h2>
+      <p>O Par de Jarras abriu em novembro de 2026, no Brooklin: um espaço para criar, experimentar e se conectar com a arte. E o barro ensina muita coisa a quem passa por aqui.</p>
     </div>
+    <ol class="ensina" id="ensina"><li class="on"><button type="button" aria-expanded="true"><img src="assets/foto-aula-secando.webp" alt="Peças cruas secando na prateleira, cobertas com plástico" loading="lazy" width="900" height="900"><span class="n">01</span><span class="txt"><b>A ter paciência,</b><small>Nem tudo acontece no nosso tempo.</small></span></button></li><li><button type="button" aria-expanded="false"><img src="assets/foto-aula-ferramentas.webp" alt="Ferramentas de modelagem e esponja na bancada" loading="lazy" width="900" height="900"><span class="n">02</span><span class="txt"><b>A valorizar o processo,</b><small>Cada peça é única, carrega suas marcas e tem sua própria história. Como você.</small></span></button></li><li><button type="button" aria-expanded="false"><img src="assets/foto-ensina-erros.webp" alt="Barro respingado na bacia do torno" loading="lazy" width="900" height="900"><span class="n">03</span><span class="txt"><b>A aceitar os erros,</b><small>Nem toda peça sai como planejamos, e tudo bem.</small></span></button></li><li><button type="button" aria-expanded="false"><img src="assets/foto-aula-torno.webp" alt="Vaso de barro no torno" loading="lazy" width="900" height="900"><span class="n">04</span><span class="txt"><b>A recomeçar,</b><small>O barro pode ser remodelado, e sempre existe uma nova possibilidade.</small></span></button></li></ol>
   </div>
 </section>
 
@@ -588,10 +611,14 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
   setTimeout(()=>bts.forEach(b=>b.dataset.img.split(',').forEach(pega)),3000);
 }
 
-/* ---------- vídeo da placa: toca quando aparece ---------- */
+/* ---------- a cerâmica ensina: um cartão aberto por vez ---------- */
 {
-  const v=$('#placa');
-  if(!RM) new IntersectionObserver(es=>{ es[0].isIntersecting? v.play().catch(()=>{}) : v.pause(); },{threshold:.35}).observe(v);
+  const lis=[...$('#ensina').children]; let i=0, t=0, mexeu=false, vis=false;
+  const abre=k=>{ i=k; lis.forEach((li,j)=>{ li.classList.toggle('on',j===k); li.firstChild.setAttribute('aria-expanded',j===k); }); };
+  const segue=()=>{ clearTimeout(t); if(vis && !mexeu && !RM) t=setTimeout(()=>{ abre((i+1)%lis.length); segue(); },4200); };
+  lis.forEach((li,k)=>{ li.firstChild.addEventListener('click',()=>{ mexeu=true; clearTimeout(t); abre(k); });
+    li.firstChild.addEventListener('mouseenter',()=>{ if(matchMedia('(hover:hover)').matches){ mexeu=true; clearTimeout(t); abre(k); } }); });
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; segue(); },{threshold:.4}).observe($('#ensina'));
 }
 }
 </script>
