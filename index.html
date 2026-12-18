@@ -102,6 +102,16 @@ footer{padding:28px 6vw 130px;display:flex;justify-content:space-between;flex-wr
  .faixa figure{width:250px;height:180px}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero h1 .linha>span{transform:none}.etapa{opacity:1}}
+
+/* PLAQUINHA DE ARGILA — forma e risca o texto, igual ao reel */
+.plaquinha{position:absolute;left:6vw;bottom:5vh;width:330px;z-index:4;filter:drop-shadow(0 22px 30px rgba(42,29,24,.35))}
+.plaquinha .barro{width:100%;height:auto;display:block}
+.plaquinha .texto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#8a6a52}
+.plaquinha .t1{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:2.5rem;line-height:1;text-shadow:0 1px 0 rgba(255,250,240,.75),0 -1px 1px rgba(90,60,40,.45)}
+.plaquinha .t2{font-family:'Fraunces',serif;font-style:italic;font-size:1.35rem;margin-top:2px;text-shadow:0 1px 0 rgba(255,250,240,.75),0 -1px 1px rgba(90,60,40,.45)}
+.plaquinha .t3{font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.06em;margin-top:8px;color:#7d5f49}
+.plaquinha .letra{display:inline-block;opacity:0;transform:translateY(6px) rotate(-3deg)}
+@media(max-width:900px){.plaquinha{width:230px;bottom:3vh}.plaquinha .t1{font-size:1.7rem}}
 </style>
 </head>
 <body>
@@ -124,6 +134,11 @@ footer{padding:28px 6vw 130px;display:flex;justify-content:space-between;flex-wr
   </h1>
   <p class="sub reveal">Um ateliê para criar, experimentar e se conectar com a arte — cerâmica, pintura, bordado e eventos, na Rua Nova York, 986.</p>
   <div class="dica mono reveal">role — as peças se mexem com você ↓</div>
+  <div class="plaquinha" id="plaquinha" aria-label="Férias no Ateliê, arroba parde ponto jarras">
+    <svg class="barro" viewBox="0 0 340 220"><path id="barroPath" fill="#d9c3ab" d="M170,18 C240,10 318,44 326,104 C333,160 268,204 176,208 C88,212 18,182 13,118 C8,58 96,26 170,18 Z"/></svg>
+    <div class="texto"><div class="t1" data-riscar>Férias</div><div class="t2" data-riscar>no Ateliê</div><div class="t3" data-riscar>@parde.jarras</div></div>
+  </div>
+
 </section>
 
 <section class="faixa" aria-label="Peças e momentos do ateliê">
@@ -199,7 +214,7 @@ if(!reduzido){
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
 }
-gsap.to('.hero h1 .linha>span',{y:0,duration:1.3,ease:'expo.out',stagger:.17,delay:.15});
+gsap.fromTo('.hero h1 .linha>span',{yPercent:112},{yPercent:0,duration:1.3,ease:'expo.out',stagger:.17,delay:.15});
 gsap.utils.toArray('.reveal').forEach(el=>{
   gsap.to(el,{opacity:1,y:0,duration:1.05,ease:'expo.out',
     scrollTrigger:{trigger:el,start:'top 88%',once:true}});
@@ -253,6 +268,23 @@ ScrollTrigger.create({trigger:'.ofertas',start:'top 70%',
 ScrollTrigger.create({trigger:'.final',start:'top 65%',
   onEnter:()=>document.body.style.backgroundColor='#F2C4B8',
   onLeaveBack:()=>document.body.style.backgroundColor='#F4EAD9'});
+
+/* PLAQUINHA: o barro se forma liso, depois o texto é riscado letra a letra; repete */
+document.querySelectorAll('[data-riscar]').forEach(el=>{
+  el.innerHTML=[...el.textContent].map(c=>c===' '?' ':`<span class="letra">${c}</span>`).join('');
+});
+const tlPlaque=gsap.timeline({repeat:-1,repeatDelay:2.6,delay:.7});
+tlPlaque.fromTo('#plaquinha',{scale:.55,rotate:-5,opacity:0},{scale:1,rotate:-1.5,opacity:1,duration:1.15,ease:'expo.out'})
+ .fromTo('#barroPath',{scale:.82,transformOrigin:'50% 50%'},{scale:1,duration:1.15,ease:'elastic.out(1,.55)'},'<')
+ .to('#plaquinha .letra',{opacity:1,y:0,rotate:0,duration:.34,ease:'power2.out',stagger:.055},'-=.35')
+ .to('#plaquinha',{rotate:0,duration:.6,ease:'sine.inOut'})
+ .to('#plaquinha',{opacity:0,scale:.92,duration:.7,ease:'power2.in'},'+=2.2')
+ .set('#plaquinha .letra',{opacity:0,y:6,rotate:-3});
+/* giro também direto da roda/toque, sem depender só do scroll */
+addEventListener('wheel',e=>{rotAlvo+=e.deltaY*0.45;},{passive:true});
+let toqueY=null;
+addEventListener('touchstart',e=>{toqueY=e.touches[0].clientY;},{passive:true});
+addEventListener('touchmove',e=>{if(toqueY!==null){rotAlvo+=(toqueY-e.touches[0].clientY)*0.9;toqueY=e.touches[0].clientY;}},{passive:true});
 /* KINTSUGI */
 const kp=document.getElementById('kintsugiPath'),L=kp.getTotalLength();
 kp.style.strokeDasharray=L;kp.style.strokeDashoffset=reduzido?0:L;
