@@ -133,8 +133,7 @@ img,video,canvas{display:block;max-width:100%}
  .legenda{font-size:24px;flex-direction:column;gap:0;text-align:center}
  .legenda svg{width:30px;transform:rotate(-80deg)}
  .legenda small{font-size:12px;margin-top:4px}
- .hero .acoes{gap:8px;margin-top:22px}
- .placa{width:min(40vw,165px)}
+ .hero .acoes{flex-direction:column;align-items:stretch;margin-top:22px}
 }
 </style>
 <section class="hero" id="inicio" aria-labelledby="h1">
@@ -159,8 +158,8 @@ img,video,canvas{display:block;max-width:100%}
       </figure>
     </div>
     <div class="acoes" data-entra>
-      <a class="placa" href="#aulas"><img src="assets/botao-aulas.webp" alt="" width="743" height="328"><span class="vh">Ver aulas e workshops</span></a>
-      <a class="placa" href="https://wa.link/644veo" target="_blank" rel="noopener"><img src="assets/botao-zap.webp" alt="" width="741" height="300"><span class="vh">Chamar no WhatsApp</span></a>
+      <a class="btn cheio" href="#aulas">Ver aulas e workshops</a>
+      <a class="btn" href="https://wa.link/644veo" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
   </div>
 </section>
