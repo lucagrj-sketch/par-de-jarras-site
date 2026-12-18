@@ -176,8 +176,13 @@ img,video,canvas{display:block;max-width:100%}
 .liga .btn.ligado .luz{background:#9fd27a;box-shadow:0 0 8px 2px rgba(159,210,122,.8)}
 .fases{list-style:none;margin:30px 0 0;padding:0;border-top:1.5px solid var(--line)}
 .fases li{border-bottom:1.5px solid var(--line)}
-.fases button{display:grid;grid-template-columns:44px 1fr;align-items:baseline;gap:4px 10px;width:100%;padding:12px 0;background:none;border:0;text-align:left;font:inherit;color:var(--muted);cursor:pointer;transition:color .25s}
-.fases b{font:400 26px/1 var(--serif);color:inherit}
+.fases button{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:4px 10px;width:100%;padding:12px 0;background:none;border:0;text-align:left;font:inherit;color:var(--muted);cursor:pointer;transition:color .25s}
+.fases b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(42,20,24,.22);font:400 19px/1 var(--serif);color:inherit;transition:background .3s,color .3s,border-color .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.fases li.on b{background:var(--terra,#b0654a);border-color:var(--terra,#b0654a);color:#fbf1e6;transform:scale(1.14);box-shadow:0 0 0 6px rgba(176,101,74,.18);animation:pula .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pula{0%{transform:scale(.7)}100%{transform:scale(1.14)}}
+.fases li.feito b{border-color:var(--terra,#b0654a);color:var(--terra,#b0654a);font-size:0}
+.fases li.feito b::after{content:"";width:11px;height:6px;border:solid var(--terra,#b0654a);border-width:0 0 2.2px 2.2px;transform:translateY(-2px) rotate(-45deg)}
+.fases li.on span{color:var(--vinho);font-weight:700}
 .fases span{font-weight:600;color:inherit}
 .fases small{grid-column:2;font-size:15px;line-height:1.45;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s var(--ease),opacity .35s}
 .fases button:hover{color:var(--ink)}
@@ -193,7 +198,14 @@ img,video,canvas{display:block;max-width:100%}
  .fases{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:0;margin-top:14px;gap:4px}
  .fases li{border:0}
  .fases button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;min-height:44px}
- .fases b{font-size:22px}
+ .fases b{width:34px;height:34px;font-size:17px}
+ .fases li.on b{transform:scale(1.2)}
+ .fases{position:relative}
+ .fases::before{content:"";position:absolute;left:7%;right:7%;top:25px;height:2px;background:var(--line)}
+ .fases::after{content:"";position:absolute;left:7%;top:25px;height:2px;width:calc(86% * var(--feito,0));background:var(--terra,#b0654a);transition:width .4s var(--ease)}
+ .fases li{position:relative;z-index:1}
+ .fases b{background:var(--creme2)}
+ .fases li.on span{font-size:12px}
  .fases span{font-size:11px;text-align:center;line-height:1.15}
  .fases small{display:none}
  .agora{display:block!important;margin-top:10px;min-height:3em;color:var(--ink);text-align:center}
@@ -226,58 +238,71 @@ img,video,canvas{display:block;max-width:100%}
   </div>
 </section>
 
-<!-- ===== O QUE TEM NO ATELIÊ (cardápio + peças) ===== -->
+<!-- ===== O QUE TEM NO ATELIÊ (escolha uma atividade) ===== -->
 <style>
 #oferece{background:var(--creme);padding:clamp(80px,12vh,140px) 0;min-height:100vh;display:flex;align-items:center}
 #oferece>.wrap,#aulas>.wrap{width:100%}
-.oferta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
-.oferta .cab p{color:var(--muted);max-width:44ch;margin-top:14px}
-.cardapio{list-style:none;margin:30px 0 0;padding:0}
-.cardapio li{border-top:1.5px solid var(--line)}
-.cardapio li:last-child{border-bottom:1.5px solid var(--line)}
-.cardapio button{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:0 12px;width:100%;padding:14px 0;background:none;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
-.cardapio .nome{font:400 clamp(21px,1.8vw,27px)/1.15 var(--serif);transition:color .25s,transform .35s var(--ease)}
-.cardapio .pontos{align-self:end;margin-bottom:.45em;border-bottom:2px dotted rgba(42,20,24,.28)}
-.cardapio .info{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
-.cardapio .desc{grid-column:1/-1;font-size:15px;color:var(--muted);max-height:0;opacity:0;overflow:hidden;transition:max-height .4s var(--ease),opacity .3s,margin .3s}
-.cardapio li.on .nome{color:var(--vinho);transform:translateX(6px)}
-.cardapio li.on .desc{max-height:3em;opacity:1;margin-top:6px}
-.cardapio button:hover .nome{color:var(--vinho)}
-.oferta .acoes{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap}
-.vitrine{position:relative;aspect-ratio:1;border-radius:clamp(18px,2vw,28px);overflow:hidden;background:#ebe3d6;box-shadow:0 30px 60px -30px rgba(60,30,20,.35)}
-.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.oferta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:center}
+.oferta .cab>p{color:var(--muted);max-width:44ch;margin-top:14px}
+.oferta .toque{display:flex;align-items:center;gap:8px;margin-top:26px;font:700 24px/1 var(--hand);color:var(--vinho)}
+.oferta .toque svg{width:34px;height:30px;flex:none;animation:aponta 1.4s var(--ease) infinite}
+@keyframes aponta{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.atividades{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.atividades button{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 16px 10px 10px;border:1.5px solid rgba(92,19,34,.22);border-radius:18px;background:rgba(255,250,244,.6);font:600 16px/1.2 var(--sans);color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 3px 0 rgba(92,19,34,.12);transition:transform .22s cubic-bezier(.3,1.5,.5,1),box-shadow .22s,background .3s,color .3s,border-color .3s}
+.atividades .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#e9d7c2;color:var(--terra,#b0654a);flex:none;transition:background .3s,color .3s}
+.atividades .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.atividades .nome{flex:1}
+.atividades .seta{font-size:18px;color:var(--terra,#b0654a);transition:transform .3s var(--ease),color .3s}
+.atividades .tempo{position:absolute;left:0;bottom:0;height:3px;width:0;background:rgba(251,241,230,.85)}
+.atividades button:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgba(92,19,34,.14);border-color:rgba(92,19,34,.4)}
+.atividades button:hover .seta{transform:translateX(4px)}
+.atividades button:active{transform:translateY(3px);box-shadow:0 0 0 rgba(92,19,34,.14)}
+.atividades li.on button{background:url(assets/textura-barro.webp) 0 0/180px,linear-gradient(170deg,#bd7256,#b0654a);border-color:#9a5540;color:#fbf1e6;box-shadow:0 4px 0 #83432f}
+.atividades li.on .ic{background:rgba(255,255,255,.18);color:#fbf1e6}
+.atividades li.on .seta{color:#fbf1e6;transform:translateX(4px)}
+.atividades li.on .tempo{animation:enche var(--dur,5s) linear forwards}
+.oferta.parou .atividades li.on .tempo{animation:none;width:0}
+@keyframes enche{to{width:100%}}
+.mostra{display:flex;flex-direction:column;gap:18px}
+.vitrine{position:relative;aspect-ratio:1/.9;border-radius:clamp(18px,2vw,28px);overflow:hidden;background:#ebe3d6;box-shadow:0 30px 60px -30px rgba(60,30,20,.35);margin:0}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .55s var(--ease),transform 1.1s var(--ease)}
 .vitrine img.on{opacity:1;transform:scale(1)}
-.vitrine figcaption{position:absolute;left:18px;bottom:16px;font:700 24px/1 var(--hand);color:var(--vinho);background:rgba(244,238,229,.82);padding:8px 14px 10px;border-radius:999px;transition:opacity .3s}
+.vitrine figcaption{position:absolute;left:16px;top:16px;font:700 24px/1 var(--hand);color:var(--vinho);background:rgba(244,238,229,.86);padding:8px 14px 10px;border-radius:999px}
+.sobre h3{font:400 clamp(24px,2.2vw,32px)/1.1 var(--serif);color:var(--vinho)}
+.sobre p{color:var(--ink);margin-top:8px;max-width:46ch;min-height:3.1em}
+.sobre .btn{margin-top:16px}
+.sobre.troca h3,.sobre.troca p{animation:sobe .45s var(--ease)}
+@keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:860px){
- .oferta{grid-template-columns:minmax(0,1fr);gap:22px}
- .vitrine{order:-1;max-width:420px;width:100%;margin:0 auto}
- .oferta .cab{display:contents}
- .oferta .cab h2{order:-2}
- .oferta .cab p{order:-2;margin-top:0}
- .cardapio{margin-top:0}
- .cardapio .info{font-size:13px}
- .oferta .acoes .btn{width:100%}
+ .oferta{grid-template-columns:minmax(0,1fr);gap:16px}
+ .oferta .cab,.mostra{display:contents}
+ .oferta .cab h2{order:1} .oferta .cab>p{order:2;margin-top:0} .oferta .toque{order:3;margin-top:4px;font-size:22px} .atividades{order:4;margin-top:0} .vitrine{order:5;aspect-ratio:1/.78} .sobre{order:6}
+ .atividades{gap:8px}
+ .atividades button{min-height:58px;gap:8px;padding:8px 10px 8px 8px;font-size:14.5px;border-radius:14px}
+ .atividades .ic{width:34px;height:34px;border-radius:10px} .atividades .ic svg{width:19px;height:19px}
+ .atividades .seta{display:none}
+ .sobre .btn{width:100%}
 }
 </style>
 <section id="oferece" aria-labelledby="h-oferece">
-  <div class="wrap oferta">
+  <div class="wrap oferta" id="oferta">
     <div class="cab">
       <h2 id="h-oferece">O que tem<br>no ateliê</h2>
       <p>Aulas, workshops, férias e encontros, tudo no mesmo espaço no Brooklin. E as peças que saem daqui, para levar para casa.</p>
-      <ol class="cardapio" id="cardapio">
-        <li class="on"><button type="button" data-img="vaso-areia" data-leg="feito no torno"><span class="nome">Aulas de cerâmica</span><span class="pontos"></span><span class="info">grade no WhatsApp</span><span class="desc">Torno e modelagem com o barro, em turmas pequenas.</span></button></li>
-        <li><button type="button" data-img="travessa-lagosta" data-leg="pintado à mão"><span class="nome">Pinte o seu prato</span><span class="pontos"></span><span class="info">3 horas · R$ 390</span><span class="desc">Workshop sem precisar de experiência: você pinta a sua peça e leva para casa.</span></button></li>
-        <li><button type="button" data-img="prato-cachorro" data-leg="feito nas férias"><span class="nome">Férias no ateliê</span><span class="pontos"></span><span class="info">todas as idades</span><span class="desc">Crianças, adolescentes e adultos trocando as telas pela mão na massa.</span></button></li>
-        <li><button type="button" data-img="tigela-branca" data-leg="mesa posta"><span class="nome">Eventos e festas</span><span class="pontos"></span><span class="info">sob consulta</span><span class="desc">Aniversários e encontros no ateliê, com a mesa posta em cerâmica.</span></button></li>
-        <li><button type="button" data-img="vaso-rosa,vaso-caramelo,vaso-verde" data-leg="peças do ateliê"><span class="nome">Peças para levar</span><span class="pontos"></span><span class="info">vasos, tigelas, travessas</span><span class="desc">Peças feitas aqui, à pronta entrega ou por encomenda.</span></button></li>
-        <li><button type="button" data-img="travessa-casinha" data-leg="pintura e bordado"><span class="nome">Pintura e bordado</span><span class="pontos"></span><span class="info">outras artes</span><span class="desc">O ateliê também tem pintura, bordado e o que mais vier.</span></button></li>
-      </ol>
-      <div class="acoes"><a class="btn cheio" href="https://wa.link/644veo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 01-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>Reservar pelo WhatsApp</a></div>
+      <p class="toque" aria-hidden="true">toque numa atividade<svg viewBox="0 0 34 30"><path d="M6 4c10 2 16 9 17 21M16 21l7 5 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+      <ol class="atividades" id="cardapio"><li class="on"><button type="button" data-img="vaso-areia" data-leg="feito no torno" data-txt="Aprenda a centrar o barro, levantar a parede e dar forma à sua peça, no torno e na modelagem."><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v3C7.5 7.3 6 9.6 6 12.5 6 16.6 8.7 20 12 20s6-3.4 6-7.5c0-2.9-1.5-5.2-4-6.5V3"/></svg></span><span class="nome">Aulas de cerâmica</span><span class="seta" aria-hidden="true">→</span><i class="tempo" aria-hidden="true"></i></button></li><li><button type="button" data-img="travessa-lagosta" data-leg="pintado à mão" data-txt="Um workshop para pintar a sua própria peça, mesmo sem nunca ter pegado num pincel. Ela vai ao forno e fica sua."><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L11 18l-5-5zM6 13l-2.5 6.5L10 17"/></svg></span><span class="nome">Pinte o seu prato</span><span class="seta" aria-hidden="true">→</span><i class="tempo" aria-hidden="true"></i></button></li><li><button type="button" data-img="prato-cachorro" data-leg="feito nas férias" data-txt="Crianças, adolescentes e adultos trocando as telas pela mão na massa durante as férias."><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span><span class="nome">Férias no ateliê</span><span class="seta" aria-hidden="true">→</span><i class="tempo" aria-hidden="true"></i></button></li><li><button type="button" data-img="tigela-branca" data-leg="mesa posta" data-txt="Aniversários e encontros no ateliê, com a mesa posta em cerâmica feita aqui."><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 15v6M6 3h12l-1.2 6.5a4.9 4.9 0 01-9.6 0z"/></svg></span><span class="nome">Eventos e festas</span><span class="seta" aria-hidden="true">→</span><i class="tempo" aria-hidden="true"></i></button></li><li><button type="button" data-img="vaso-rosa,vaso-caramelo,vaso-verde" data-leg="peças do ateliê" data-txt="Vasos, tigelas e travessas feitos no ateliê, para levar para casa ou encomendar."><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 016 0V8"/></svg></span><span class="nome">Peças para levar</span><span class="seta" aria-hidden="true">→</span><i class="tempo" aria-hidden="true"></i></button></li><li><button type="button" data-img="travessa-casinha" data-leg="pintura e bordado" data-txt="Além da cerâmica, o ateliê tem pintura, bordado e outras artes para experimentar."><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M15 4.5l4.5 4.5M4 20c3-1 4.5-3.5 7-3.5s3 2 5 2"/></svg></span><span class="nome">Pintura e bordado</span><span class="seta" aria-hidden="true">→</span><i class="tempo" aria-hidden="true"></i></button></li></ol>
     </div>
-    <figure class="vitrine" id="vitrine" aria-live="polite">
-      <img class="on" src="assets/peca-vaso-areia.webp" alt="Vaso de cerâmica bege ondulado, feito no torno" width="900" height="900">
-      <figcaption id="vitrineLeg">feito no torno</figcaption>
-    </figure>
+    <div class="mostra">
+      <figure class="vitrine" id="vitrine">
+        <img class="on" src="assets/peca-vaso-areia.webp" alt="Vaso de cerâmica bege ondulado, feito no torno" width="900" height="900">
+        <figcaption id="vitrineLeg">feito no torno</figcaption>
+      </figure>
+      <div class="sobre" id="sobre" aria-live="polite">
+        <h3 id="sobreNome">Aulas de cerâmica</h3>
+        <p id="sobreTxt">Aprenda a centrar o barro, levantar a parede e dar forma à sua peça, no torno e na modelagem.</p>
+        <a class="btn cheio" href="https://wa.link/644veo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 01-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>Quero saber mais</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -503,7 +528,8 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
   function marca(){
     const f=Math.min(N-1,Math.floor((v.currentTime||0)*FPS+.001)), k=fase(f);
     trilha.style.width=(f/(N-1)*100).toFixed(1)+'%';
-    lis.forEach((li,i)=>{ li.classList.toggle('on',i===k); li.classList.toggle('feito',i<k); });
+    lis.forEach((li,i)=>{ const era=li.classList.contains('on'); li.classList.toggle('on',i===k); li.classList.toggle('feito',i<k); });
+    $('#fases').style.setProperty('--feito',(k/(lis.length-1)).toFixed(3));
     agora.textContent=bts[k].querySelector('span').textContent+': '+bts[k].querySelector('small').textContent;
   }
   function estado(){
@@ -524,24 +550,28 @@ if(!RM) document.querySelectorAll('[data-entra]').forEach((el,i)=>el.animate([{o
   marca();
 }
 
-/* ---------- o que tem no ateliê: cada item do cardápio mostra uma peça ---------- */
+/* ---------- o que tem no ateliê: cada atividade mostra uma peça e um texto ---------- */
 {
-  const vit=$('#vitrine'), leg=$('#vitrineLeg'), bts=[...$('#cardapio').querySelectorAll('button')], ALT={
+  const oferta=$('#oferta'), vit=$('#vitrine'), leg=$('#vitrineLeg'), sobre=$('#sobre'), nome=$('#sobreNome'), txt=$('#sobreTxt'), bts=[...$('#cardapio').querySelectorAll('button')], DUR=5000, ALT={
     'vaso-areia':'Vaso de cerâmica bege ondulado, feito no torno','travessa-lagosta':'Travessa pintada à mão com uma lagosta rosa e borda de listras azuis',
     'prato-cachorro':'Pratinho pintado com um cachorro de suéter listrado','tigela-branca':'Tigela branca de borda ondulada com bolinhas',
     'vaso-rosa':'Vaso rosa com bolinhas laranja','vaso-caramelo':'Vaso caramelo com bolinhas rosa','vaso-verde':'Vaso verde ondulado','travessa-casinha':'Travessa rosa pintada com uma casinha e flores'};
-  const imgs={}; vit.querySelectorAll('img').forEach(i=>imgs['vaso-areia']=i);
+  oferta.style.setProperty('--dur',DUR+'ms');
+  const imgs={'vaso-areia':vit.querySelector('img')};
   const pega=k=>{ if(!imgs[k]){ const i=new Image(); i.src=`assets/peca-${k}.webp`; i.alt=ALT[k]; i.width=i.height=900; i.decoding='async'; vit.insertBefore(i,leg); imgs[k]=i; } return imgs[k]; };
-  let roda=0, auto=0, mexeu=false, atual=0;
+  let roda=0, prox=0, parou=false, atual=0, visivel=false;
   function mostra(k){ const n=pega(k); const vai=()=>{ Object.values(imgs).forEach(i=>i.classList.toggle('on',i===n)); }; n.complete?requestAnimationFrame(vai):n.onload=vai; }
   function escolhe(i){
-    atual=i; bts.forEach((b,j)=>b.parentNode.classList.toggle('on',j===i));
-    const ks=bts[i].dataset.img.split(','); leg.textContent=bts[i].dataset.leg; clearInterval(roda); let r=0; mostra(ks[0]);
-    if(ks.length>1 && !RM) roda=setInterval(()=>{ r=(r+1)%ks.length; mostra(ks[r]); },1600);
+    atual=i; bts.forEach((b,j)=>{ const li=b.parentNode; li.classList.remove('on'); if(j===i){ void li.offsetWidth; li.classList.add('on'); } b.setAttribute('aria-pressed',j===i); });
+    const b=bts[i], ks=b.dataset.img.split(','); leg.textContent=b.dataset.leg; nome.textContent=b.querySelector('.nome').textContent; txt.textContent=b.dataset.txt;
+    sobre.classList.remove('troca'); void sobre.offsetWidth; sobre.classList.add('troca');
+    clearInterval(roda); let r=0; mostra(ks[0]); if(ks.length>1 && !RM) roda=setInterval(()=>{ r=(r+1)%ks.length; mostra(ks[r]); },1500);
+    clearTimeout(prox); if(!parou && visivel && !RM) prox=setTimeout(()=>escolhe((atual+1)%bts.length),DUR);
   }
-  bts.forEach((b,i)=>{ b.addEventListener('click',()=>{ mexeu=true; escolhe(i); }); b.addEventListener('mouseenter',()=>{ if(matchMedia('(hover:hover)').matches){ mexeu=true; escolhe(i); } }); });
-  // enquanto ninguém mexe, o cardápio passa sozinho
-  new IntersectionObserver(es=>{ clearInterval(auto); if(es[0].isIntersecting && !RM) auto=setInterval(()=>{ if(!mexeu) escolhe((atual+1)%bts.length); },3800); },{threshold:.35}).observe(vit);
+  bts.forEach((b,i)=>b.addEventListener('click',()=>{ parou=true; oferta.classList.add('parou'); clearTimeout(prox); escolhe(i); }));
+  // enquanto ninguém escolhe, as atividades passam sozinhas (a barrinha mostra quando vai trocar)
+  new IntersectionObserver(es=>{ visivel=es[0].isIntersecting; clearTimeout(prox); if(visivel && !parou) escolhe(atual); },{threshold:.3}).observe(oferta);
+  if(RM) oferta.classList.add('parou');
   setTimeout(()=>bts.forEach(b=>b.dataset.img.split(',').forEach(pega)),3000);
 }
 
