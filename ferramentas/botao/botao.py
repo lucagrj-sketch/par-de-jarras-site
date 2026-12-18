@@ -23,14 +23,14 @@ w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
 w.node_tree.nodes['Background'].inputs[0].default_value = srgb('#f1e8dc'); w.node_tree.nodes['Background'].inputs[1].default_value = .45
 
 # ---------- texto (para medir e para cavar) ----------
-fonte = bpy.data.fonts.load(os.path.join(AQUI, 'fraunces-600.ttf'))
+fonte = bpy.data.fonts.load(os.path.join(AQUI, 'fraunces-800.ttf'))
 cu = bpy.data.curves.new('t', 'FONT'); cu.body = texto; cu.font = fonte; cu.size = .36
 cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = .12; cu.space_character = 1.06
 to = bpy.data.objects.new('texto', cu); sc.collection.objects.link(to)
 bpy.context.view_layer.update()
 bb = [to.matrix_world @ Vector(c) for c in to.bound_box]
 tw = max(v.x for v in bb) - min(v.x for v in bb); th = max(v.y for v in bb) - min(v.y for v in bb)
-W, H, ESP = tw + .6, max(.95, th + .62), .17
+W, H, ESP = tw + .42, max(.78, th + .44), .16
 
 # ---------- placa: contorno irregular, como cortada à mão ----------
 pts = []
@@ -62,7 +62,7 @@ rm = po.modifiers.new('rm', 'REMESH'); rm.mode = 'VOXEL'; rm.voxel_size = .012
 bpy.context.view_layer.objects.active = po; bpy.ops.object.modifier_apply(modifier='rm')
 
 # ---------- cavar as letras ----------
-to.location = (rnd.uniform(-.02, .02), rnd.uniform(-.015, .015), ESP / 2 - .046)
+to.location = (rnd.uniform(-.02, .02), rnd.uniform(-.015, .015), ESP / 2 - .048 + .2)  # o texto extrudado vai de z-.2 a z+.2: o fundo do sulco fica a .048 da superfície
 to.rotation_euler.z = math.radians(rnd.uniform(-1.4, 1.4))
 cu.extrude = .2; bpy.context.view_layer.update()
 bpy.context.view_layer.objects.active = to; to.select_set(True); bpy.ops.object.convert(target='MESH'); to.select_set(False)
@@ -88,15 +88,22 @@ m = bpy.data.materials.new('barro'); m.use_nodes = True; nt = m.node_tree; L = n
 tc = nt.nodes.new('ShaderNodeTexCoord')
 nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6; nz.inputs['Detail'].default_value = 6; L.new(tc.outputs['Object'], nz.inputs['Vector'])
 rp = nt.nodes.new('ShaderNodeValToRGB'); L.new(nz.outputs['Fac'], rp.inputs[0])
-c1, c2, fundo = {'claro': ('#d8c0a0', '#cdb28f', '#8c6a4a'), 'terracota': ('#b9734f', '#a8623f', '#5e2c1a')}[tom]
+c1, c2, fundo = {'claro': ('#d8c0a0', '#cdb28f', '#5a3d27'), 'terracota': ('#b9734f', '#a8623f', '#4a1e10')}[tom]
 rp.color_ramp.elements[0].color = srgb(c1); rp.color_ramp.elements[1].color = srgb(c2); rp.color_ramp.elements[0].position = .3; rp.color_ramp.elements[1].position = .75
-ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .05; ao.samples = 8
+ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .06; ao.samples = 8
 mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
 L.new(rp.outputs[0], ao.inputs['Color'])
 inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1; L.new(ao.outputs['AO'], inv.inputs[1])
-inv2 = nt.nodes.new('ShaderNodeMath'); inv2.operation = 'MULTIPLY'; inv2.inputs[1].default_value = .55; L.new(inv.outputs[0], inv2.inputs[0])
+inv2 = nt.nodes.new('ShaderNodeMath'); inv2.operation = 'MULTIPLY'; inv2.inputs[1].default_value = .6; L.new(inv.outputs[0], inv2.inputs[0])
 L.new(inv2.outputs[0], mx.inputs['Factor']); L.new(rp.outputs[0], mx.inputs['A']); mx.inputs['B'].default_value = srgb(fundo)
-L.new(mx.outputs['Result'], b.inputs['Base Color'])
+# o fundo do sulco fica mais escuro (sombra e barro mais úmido lá dentro): legível mesmo pequeno
+sx = nt.nodes.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sx.inputs[0])
+mr = nt.nodes.new('ShaderNodeMapRange'); L.new(sx.outputs['Z'], mr.inputs[0])
+mr.inputs['From Min'].default_value = ESP / 2 - .05; mr.inputs['From Max'].default_value = ESP / 2 - .022
+mr.inputs['To Min'].default_value = .78; mr.inputs['To Max'].default_value = 0
+mx2 = nt.nodes.new('ShaderNodeMix'); mx2.data_type = 'RGBA'; mx2.blend_type = 'MIX'
+L.new(mr.outputs[0], mx2.inputs['Factor']); L.new(mx.outputs['Result'], mx2.inputs['A']); mx2.inputs['B'].default_value = srgb(fundo)
+L.new(mx2.outputs['Result'], b.inputs['Base Color'])
 b.inputs['Roughness'].default_value = .88
 gr = nt.nodes.new('ShaderNodeTexNoise'); gr.inputs['Scale'].default_value = 420; gr.inputs['Detail'].default_value = 8; L.new(tc.outputs['Object'], gr.inputs['Vector'])
 bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .45; bp.inputs['Distance'].default_value = .003
@@ -105,7 +112,7 @@ b.inputs['Subsurface Weight'].default_value = .03
 po.data.materials.append(m)
 
 # ---------- chão que só recebe sombra ----------
-bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, -ESP / 2 - .03)); bpy.context.active_object.is_shadow_catcher = True
+# sem sombra no chão
 
 # ---------- luz baixa vinda de cima à esquerda (o sulco ganha sombra) ----------
 def area(loc, e, tam, cor='#fff3e6'):
