@@ -52,6 +52,18 @@ a.b svg{width:18px;height:18px;flex:none}
 .pin{isolation:isolate}
 .atual a{border-radius:999px;min-height:50px;padding:0 24px;font:600 16px/1 "Figtree";text-decoration:none;display:inline-flex;align-items:center;border:1.5px solid var(--ink);color:var(--ink)}
 .atual a:first-child{background:var(--vinho);border-color:var(--vinho);color:#f4eee5}
+
+/* ---------- B2: esculpido no barro ---------- */
+a.esc{min-height:62px;padding:0 34px;background:none;isolation:isolate;overflow:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s}
+a.esc .placa{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 10px 12px rgba(90,55,30,.28))}
+a.esc .t{font:600 19px/1 "Fraunces",serif;font-variation-settings:"SOFT" 100;letter-spacing:.01em;color:transparent;
+  background:linear-gradient(180deg,#3e2416 0%,#5b3a24 45%,#8a6544 100%);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 1.4px 0 rgba(255,246,232,.85)) drop-shadow(0 -.6px 0 rgba(60,35,20,.35));transition:filter .3s}
+a.esc.vinho .t{background:linear-gradient(180deg,#2a0610 0%,#4d0f1c 50%,#7d2236 100%);-webkit-background-clip:text;background-clip:text}
+a.esc:hover{transform:translateY(-3px) rotate(-.5deg)}
+a.esc:hover .t{filter:drop-shadow(0 2px 0 rgba(255,246,232,.95)) drop-shadow(0 -1px 0 rgba(60,35,20,.5))}
+a.esc:active{transform:translateY(2px) scale(.97)}
+a.esc:active .placa{filter:drop-shadow(0 3px 4px rgba(90,55,30,.3))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -81,6 +93,17 @@ a.b svg{width:18px;height:18px;flex:none}
   <div class="par">
     <a class="b car escuro" href="#">Ver aulas e workshops</a>
     <a class="b car" href="#">Chamar no WhatsApp</a>
+  </div>
+</div>
+
+
+<div class="op">
+  <span class="tag">Nova</span>
+  <h2>B2 · Esculpido no barro</h2>
+  <p>Placa de barro com espessura e borda irregular, e as letras cavadas fundo, como feitas com estequinha. O sulco escuro dá mais contraste que o carimbo. No mouse o sulco fica mais fundo e a placa levanta.</p>
+  <div class="par">
+    <a class="b esc vinho" href="#"><svg class="placa" viewBox="0 0 260 64" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="gr3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="3"/><feDiffuseLighting surfaceScale="1.4" lighting-color="#f3e6d3"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter><radialGradient id="cg3" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#efe2cf"/><stop offset="1" stop-color="#d2bb9c"/></radialGradient></defs><path d="M14 10C40 3 110 2 170 3c40 1 66 2 78 10 9 7 9 22 6 32-3 10-14 13-40 14-60 2-130 2-176-1C18 57 6 52 4 40 2 28 4 14 14 10z" fill="#a98a68" transform="translate(0 5)"/><path d="M14 10C40 3 110 2 170 3c40 1 66 2 78 10 9 7 9 22 6 32-3 10-14 13-40 14-60 2-130 2-176-1C18 57 6 52 4 40 2 28 4 14 14 10z" fill="url(#cg3)" filter="url(#gr3)"/></svg><span class="t">Ver aulas e workshops</span></a>
+    <a class="b esc" href="#"><svg class="placa" viewBox="0 0 260 64" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="gr7" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feDiffuseLighting surfaceScale="1.4" lighting-color="#f3e6d3"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter><radialGradient id="cg7" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#efe2cf"/><stop offset="1" stop-color="#d2bb9c"/></radialGradient></defs><path d="M18 6C60 2 120 4 182 2c34-1 58 4 68 12 7 7 6 20 3 30-4 11-16 15-42 15-62 1-124 1-170-2C20 56 7 50 5 39 3 26 6 10 18 6z" fill="#a98a68" transform="translate(0 5)"/><path d="M18 6C60 2 120 4 182 2c34-1 58 4 68 12 7 7 6 20 3 30-4 11-16 15-42 15-62 1-124 1-170-2C20 56 7 50 5 39 3 26 6 10 18 6z" fill="url(#cg7)" filter="url(#gr7)"/></svg><span class="t">Chamar no WhatsApp</span></a>
   </div>
 </div>
 
