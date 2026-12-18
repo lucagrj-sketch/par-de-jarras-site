@@ -19,7 +19,7 @@ h1{font:400 clamp(30px,4vw,44px)/1.1 "Fraunces",serif;font-variation-settings:"S
 .op h2{font:700 30px/1 "Caveat",cursive;color:var(--vinho);margin:0 0 6px}
 .op p{color:var(--muted);margin:0 auto 26px;max-width:56ch;font-size:15px}
 .tag{position:absolute;top:14px;right:16px;font-size:12px;font-weight:600;background:var(--vinho);color:#f4eee5;padding:4px 10px;border-radius:999px}
-.par{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.par{display:flex;gap:6px 14px;justify-content:center;flex-wrap:wrap}
 a.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;font:600 16px/1 "Figtree",sans-serif;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .25s,color .25s;-webkit-tap-highlight-color:transparent}
 a.b svg{width:18px;height:18px;flex:none}
 
@@ -64,6 +64,14 @@ a.esc:hover{transform:translateY(-3px) rotate(-.5deg)}
 a.esc:hover .t{filter:drop-shadow(0 2px 0 rgba(255,246,232,.95)) drop-shadow(0 -1px 0 rgba(60,35,20,.5))}
 a.esc:active{transform:translateY(2px) scale(.97)}
 a.esc:active .placa{filter:drop-shadow(0 3px 4px rgba(90,55,30,.3))}
+
+/* ---------- B3: esculpido de verdade (render 3D) ---------- */
+a.pl{display:inline-block;width:min(440px,94vw);line-height:0;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;filter:drop-shadow(0 0 0 rgba(0,0,0,0))}
+a.pl img{width:100%;height:auto;display:block}
+a.pl:hover{transform:translateY(-4px) rotate(-.6deg);filter:drop-shadow(0 14px 14px rgba(90,55,30,.22))}
+a.pl:active{transform:translateY(2px) scale(.97);filter:none}
+a.pl:focus-visible{outline:3px solid #7d1d30;outline-offset:4px;border-radius:14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -71,14 +79,25 @@ a.esc:active .placa{filter:drop-shadow(0 3px 4px rgba(90,55,30,.3))}
 <h1>Botões com cara de cerâmica</h1>
 <p class="sub">Passe o mouse e clique em cada um (no celular, toque). Os textos e links são os mesmos do site.</p>
 
+
+<div class="op rec">
+  <span class="tag">Nova · esculpida em 3D</span>
+  <h2>B3 · Esculpido de verdade</h2>
+  <p>Aqui não tem fonte por cima: cada botão é uma placa de barro modelada em 3D, com borda irregular, espessura que varia e as letras cavadas dentro do barro, com luz baixa para o sulco ter sombra. No mouse a placa levanta e inclina.</p>
+  <div class="par">
+    <a class="pl" href="#"><img src="assets/botao-aulas.webp?v=2" alt="" width="1200" height="379"><span class="vh">Ver aulas e workshops</span></a>
+    <a class="pl" href="#"><img src="assets/botao-zap.webp?v=2" alt="" width="1200" height="387"><span class="vh">Chamar no WhatsApp</span></a>
+  </div>
+</div>
+
 <div class="op atual">
   <h2>Hoje</h2>
   <p>Os botões que estão no site agora, para comparar.</p>
   <div class="par"><a href="#">Ver aulas e workshops</a><a href="#">Chamar no WhatsApp</a></div>
 </div>
 
-<div class="op rec">
-  <span class="tag">Minha recomendação</span>
+<div class="op">
+  <span class="tag" style="background:#6d5a52">Recomendação anterior</span>
   <h2>A · Esmalte e biscoito</h2>
   <p>O principal parece uma peça esmaltada em vinho, com brilho de vidrado e borda levemente irregular, como feita à mão. Ao passar o mouse, um reflexo corre pelo esmalte. O segundo é barro cru, fosco e com grão, e escurece como barro molhado.</p>
   <div class="par">
